@@ -1,4 +1,4 @@
-import { Pagina } from '../motor.js?v=c089e442';
+import { Pagina } from '../motor.js?v=bc636989';
 
 export default class extends Pagina {
   constructor() {

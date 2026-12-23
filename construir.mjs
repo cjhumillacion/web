@@ -134,7 +134,7 @@ async function pagina(id, ruta, titulo, descripcion, noticia) {
   const datos = (que) => (existsSync(`src/datos/paginas/${que}.json`) ? JSON.parse(src(`datos/paginas/${que}.json`)) : {});
   let contenido = relativos(rellenar(src(`paginas/${id}.html`), datos(id), AUTORES).replace('<tira></tira>', () => tira(GALERIA.filter((f) => f.portada)))
     .replace('<articulo></articulo>', () => articulo(id, datos(id), AUTORES))), guion = '';
-  if (noticia) contenido = new Function(`return ${compilar(contenido)}`)()({ n: ficha(noticia, base) }, null, esc).replace('<!--TEXTO-->', () => parrafos(noticia.texto || noticia.resumen));
+  if (noticia) contenido = new Function(`return ${compilar(contenido)}`)()({ n: ficha(noticia, base) }, null, esc).replace('<!--TEXTO-->', () => relativos(parrafos(noticia.texto || noticia.resumen)));
   if (existsSync(`src/logica/${id}.js`)) {
     const { default: Clase } = await import(`./src/logica/${id}.js`);
     const partes = contenido.split('</header>').map(compilar);
