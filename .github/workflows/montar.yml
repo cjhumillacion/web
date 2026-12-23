@@ -1,0 +1,28 @@
+# Monta la web sola cada vez que se cambia algo en src/ desde GitHub
+name: Montar la web
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'construir.mjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: montar
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node construir.mjs
+      - name: Guardar docs/ si ha cambiado y pedir a GitHub que lo publique
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add docs
+          if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Web montada automáticamente"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

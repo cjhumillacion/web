@@ -1,10 +1,11 @@
 // Generado por construir.mjs: no editar
 export default [
-(v, on, esc) => `<div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding: clamp(40px, 6cqw, 72px) 24px clamp(56px, 8cqw, 104px)">
-<img src="./escudo.png" alt="Escudo de la cofradía" style="height: 168px; width: auto">
+(v, on, esc) => `<div class="portada-texto">
+<img src="./escudo.png" alt="Escudo de la cofradía">
 <h1 style="font-size: clamp(38px, 5.6cqw, 68px); line-height: 1.08; max-width: 15em; text-wrap: balance">Cofradía Jesús de la Humillación</h1>
 <div style="width: 72px; height: 1px; background: #C9A227"></div>
 <p style="margin: 0; font-size: 17px; max-width: 34em; color: #F5F1E8; text-wrap: balance">María Santísima de la Amargura y San Felipe y Santiago el Menor. Zaragoza, desde 1991.</p>
+<div id="mandos" role="group" aria-label="Fotos de la portada"></div>
 </div>
 `,
 (v, on, esc) => `
@@ -74,10 +75,18 @@ ${v.actos.map((acto) => `
 </div>
 </section>
 
+<section aria-labelledby="titulo-tira" style="padding: clamp(56px, 7cqw, 96px) 0; border-bottom: 1px solid #DDD2B8; overflow: hidden">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 24px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px">
+<h2 id="titulo-tira" style="font-size: 42px; line-height: 1.12">Así lo vivimos</h2>
+<a href="./galeria/" style="font-weight: 500; padding: 10px 0; text-underline-offset: 6px; text-decoration-color: #C9A227">Ver la galería</a>
+</div>
+<div class="tira" tabindex="0" role="group" aria-label="Fotos. Desliza para ver más"><figure><a href="./fotos/jorge-carbo-016-1500.webp"><img src="./fotos/jorge-carbo-016-700.webp" alt="Jesús de la Humillación al anochecer" loading="lazy" style="aspect-ratio: 0.667"></a><figcaption>Foto: Jorge Carbó</figcaption></figure><figure><a href="./fotos/sergio-funes-008-1500.webp"><img src="./fotos/sergio-funes-008-700.webp" alt="Jesús de la Humillación entre los capirotes" loading="lazy" style="aspect-ratio: 1.499"></a><figcaption>Foto: Sergio Funes</figcaption></figure><figure><a href="./fotos/alberto-olmo-027-1500.webp"><img src="./fotos/alberto-olmo-027-700.webp" alt="María Santísima de la Amargura bajo la luz de la noche" loading="lazy" style="aspect-ratio: 0.75"></a><figcaption>Foto: Alberto Olmo</figcaption></figure><figure><a href="./fotos/silvia-belloc-002-1500.webp"><img src="./fotos/silvia-belloc-002-700.webp" alt="El aguamanil sobre su cojín" loading="lazy" style="aspect-ratio: 0.8"></a><figcaption>Foto: Silvia Belloc</figcaption></figure><figure><a href="./fotos/jorge-carbo-013-1500.webp"><img src="./fotos/jorge-carbo-013-700.webp" alt="Hermano tocando la corneta" loading="lazy" style="aspect-ratio: 0.667"></a><figcaption>Foto: Jorge Carbó</figcaption></figure><figure><a href="./fotos/sergio-funes-011-1500.webp"><img src="./fotos/sergio-funes-011-700.webp" alt="La Cruz In Memoriam a la salida del paso" loading="lazy" style="aspect-ratio: 1.499"></a><figcaption>Foto: Sergio Funes</figcaption></figure><figure><a href="./fotos/alberto-olmo-031-1500.webp"><img src="./fotos/alberto-olmo-031-700.webp" alt="Hermano tocando el bombo ante la Virgen" loading="lazy" style="aspect-ratio: 0.75"></a><figcaption>Foto: Alberto Olmo</figcaption></figure><figure><a href="./fotos/silvia-belloc-015-1500.webp"><img src="./fotos/silvia-belloc-015-700.webp" alt="Rostro de Jesús de la Humillación" loading="lazy" style="aspect-ratio: 0.665"></a><figcaption>Foto: Silvia Belloc</figcaption></figure><figure><a href="./fotos/jorge-carbo-029-1500.webp"><img src="./fotos/jorge-carbo-029-700.webp" alt="La aureola de la Virgen y la luna llena" loading="lazy" style="aspect-ratio: 0.667"></a><figcaption>Foto: Jorge Carbó</figcaption></figure><figure><a href="./fotos/alberto-olmo-006-1500.webp"><img src="./fotos/alberto-olmo-006-700.webp" alt="Jesús de la Humillación y la Virgen de la Amargura juntos en el paso" loading="lazy" style="aspect-ratio: 0.667"></a><figcaption>Foto: Alberto Olmo</figcaption></figure><figure><a href="./fotos/sergio-funes-012-1500.webp"><img src="./fotos/sergio-funes-012-700.webp" alt="Hermano con una vela encendida" loading="lazy" style="aspect-ratio: 0.667"></a><figcaption>Foto: Sergio Funes</figcaption></figure><figure><a href="./fotos/jorge-carbo-003-1500.webp"><img src="./fotos/jorge-carbo-003-700.webp" alt="La Virgen de la Amargura entre las farolas de la calle" loading="lazy" style="aspect-ratio: 0.667"></a><figcaption>Foto: Jorge Carbó</figcaption></figure></div>
+</section>
+
 <section aria-label="La cofradía en cifras" style="max-width: 1120px; margin: 0 auto; padding: clamp(48px, 6cqw, 80px) 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px; text-align: center">
-<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.1; font-variant-numeric: lining-nums">228</div><div style="color: #6B6252">hermanos</div></div>
-<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.1; font-variant-numeric: lining-nums">1991</div><div style="color: #6B6252">año de fundación</div></div>
-<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.1; font-variant-numeric: lining-nums">5</div><div style="color: #6B6252">secciones</div></div>
+<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.1; font-variant-numeric: lining-nums" data-cuenta>228</div><div style="color: #6B6252">hermanos</div></div>
+<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.1; font-variant-numeric: lining-nums" data-cuenta>1991</div><div style="color: #6B6252">año de fundación</div></div>
+<div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.1; font-variant-numeric: lining-nums" data-cuenta>5</div><div style="color: #6B6252">secciones</div></div>
 </section>
 
 <section id="hermano" style="background: #FAF8F5; border-top: 1px solid #DDD2B8">

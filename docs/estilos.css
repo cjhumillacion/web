@@ -24,3 +24,49 @@ x-vista,x-si{display:contents}
 #aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;padding:12px 18px;border-radius:6px;background:#111111;color:#FFFFFF;border:1px solid #C9A227;font:500 14px/1.45 Montserrat,Arial,sans-serif;z-index:9}
 .cjh:has(#solicitud) #boton-dudas{display:none!important}
 .credito{position:absolute;right:0;bottom:0;padding:4px 10px;background:rgba(17,17,17,0.72);color:#F5F1E8;font-size:12px;line-height:1.5;border-top-left-radius:6px}
+
+/* ── Portada ── */
+.portada{overflow:hidden;min-height:min(92svh,880px);display:flex;flex-direction:column}
+#laminas,.lamina,.lamina::after{position:absolute;inset:0}
+.lamina{opacity:0;transition:opacity 1.6s ease}
+.lamina[data-activa]{opacity:1}
+.lamina img{width:100%;height:100%;object-fit:cover}
+.lamina::after{content:"";background:linear-gradient(rgba(17,17,17,0.7),rgba(17,17,17,0.08) 22%,rgba(17,17,17,0.2) 38%,rgba(17,17,17,0.86) 74%,#111111);pointer-events:none}
+.portada-texto{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:18px;padding:300px 24px 40px;text-shadow:0 1px 14px rgba(17,17,17,0.7)}
+.portada-texto>img{height:92px;width:auto}
+.credito-movil{display:none}
+@media (max-width:760px){.credito-ancho{display:none}.credito-movil{display:block}.portada-texto{padding-top:260px}}
+.lamina .credito{z-index:1;left:0;right:auto;border-radius:0 6px 0 0}
+#mandos{display:flex;align-items:center;gap:4px;min-height:44px}
+#mandos button{width:36px;height:44px;padding:0;background:none;border:0;cursor:pointer;display:grid;place-items:center;color:#F5F1E8}
+#mandos i{width:9px;height:9px;transform:rotate(45deg);border:1px solid #C9A227;transition:background .4s,scale .4s}
+#mandos [aria-current=true] i{background:#C9A227;scale:1.35}
+
+/* ── Tira de fotos ── */
+.tira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px max(24px,calc((100cqw - 1072px)/2)) 16px;scrollbar-width:thin;scrollbar-color:#C9A227 transparent;overscroll-behavior-x:contain}
+.tira figure{margin:0;flex:none;scroll-snap-align:center}
+.tira img{display:block;height:clamp(260px,34cqw,400px);width:auto;border-radius:8px;background:#E9E1CF}
+.tira figcaption{margin-top:8px;font-size:14px;color:#6B6252}
+
+/* ── Visor de fotos ── */
+#visor{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111111;color:#F5F1E8;font:500 14px/1.5 Montserrat,Arial,sans-serif;overflow:hidden}
+#visor[open]{display:grid;grid-template-rows:1fr auto}
+#visor img{width:100%;height:100%;min-height:0;object-fit:contain;padding:16px;box-sizing:border-box;touch-action:pan-y pinch-zoom}
+#visor .marco{min-height:0;overflow:hidden}
+#visor .barra{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 16px 20px}
+#visor p{margin:0;min-width:12em;text-align:center}
+#visor button{min-width:48px;height:48px;background:none;border:1px solid #8A7440;border-radius:4px;color:#F5F1E8;font:inherit;font-size:18px;cursor:pointer}
+
+/* ── Detalles al pasar el ratón y entre páginas ── */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+a:has(>img){overflow:hidden;border-radius:8px}
+a>img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+a:hover>img{transform:scale(1.04)}
+article{transition:transform .35s ease}
+article:hover{transform:translateY(-4px)}
+}
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+.lamina[data-activa] img{animation:acercar 9s ease-out both}
+@keyframes acercar{from{transform:scale(1)}to{transform:scale(1.06)}}
+}

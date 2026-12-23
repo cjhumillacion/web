@@ -69,10 +69,19 @@ function fotos(html) {
   });
 }
 
+// <tira ids="…"></tira>: fila de fotos enteras que se desliza hacia los lados
+function tiras(html) {
+  return html.replace(/<tira ids="([^"]+)"><\/tira>/g, (_, ids) => `<div class="tira" tabindex="0" role="group" aria-label="Fotos. Desliza para ver más">${ids.split(' ').map((id) => {
+    const f = FOTOS.find((x) => x.id === id);
+    if (!f) throw new Error('No existe la foto ' + id);
+    return `<figure><a href="/fotos/${id}-1500.webp"><img src="/fotos/${id}-700.webp" alt="${esc(f.texto)}" loading="lazy" style="aspect-ratio: ${f.forma}"></a><figcaption>Foto: ${esc(f.autor)}</figcaption></figure>`;
+  }).join('')}</div>`);
+}
+
 const SALIDA = 'docs/', src = (f) => leer('src/' + f, 'utf8');
 rmSync(SALIDA, { recursive: true, force: true });
 cpSync('src/publico', SALIDA, { recursive: true });
-for (const f of ['estilos.css', 'motor.js', 'comun.js', 'fotos.js']) cpSync('src/' + f, SALIDA + f);
+for (const f of ['estilos.css', 'motor.js', 'comun.js', 'efectos.js', 'fotos.js']) cpSync('src/' + f, SALIDA + f);
 if (existsSync('src/logica')) cpSync('src/logica', SALIDA + 'logica', { recursive: true });
 escribir(SALIDA + '.nojekyll', '');
 mkdirSync(SALIDA + 'vistas');
@@ -81,7 +90,7 @@ for (const [id, [titulo, descripcion]] of Object.entries(PAGINAS)) {
   const inicio = id === 'inicio', base = inicio ? './' : '../';
   // Los enlaces se escriben como /pagina/ y aquí pasan a relativos: valen en /web y en el dominio final
   const relativos = (t) => t.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${base}`).replace(/, \/fotos\//g, `, ${base}fotos/`);
-  let contenido = relativos(fotos(src(`paginas/${id}.html`))), guion = '';
+  let contenido = relativos(tiras(fotos(src(`paginas/${id}.html`)))), guion = '';
   if (existsSync(`src/logica/${id}.js`)) {
     const { default: Clase } = await import(`./src/logica/${id}.js`);
     const partes = contenido.split('</header>').map(compilar);
@@ -109,6 +118,7 @@ ${contenido}
 ${relativos(src('pie.html'))}
 <div id="aviso" role="status" hidden></div>
 <script src="${base}comun.js" defer></script>
+<script src="${base}efectos.js" defer></script>
 ${guion}</body>
 </html>
 `;
