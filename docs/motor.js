@@ -2,6 +2,7 @@
 // Cada página de src/logica hereda de Pagina: guarda su estado y, al cambiarlo, se repinta.
 
 export class Pagina {
+  suave = false;
   setState(cambio) {
     Object.assign(this.state, cambio);
     this.repintar?.();
@@ -42,7 +43,10 @@ export function arrancar(Clase, vistas) {
       igualar(zona, molde.content);
     });
   };
-  pagina.repintar = pintar;
+  // Al elegir un filtro o un día, lo que sale se desvanece y lo que queda se desliza a su sitio.
+  // Solo en las páginas que lo piden (suave = true): en los formularios molestaría al escribir.
+  const delicado = pagina.suave && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  pagina.repintar = () => (delicado ? document.startViewTransition(pintar) : pintar());
   for (const tipo of ['click', 'input', 'change']) {
     document.addEventListener(tipo, (e) => {
       const el = e.target.closest?.(`[data-on^="${tipo}:"]`);

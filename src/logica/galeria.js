@@ -2,6 +2,7 @@ import { Pagina } from '../motor.js';
 import { FOTOS } from '../fotos.js';
 
 export default class extends Pagina {
+  suave = true;
   constructor() {
     super();
     this.state = { filtro: 'todo' };

@@ -1,6 +1,7 @@
 import { Pagina } from '../motor.js';
 
 export default class extends Pagina {
+  suave = true;
   constructor() {
     super();
     this.state = { filtro: 'todo' };

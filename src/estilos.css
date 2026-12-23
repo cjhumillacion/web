@@ -51,3 +51,9 @@ article:hover{transform:translateY(-4px)}
 @media (prefers-reduced-motion:no-preference){
 @view-transition{navigation:auto}
 }
+
+/* ── Cambios suaves al filtrar y al pasar de página ── */
+::view-transition{pointer-events:none}
+#boton-dudas{view-transition-name:dudas}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.1,.2,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
