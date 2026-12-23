@@ -1,5 +1,4 @@
 import { Pagina } from '../motor.js';
-import { AGENDA } from '../datos.js';
 
 export default class extends Pagina {
   suave = true;
@@ -9,19 +8,19 @@ export default class extends Pagina {
   }
   // Solo actos públicos. Ensayos, horarios y Capítulo se ven en Mi Cofradía, con sesión iniciada.
   cargar() {
-    return AGENDA.map((a) => ({ ...a, f: a.fecha, ini: a.hora, hora: a.hora || a.nota }));
-  }
-  // Meses que se pueden ver: desde el del próximo acto hasta el del último
-  meses(actos) {
-    const hoy = new Date(), clave = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`;
-    const futuros = actos.map((a) => a.f.slice(0, 7)).filter((m) => m >= clave);
-    let [anio, mes] = (futuros[0] ?? clave).split('-').map(Number);
-    const fin = futuros.at(-1) ?? clave, lista = [];
-    for (;;) {
-      lista.push([anio, mes - 1]);
-      if (`${anio}-${String(mes).padStart(2, '0')}` >= fin) return lista;
-      if (++mes > 12) { mes = 1; anio++; }
-    }
+    const sf = 'Parroquia de San Felipe', sin = 'Hora y lugar por confirmar', hc = 'Hora por confirmar';
+    return [
+      ['2027-01-09', 'acto', 'Empiezan los ensayos', '', '', 'Sección de Instrumentos'],
+      ['2027-01-17', 'culto', 'Misa mensual', '12:00', sf],
+      ['2027-02-07', 'acto', 'Ensayo Solidario', '', 'Parque del Agua, paseo de la Noria', hc],
+      ['2027-02-20', 'culto', 'Fiesta Titular', '', sf, hc],
+      ['2027-02-21', 'culto', 'Misa mensual', '12:00', sf],
+      ['2027-02-27', 'acto', 'Exaltación infantil', '', '', sin],
+      ['2027-02-28', 'acto', 'Exaltación de adultos', '', '', sin],
+      ['2027-03-21', 'procesion', 'Procesión del Vía Crucis', '19:00', 'Domingo de Ramos. Salida de San Felipe'],
+      ['2027-03-24', 'procesion', 'Procesión de la Amargura', '21:30', 'Miércoles Santo. Salida de San Felipe'],
+      ['2027-03-26', 'procesion', 'Procesión del Santo Entierro', '', 'Viernes Santo', hc]
+    ].map(([f, tipo, titulo, ini, lugar, nota]) => ({ f, tipo, titulo, ini, lugar, hora: ini || nota }));
   }
   // Fichero .ics: lo abren Google Calendar, iPhone y Outlook. Sin hora, el acto ocupa el día entero.
   ics(actos) {
@@ -32,7 +31,7 @@ export default class extends Pagina {
       'BEGIN:DAYLIGHT', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'END:DAYLIGHT', 'END:VTIMEZONE'];
     const sello = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
     const evs = actos.flatMap((a) => [
-      'BEGIN:VEVENT', `UID:${a.f}-${a.clave}@jesusdelahumillacion.com`, `DTSTAMP:${sello}`,
+      'BEGIN:VEVENT', `UID:${a.f}-${a.tipo}@jesusdelahumillacion.com`, `DTSTAMP:${sello}`,
       a.ini ? `DTSTART;TZID=Europe/Madrid:${d(a.f, a.ini)}` : `DTSTART;VALUE=DATE:${a.f.replace(/-/g, '')}`,
       `SUMMARY:${esc(a.titulo)}`, ...(a.lugar ? [`LOCATION:${esc(a.lugar)}`] : []), 'END:VEVENT']);
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CJH//Agenda//ES', ...zona, ...evs, 'END:VCALENDAR', ''].join('\r\n');
@@ -52,7 +51,7 @@ export default class extends Pagina {
       procesion: 'background: #111111; color: #FFFFFF; border: 1px solid #111111',
       acto: 'background: #FFFFFF; color: #111111; border: 2px solid #7A6536'
     };
-    const MESES = this.meses(actos);
+    const MESES = [[2027, 0], [2027, 1], [2027, 2]];
     const mayus = (t) => t[0].toUpperCase() + t.slice(1);
     const nombreMes = ([a, m]) => mayus(new Date(a, m, 1).toLocaleDateString('es-ES', { month: 'long' })) + ' ' + a;
     const clave = ([a, m]) => `${a}-${String(m + 1).padStart(2, '0')}`;

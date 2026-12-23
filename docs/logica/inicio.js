@@ -1,6 +1,4 @@
 import { Pagina } from '../motor.js';
-import { NOTICIAS, AGENDA } from '../datos.js';
-import { ficha } from '../noticias.js';
 
 export default class extends Pagina {
   constructor() {
@@ -26,21 +24,15 @@ export default class extends Pagina {
     let fecha = this.ramos(hoy.getFullYear());
     if (fecha < hoy) fecha = this.ramos(hoy.getFullYear() + 1);
     const dias = Math.round((fecha - hoy) / 86400000);
-    // Los tres actos siguientes: los que ya han pasado se quitan solos
-    const clave = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
-    const actos = AGENDA.filter((a) => a.fecha >= clave).slice(0, 3).map((a) => ({
-      dia: String(Number(a.fecha.slice(8))),
-      mes: new Date(a.fecha + 'T12:00').toLocaleDateString('es-ES', { month: 'long' }),
-      titulo: a.titulo,
-      lugar: [a.hora || a.nota, a.lugar].filter(Boolean).join('. '),
-      tipo: { culto: 'Culto', procesion: 'Procesión', acto: 'Acto' }[a.tipo]
-    }));
     return {
       dias,
       textoDias: dias === 1 ? 'día' : 'días',
       fechaRamos: fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }),
-      actos, sinActos: !actos.length,
-      noticias: NOTICIAS.slice(0, 3).map((n) => ficha(n, './'))
+      actos: [
+        { dia: '9', mes: 'enero', titulo: 'Empiezan los ensayos', lugar: 'Sección de Instrumentos', tipo: 'Acto' },
+        { dia: '17', mes: 'enero', titulo: 'Misa mensual', lugar: '12:00, parroquia de San Felipe', tipo: 'Culto' },
+        { dia: '7', mes: 'febrero', titulo: 'Ensayo Solidario', lugar: 'Parque del Agua. Hora por confirmar', tipo: 'Acto' }
+      ]
     };
   }
 }
