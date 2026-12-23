@@ -4,7 +4,7 @@ export default [
 <img src="../escudo.png" alt="Escudo de la cofradía" style="height: 96px; width: auto">
 <h1 style="font-size: clamp(38px, 5cqw, 60px); line-height: 1.08">Galería</h1>
 <div style="width: 72px; height: 1px; background: #C9A227"></div>
-<p style="margin: 0; font-size: 17px; max-width: 34em; color: #F5F1E8; text-wrap: balance">La cofradía, en imágenes. Toca una foto para verla en grande.</p>
+<p style="margin: 0; font-size: 17px; max-width: 34em; color: #F5F1E8; text-wrap: balance">La cofradía, en imágenes. Toca una para verla en grande.</p>
 </div>
 `,
 (v, on, esc) => `
