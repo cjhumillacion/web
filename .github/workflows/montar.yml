@@ -7,7 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
 concurrency: montar
 jobs:
   montar:
@@ -15,9 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node construir.mjs
-      - name: Guardar docs/ si ha cambiado y pedir a GitHub que lo publique
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Guardar docs/ si ha cambiado
         run: |
           git add docs
           if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
@@ -25,4 +22,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Web montada automáticamente"
           git push
-          gh api -X POST "repos/${{ github.repository }}/pages/builds"
