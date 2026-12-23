@@ -235,7 +235,7 @@ content:
     label: Páginas
     type: group
     items:
-      - name: inicio
+      - name: pagina-inicio
         label: Portada
         type: file
         path: src/datos/paginas/inicio.json
@@ -340,7 +340,7 @@ content:
           - name: texto_4
             label: Texto de «Sección de Instrumentos»
             type: text
-      - name: cofradia
+      - name: pagina-cofradia
         label: La Cofradía
         type: file
         path: src/datos/paginas/cofradia.json
@@ -450,7 +450,7 @@ content:
             type: file
             options:
               media: documentos
-      - name: historia
+      - name: pagina-historia
         label: Historia
         type: file
         path: src/datos/paginas/historia.json
@@ -704,7 +704,7 @@ content:
               - name: texto
                 label: Texto
                 type: text
-      - name: habito
+      - name: pagina-habito
         label: Hábito y emblema
         type: file
         path: src/datos/paginas/habito.json
@@ -823,7 +823,7 @@ content:
               - name: texto
                 label: Texto
                 type: string
-      - name: junta-de-gobierno
+      - name: pagina-junta-de-gobierno
         label: Junta de Gobierno
         type: file
         path: src/datos/paginas/junta-de-gobierno.json
@@ -907,7 +907,7 @@ content:
           - name: texto_2
             label: Texto de «¿Quieres hablar con la Junta?»
             type: text
-      - name: titulares
+      - name: pagina-titulares
         label: Sagrados Titulares
         type: file
         path: src/datos/paginas/titulares.json
@@ -1088,7 +1088,7 @@ content:
           - name: texto_7
             label: Texto de «Camareras y mayordomos»
             type: text
-      - name: jesus-de-la-humillacion
+      - name: pagina-jesus-de-la-humillacion
         label: Jesús de la Humillación
         type: file
         path: src/datos/paginas/jesus-de-la-humillacion.json
@@ -1204,7 +1204,7 @@ content:
                       label: Un poco abajo
                     - value: abajo
                       label: Abajo
-      - name: maria-santisima-de-la-amargura
+      - name: pagina-maria-santisima-de-la-amargura
         label: María Santísima de la Amargura
         type: file
         path: src/datos/paginas/maria-santisima-de-la-amargura.json
@@ -1320,7 +1320,7 @@ content:
                       label: Un poco abajo
                     - value: abajo
                       label: Abajo
-      - name: parroquia
+      - name: pagina-parroquia
         label: Parroquia de San Felipe
         type: file
         path: src/datos/paginas/parroquia.json
@@ -1463,7 +1463,7 @@ content:
               - name: texto
                 label: Texto
                 type: text
-      - name: semana-santa
+      - name: pagina-semana-santa
         label: Semana Santa
         type: file
         path: src/datos/paginas/semana-santa.json
@@ -1793,7 +1793,7 @@ content:
               - name: texto
                 label: Texto
                 type: text
-      - name: todo-el-ano
+      - name: pagina-todo-el-ano
         label: Todo el año
         type: file
         path: src/datos/paginas/todo-el-ano.json
@@ -1909,7 +1909,7 @@ content:
                       label: Un poco abajo
                     - value: abajo
                       label: Abajo
-      - name: obra-social
+      - name: pagina-obra-social
         label: Obra Social
         type: file
         path: src/datos/paginas/obra-social.json
@@ -1980,7 +1980,7 @@ content:
           - name: texto_4
             label: Texto de «¿Quieres ayudar?»
             type: text
-      - name: secciones
+      - name: pagina-secciones
         label: Secciones
         type: file
         path: src/datos/paginas/secciones.json
@@ -2170,7 +2170,7 @@ content:
           - name: texto_7
             label: Texto de «¿Quieres salir con nosotros?»
             type: text
-      - name: instrumentos
+      - name: pagina-instrumentos
         label: Sección de Instrumentos
         type: file
         path: src/datos/paginas/instrumentos.json
@@ -2293,7 +2293,7 @@ content:
           - name: texto_5
             label: Texto de «Toca con nosotros»
             type: string
-      - name: hermanas-de-mantilla
+      - name: pagina-hermanas-de-mantilla
         label: Hermanas de Mantilla
         type: file
         path: src/datos/paginas/hermanas-de-mantilla.json
@@ -2364,7 +2364,7 @@ content:
           - name: texto_4
             label: Texto de «¿Quieres salir con nosotros?»
             type: text
-      - name: seccion-infantil
+      - name: pagina-seccion-infantil
         label: Sección Infantil
         type: file
         path: src/datos/paginas/seccion-infantil.json
@@ -2438,7 +2438,7 @@ content:
           - name: texto_5
             label: Texto de «¿Quieres salir con nosotros?»
             type: string
-      - name: velas
+      - name: pagina-velas
         label: Velas
         type: file
         path: src/datos/paginas/velas.json
@@ -2509,7 +2509,7 @@ content:
           - name: texto_4
             label: Texto de «¿Quieres salir con nosotros?»
             type: text
-      - name: atributos
+      - name: pagina-atributos
         label: Atributos
         type: file
         path: src/datos/paginas/atributos.json
@@ -2580,7 +2580,7 @@ content:
           - name: texto_4
             label: Texto de «¿Quieres salir con nosotros?»
             type: text
-      - name: hazte-hermano
+      - name: pagina-hazte-hermano
         label: Hazte hermano
         type: file
         path: src/datos/paginas/hazte-hermano.json
@@ -2634,7 +2634,7 @@ content:
             type: file
             options:
               media: documentos
-      - name: contacto
+      - name: pagina-contacto
         label: Contacto
         type: file
         path: src/datos/paginas/contacto.json
@@ -2699,7 +2699,7 @@ content:
           - name: apartado
             label: Título «Síguenos»
             type: string
-      - name: actualidad
+      - name: pagina-actualidad
         label: Actualidad
         type: file
         path: src/datos/paginas/actualidad.json
@@ -2735,7 +2735,7 @@ content:
                 type: file
                 options:
                   media: documentos
-      - name: agenda
+      - name: pagina-agenda
         label: Agenda
         type: file
         path: src/datos/paginas/agenda.json
@@ -2755,7 +2755,7 @@ content:
           - name: texto_2
             label: Texto de «¿Eres hermano?»
             type: text
-      - name: galeria
+      - name: pagina-galeria
         label: Galería
         type: file
         path: src/datos/paginas/galeria.json
@@ -2769,7 +2769,7 @@ content:
           - name: texto
             label: Frase de la cabecera
             type: string
-      - name: mi-cofradia
+      - name: pagina-mi-cofradia
         label: Mi Cofradía
         type: file
         path: src/datos/paginas/mi-cofradia.json
@@ -2795,7 +2795,7 @@ content:
           - name: texto_3
             label: Texto de «¿Llevas la web?»
             type: string
-      - name: aviso-legal
+      - name: pagina-aviso-legal
         label: Aviso legal
         type: file
         path: src/datos/paginas/aviso-legal.json
@@ -2848,7 +2848,7 @@ content:
           - name: texto_10
             label: Texto de «Cookies»
             type: text
-      - name: pie
+      - name: pagina-pie
         label: Pie de página
         type: file
         path: src/datos/paginas/pie.json
