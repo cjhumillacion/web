@@ -1,64 +1,20 @@
 {
   "titulo": "Sagrados Titulares",
-  "texto": "Las imágenes a las que rezamos y que dan nombre a nuestra cofradía.",
+  "texto": "Hablar de la Cofradía es hacerlo, ante todo, de sus Imágenes Titulares puesto que, además de conformar uno de los principales ejes de la vida de la Cofradía y una de sus razones de ser, cumplen una función catequética de primer orden.",
   "foto": {
     "foto": "/fotos/oscar-puigdevall-001-1500.webp",
     "autor": "Oscar Puigdevall",
     "encuadre": "arriba"
   },
   "apartado": "Jesús de la Humillación",
-  "texto_2": "Jesús en el momento en que Pilato se lava las manos y lo condena a muerte. Sale en procesión el Domingo de Ramos.",
+  "texto_2": "La imagen de «Jesús de la Humillación» representa a nuestro Señor en el momento en que Poncio Pilato le condenó a morir como si fuese un peligroso malhechor; en la más completa soledad, abandonado, traicionado y negado por sus propios discípulos; incomprendido y ultrajado por sus coetáneos; desprestigiado y perseguido por los poderosos; despreciado y torturado por sus verdugos.",
   "foto_2": {
     "foto": "/fotos/jorge-carbo-025-1500.webp",
     "autor": "Jorge Carbó",
     "encuadre": "casi-arriba"
   },
   "apartado_2": "María Santísima de la Amargura",
-  "texto_3": "La Madre que acompaña el dolor de su Hijo. Recorre las calles de Zaragoza en la noche del Miércoles Santo.",
+  "texto_3": "La imagen cotitular de la Cofradía es María Santísima bajo la advocación de la Amargura. Una advocación pasionista, especialmente difundida por las órdenes franciscanas y servitas, que hace referencia al estado de ánimo producido en María al conocer el suplicio y humillaciones a las que estaba siendo sometido su Hijo Jesucristo y a la cercanía de su cruenta muerte tras la sentencia impuesta por Pilato. Transida de amargo dolor y hondo sufrimiento, se encamina al encuentro de Jesús en su tortuosa senda hacia el Gólgota.",
   "apartado_3": "San Felipe y Santiago el Menor",
-  "texto_4": "Son los patronos de la cofradía, en agradecimiento a la parroquia que nos acogió incluso antes de la fundación. La Iglesia los celebra juntos el 3 de mayo, porque sus reliquias se guardan juntas en Roma.",
-  "lista": [
-    {
-      "foto": {
-        "foto": "",
-        "autor": "",
-        "encuadre": "centro"
-      },
-      "nombre": "San Felipe",
-      "texto": "Apóstol, nacido en Betsaida. Se le reconoce por la cruz en forma de T. En nuestro escudo, la palma del martirio."
-    },
-    {
-      "foto": {
-        "foto": "",
-        "autor": "",
-        "encuadre": "centro"
-      },
-      "nombre": "Santiago el Menor",
-      "texto": "Apóstol, hijo de Alfeo y primer obispo de Jerusalén. Se le reconoce por la maza de batanero, que está también en nuestro escudo."
-    }
-  ],
-  "apartado_4": "Otras imágenes",
-  "texto_5": "Tres imágenes que nos acompañaron en las procesiones de los primeros años.",
-  "lista_2": [
-    {
-      "nombre": "La primera imagen de Jesús",
-      "texto": "Atribuida a José Alegre y propiedad de la parroquia. Salió hasta 2002 y hoy está en nuestra sede."
-    },
-    {
-      "nombre": "La primera imagen de la Amargura",
-      "texto": "Cedida por la Orden Franciscana Seglar. Salió con nosotros hasta 1997 y está en el convento de Santa Catalina."
-    },
-    {
-      "nombre": "Santísimo Cristo de los Mártires",
-      "texto": "De principios del siglo XVIII, propiedad de la parroquia de San Gil. Lo llevamos cada Miércoles Santo hasta 2004."
-    }
-  ],
-  "foto_3": {
-    "foto": "/fotos/jorge-carbo-026-1500.webp",
-    "autor": "Jorge Carbó",
-    "encuadre": "casi-arriba"
-  },
-  "apartado_5": "Camareras y mayordomos",
-  "texto_6": "Son los hermanos y hermanas que visten a las imágenes y cuidan de su ropa, su altar y sus pasos durante todo el año. Lo hacen desde la fundación de la cofradía.",
-  "texto_7": "Puede unirse cualquier hermano que quiera. Los coordina el Hermano Cetro."
+  "texto_4": "Nuestra Cofradía, en agradecimiento por el apoyo recibido por la [Parroquia de San Felipe y Santiago el Menor](/parroquia/) y como muestra de nuestra total implicación en la vida parroquial, quiso incorporar a sus titulares, los apóstoles San Felipe y Santiago el Menor, como Patrones."
 }

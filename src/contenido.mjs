@@ -69,7 +69,10 @@ export function rellenar(html, datos, autores) {
 }
 
 // ── Páginas de lectura: índice, apartados con su foto, notas y autor ──
-const SENAS = [['identidad', 'Señas de identidad y misión'], ['asociacion-publica-de-fieles', 'Asociación pública de fieles'], ['antecedentes-fundacionales', 'Antecedentes fundacionales'], ['historia', 'Historia de la Cofradía'], ['habito', 'El hábito penitencial y la medalla'], ['atributos', 'Los atributos procesionales']];
+const GRUPOS = [
+  ['Señas de identidad', [['identidad', 'Señas de identidad y misión'], ['asociacion-publica-de-fieles', 'Asociación pública de fieles'], ['antecedentes-fundacionales', 'Antecedentes fundacionales'], ['historia', 'Historia de la Cofradía'], ['habito', 'El hábito penitencial y la medalla'], ['atributos', 'Los atributos procesionales']]],
+  ['Sagrados Titulares', [['culto-a-las-imagenes', 'El culto a las imágenes titulares'], ['jesus-de-la-humillacion', 'Jesús de la Humillación'], ['maria-santisima-de-la-amargura', 'María Santísima de la Amargura'], ['san-felipe-y-santiago-el-menor', 'San Felipe y Santiago el Menor'], ['otras-imagenes', 'Nuestras otras imágenes'], ['camareras-y-mayordomos', 'Camareras y Mayordomos']]],
+];
 
 export function articulo(id, d, autores) {
   const lista = (d.apartados ?? []).filter((a) => a && (a.titulo || a.texto)).map((a) => ({ ...a, anio: String(a.anio ?? '').trim() }));
@@ -82,24 +85,25 @@ export function articulo(id, d, autores) {
     return `<figure class="${im.forma < 1 ? 'alta' : 'ancha'}"><a href="${im.grande}"><img src="${im.mini}" srcset="${im.mini} 700w, ${im.grande} ${Math.max(im.ancho, 701)}w" sizes="(max-width: 700px) 100vw, ${im.forma < 1 ? 320 : 720}px" alt="${de?.texto ?? ''}" loading="lazy" style="aspect-ratio: ${im.forma}"></a><figcaption>${autor ? `Foto: ${texto(autor)}` : ''}</figcaption></figure>`;
   };
   const clave = (a, i) => (a.anio ? `a${a.anio}` : `apartado-${i + 1}`);
-  const indice = lista.map((a, i) => `<li><a href="#${clave(a, i)}"${a.anio ? ` title="${texto(a.titulo)}"` : ''}>${texto(a.anio || a.titulo)}</a></li>`).join('') + (hayNotas ? '<li><a href="#notas">Notas de referencia</a></li>' : '');
-  const apartado = (a, i) => `<section class="bloque" id="${clave(a, i)}">${a.anio ? `<div class="anio">${texto(a.anio)}</div>` : ''}<h2>${texto(a.titulo)}</h2>${figura(a.foto)}${parrafos(String(a.texto ?? ''), hayNotas)}</section>`;
+  const conIndice = lista.filter((a) => a.anio || a.titulo).length > 1;
+  const indice = lista.map((a, i) => (a.anio || a.titulo) && `<li><a href="#${clave(a, i)}"${a.anio ? ` title="${texto(a.titulo)}"` : ''}>${texto(a.anio || a.titulo)}</a></li>`).filter(Boolean).join('') + (hayNotas ? '<li><a href="#notas">Notas de referencia</a></li>' : '');
+  const apartado = (a, i) => `<section class="bloque${a.anio || a.titulo ? '' : ' sigue'}" id="${clave(a, i)}">${a.anio ? `<div class="anio">${texto(a.anio)}</div>` : ''}${a.titulo ? `<h2>${texto(a.titulo)}</h2>` : ''}${figura(a.foto)}${parrafos(String(a.texto ?? ''), hayNotas)}</section>`;
   // Una nota puede tener varios párrafos: los que no empiezan por [número] siguen a la anterior
   const notas = hayNotas ? `<section class="bloque notas" id="notas"><h2>Notas de referencia</h2>${parrafos(d.notas).replace(/<p style="margin: 0">\[(\d+)\]/g, '<p style="margin: 0" id="nota-$1">[$1]')}</section>` : '';
   const licencia = 'https://creativecommons.org/licenses/by-nc/3.0/es/';
   const creditos = parrafos(String(d.creditos ?? '')).replace(/Licencia Creative Commons Reconocimiento-NoComercial 3\.0 España/, (t) => `<a href="${licencia}" target="_blank" rel="noopener license">${t}</a>`);
-  const yo = SENAS.findIndex(([s]) => s === id);
-  return `<div class="articulo${anios ? ' anios' : ''}">
-<nav class="indice" aria-label="En esta página"><div class="titulo">En esta página</div><ol>${indice}</ol></nav>
+  const [grupo, paginas] = GRUPOS.find(([, p]) => p.some(([s]) => s === id));
+  return `<div class="articulo${anios ? ' anios' : ''}${conIndice ? '' : ' sin-indice'}">
+${conIndice ? `<nav class="indice" aria-label="En esta página"><div class="titulo">En esta página</div><ol>${indice}</ol></nav>` : ''}
 <div class="prosa">
-<details class="indice-movil"><summary>En esta página</summary><ol>${indice}</ol></details>
+${conIndice ? `<details class="indice-movil"><summary>En esta página</summary><ol>${indice}</ol></details>` : ''}
 <section class="bloque entrada">${figura(d.foto)}${parrafos(String(d.texto ?? ''), hayNotas)}</section>
 ${lista.map(apartado).join('\n')}
 ${notas}
 <section class="bloque creditos">${creditos}</section>
 </div>
 </div>
-<section class="mas"><div><h2>Señas de identidad</h2><div class="tarjetas">${SENAS.filter((_, i) => i !== yo).map(([s, t]) => `<a href="/${s}/">${t}</a>`).join('')}<a href="/documentos/estatutos-y-reglamento.pdf">Estatutos y Reglamento (PDF)</a></div></div></section>`;
+<section class="mas"><div><h2>${grupo}</h2><div class="tarjetas">${paginas.filter(([s]) => s !== id).map(([s, t]) => `<a href="/${s}/">${t}</a>`).join('')}${grupo === 'Señas de identidad' ? '<a href="/documentos/estatutos-y-reglamento.pdf">Estatutos y Reglamento (PDF)</a>' : ''}</div></div></section>`;
 }
 
 // Foto de fondo de la portada: una para el ordenador y otra, si se quiere, para el móvil

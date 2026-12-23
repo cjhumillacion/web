@@ -847,7 +847,7 @@ content:
             label: Título de la página
             type: string
           - name: texto
-            label: Frase de la cabecera
+            label: Introducción
             type: text
           - name: foto
             label: Foto
@@ -878,10 +878,10 @@ content:
                     - value: abajo
                       label: Abajo
           - name: apartado
-            label: Título «Jesús de la Humillación»
+            label: Título de Jesús
             type: string
           - name: texto_2
-            label: Texto de «Jesús de la Humillación»
+            label: Texto de Jesús
             type: text
           - name: foto_2
             label: Foto de «Jesús de la Humillación»
@@ -912,75 +912,35 @@ content:
                     - value: abajo
                       label: Abajo
           - name: apartado_2
-            label: Título «María Santísima de la Amargura»
+            label: Título de la Virgen
             type: string
           - name: texto_3
-            label: Texto de «María Santísima de la Amargura»
+            label: Texto de la Virgen
             type: text
           - name: apartado_3
-            label: Título «San Felipe y Santiago el Menor»
+            label: Título de los patronos
             type: string
           - name: texto_4
-            label: Texto de «San Felipe y Santiago el Menor»
+            label: Texto de los patronos
             type: text
-          - name: lista
-            label: Lista de «San Felipe y Santiago el Menor»
-            type: object
-            list: true
-            fields:
-              - name: foto
-                label: Foto
-                type: object
-                fields:
-                  - name: foto
-                    label: Foto
-                    type: image
-                    options:
-                      media: fotos
-                  - name: autor
-                    label: Autor de la foto
-                    type: string
-                  - name: encuadre
-                    label: Qué parte se ve si hay que recortar
-                    type: select
-                    default: centro
-                    options:
-                      values:
-                        - value: arriba
-                          label: Arriba
-                        - value: casi-arriba
-                          label: Un poco arriba
-                        - value: centro
-                          label: Centro
-                        - value: casi-abajo
-                          label: Un poco abajo
-                        - value: abajo
-                          label: Abajo
-              - name: nombre
-                label: Título
-                type: string
-              - name: texto
-                label: Texto
-                type: text
-          - name: apartado_4
-            label: Título «Otras imágenes»
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+      - name: pagina-culto-a-las-imagenes
+        label: El culto a las imágenes titulares
+        type: file
+        path: src/datos/paginas/culto-a-las-imagenes.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
             type: string
-          - name: texto_5
-            label: Texto de «Otras imágenes»
+          - name: texto
+            label: Introducción
             type: text
-          - name: lista_2
-            label: Lista de «Otras imágenes»
-            type: object
-            list: true
-            fields:
-              - name: nombre
-                label: Título
-                type: string
-              - name: texto
-                label: Texto
-                type: text
-          - name: foto_3
-            label: Foto de «Otras imágenes»
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+          - name: foto
+            label: Foto de la introducción (opcional)
             type: object
             fields:
               - name: foto
@@ -991,30 +951,39 @@ content:
               - name: autor
                 label: Autor de la foto
                 type: string
-              - name: encuadre
-                label: Qué parte se ve si hay que recortar
-                type: select
-                default: centro
-                options:
-                  values:
-                    - value: arriba
-                      label: Arriba
-                    - value: casi-arriba
-                      label: Un poco arriba
-                    - value: centro
-                      label: Centro
-                    - value: casi-abajo
-                      label: Un poco abajo
-                    - value: abajo
-                      label: Abajo
-          - name: apartado_5
-            label: Título «Camareras y mayordomos»
-            type: string
-          - name: texto_6
-            label: Texto de «Camareras y mayordomos»
+          - name: apartados
+            label: Apartados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
+            fields:
+              - name: titulo
+                label: Título (puede ir vacío)
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
             type: text
-          - name: texto_7
-            label: Texto de «Camareras y mayordomos»
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
             type: text
       - name: pagina-jesus-de-la-humillacion
         label: Jesús de la Humillación
@@ -1028,10 +997,11 @@ content:
             label: Título de la página
             type: string
           - name: texto
-            label: Frase de la cabecera
-            type: string
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
           - name: foto
-            label: Foto
+            label: Foto de la introducción (opcional)
             type: object
             fields:
               - name: foto
@@ -1042,96 +1012,40 @@ content:
               - name: autor
                 label: Autor de la foto
                 type: string
-              - name: encuadre
-                label: Qué parte se ve si hay que recortar
-                type: select
-                default: centro
-                options:
-                  values:
-                    - value: arriba
-                      label: Arriba
-                    - value: casi-arriba
-                      label: Un poco arriba
-                    - value: centro
-                      label: Centro
-                    - value: casi-abajo
-                      label: Un poco abajo
-                    - value: abajo
-                      label: Abajo
-          - name: apartado
-            label: Título «El momento que contemplamos»
-            type: string
-          - name: texto_2
-            label: Texto de «El momento que contemplamos»
-            type: text
-          - name: texto_3
-            label: Texto de «El momento que contemplamos»
-            type: text
-          - name: apartado_2
-            label: Título «La imagen»
-            type: string
-          - name: lista
-            label: Lista de «La imagen»
+          - name: apartados
+            label: Apartados
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
             fields:
-              - name: nombre
-                label: Título
+              - name: titulo
+                label: Título (puede ir vacío)
                 type: string
               - name: texto
                 label: Texto
                 type: text
-          - name: apartado_3
-            label: Título «Lo que viste»
-            type: string
-          - name: lista_2
-            label: Lista de «Lo que viste»
-            type: object
-            list: true
-            fields:
-              - name: nombre
-                label: Título
-                type: string
-              - name: texto
-                label: Texto
-                type: string
-          - name: apartado_4
-            label: Título «El paso»
-            type: string
-          - name: texto_4
-            label: Texto de «El paso»
-            type: text
-          - name: texto_5
-            label: Texto de «El paso»
-            type: text
-          - name: foto_2
-            label: Foto de «El paso»
-            type: object
-            fields:
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
               - name: foto
-                label: Foto
-                type: image
-                options:
-                  media: fotos
-              - name: autor
-                label: Autor de la foto
-                type: string
-              - name: encuadre
-                label: Qué parte se ve si hay que recortar
-                type: select
-                default: centro
-                options:
-                  values:
-                    - value: arriba
-                      label: Arriba
-                    - value: casi-arriba
-                      label: Un poco arriba
-                    - value: centro
-                      label: Centro
-                    - value: casi-abajo
-                      label: Un poco abajo
-                    - value: abajo
-                      label: Abajo
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
       - name: pagina-maria-santisima-de-la-amargura
         label: María Santísima de la Amargura
         type: file
@@ -1144,10 +1058,11 @@ content:
             label: Título de la página
             type: string
           - name: texto
-            label: Frase de la cabecera
-            type: string
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
           - name: foto
-            label: Foto
+            label: Foto de la introducción (opcional)
             type: object
             fields:
               - name: foto
@@ -1158,70 +1073,57 @@ content:
               - name: autor
                 label: Autor de la foto
                 type: string
-              - name: encuadre
-                label: Qué parte se ve si hay que recortar
-                type: select
-                default: centro
-                options:
-                  values:
-                    - value: arriba
-                      label: Arriba
-                    - value: casi-arriba
-                      label: Un poco arriba
-                    - value: centro
-                      label: Centro
-                    - value: casi-abajo
-                      label: Un poco abajo
-                    - value: abajo
-                      label: Abajo
-          - name: apartado
-            label: Título «Junto a la cruz»
-            type: string
-          - name: texto_2
-            label: Texto de «Junto a la cruz»
-            type: text
-          - name: texto_3
-            label: Texto de «Junto a la cruz»
-            type: text
-          - name: apartado_2
-            label: Título «La imagen»
-            type: string
-          - name: lista
-            label: Lista de «La imagen»
+          - name: apartados
+            label: Apartados
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
             fields:
-              - name: nombre
-                label: Título
-                type: string
-              - name: texto
-                label: Texto
-                type: string
-          - name: apartado_3
-            label: Título «Lo que viste»
-            type: string
-          - name: lista_2
-            label: Lista de «Lo que viste»
-            type: object
-            list: true
-            fields:
-              - name: nombre
-                label: Título
+              - name: titulo
+                label: Título (puede ir vacío)
                 type: string
               - name: texto
                 label: Texto
                 type: text
-          - name: apartado_4
-            label: Título «El paso»
-            type: string
-          - name: texto_4
-            label: Texto de «El paso»
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
             type: text
-          - name: texto_5
-            label: Texto de «El paso»
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
+      - name: pagina-san-felipe-y-santiago-el-menor
+        label: San Felipe y Santiago el Menor
+        type: file
+        path: src/datos/paginas/san-felipe-y-santiago-el-menor.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
             type: string
-          - name: foto_2
-            label: Foto de «El paso»
+          - name: texto
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+          - name: foto
+            label: Foto de la introducción (opcional)
             type: object
             fields:
               - name: foto
@@ -1232,22 +1134,162 @@ content:
               - name: autor
                 label: Autor de la foto
                 type: string
-              - name: encuadre
-                label: Qué parte se ve si hay que recortar
-                type: select
-                default: centro
+          - name: apartados
+            label: Apartados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
+            fields:
+              - name: titulo
+                label: Título (puede ir vacío)
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
+      - name: pagina-otras-imagenes
+        label: Nuestras otras imágenes
+        type: file
+        path: src/datos/paginas/otras-imagenes.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+          - name: foto
+            label: Foto de la introducción (opcional)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
                 options:
-                  values:
-                    - value: arriba
-                      label: Arriba
-                    - value: casi-arriba
-                      label: Un poco arriba
-                    - value: centro
-                      label: Centro
-                    - value: casi-abajo
-                      label: Un poco abajo
-                    - value: abajo
-                      label: Abajo
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+          - name: apartados
+            label: Apartados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
+            fields:
+              - name: titulo
+                label: Título (puede ir vacío)
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
+      - name: pagina-camareras-y-mayordomos
+        label: Camareras y Mayordomos
+        type: file
+        path: src/datos/paginas/camareras-y-mayordomos.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+          - name: foto
+            label: Foto de la introducción (opcional)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+          - name: apartados
+            label: Apartados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
+            fields:
+              - name: titulo
+                label: Título (puede ir vacío)
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
       - name: pagina-parroquia
         label: Parroquia de San Felipe
         type: file

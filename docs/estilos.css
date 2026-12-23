@@ -86,6 +86,8 @@ article:hover{transform:translateY(-4px)}
 .indice a,.indice-movil a{display:block;padding:9px 0;text-decoration:none;color:#6B6252;border-bottom:1px solid #DDD2B8}
 .indice a:hover,.indice-movil a:hover{color:#111111}
 .indice [aria-current]{color:#111111;font-weight:500;box-shadow:inset 2px 0 #C9A227;padding-left:12px}
+.bloque+.bloque.sigue{margin-top:32px}
+.sin-indice{grid-template-columns:minmax(0,760px);justify-content:center}
 .anios .indice ol,.anios .indice-movil ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:0 12px;font-variant-numeric:lining-nums tabular-nums}
 .anios .indice [aria-current]{padding-left:8px}
 .anios li:has([href="#a2008-2009"]){grid-column:span 2}
