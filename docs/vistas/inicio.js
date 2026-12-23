@@ -16,6 +16,18 @@ export default [
 </div>
 </section>
 
+<section style="background: #FAF8F5; border-bottom: 1px solid #DDD2B8" id="bienvenida">
+<div style="max-width: 760px; margin: 0 auto; padding: clamp(56px, 7cqw, 96px) 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-size: 46px; line-height: 1.1; text-align: center">Semana Santa de Zaragoza</h2>
+<p style="margin: 0; text-align: center; font-weight: 500; color: #7A6536">Fiesta de Interés Turístico Internacional</p>
+<div class="prosa primera"><p style="margin: 0">Bienvenid@s a la web de la Cofradía Jesús de la Humillación, María Santísima de la Amargura y San Felipe y Santiago el Menor.</p>
+<p style="margin: 0">Nuestra Cofradía es parte indisoluble de la Semana Santa de Zaragoza, una celebración única, declarada de Fiesta de Interés Turístico Internacional por su sobriedad, historia y el estremecedor sonido de sus instrumentos. Con sede canónica en la emblemática Parroquia de San Felipe y Santiago el Menor, en el centro de la ciudad, somos una comunidad plenamente integrada en la vida eclesial de la Archidiócesis de Zaragoza, donde trabajamos para dar testimonio de fe y caridad durante todo el año.</p>
+<p style="margin: 0">En nuestra Cofradía, el término «hermano» trasciende lo protocolario. Somos una gran familia unida por la fe y el apoyo mutuo. Al ingresar como hermano, no solo participas en solemnes procesiones sino que entras a formar parte de un grupo donde tus vivencias cuentan y donde el compromiso cristiano se vive desde la el amor y la cercanía.</p>
+<p style="margin: 0">Si buscas vivir tu fe en un entorno de hermandad auténtica, donde sentirte en casa y compartir un camino de vida, te esperamos con los brazos abiertos. Ven y conócenos.</p></div>
+<a href="./cofradia/" style="font-weight: 500; padding: 10px 0; text-underline-offset: 6px; text-decoration-color: #C9A227; align-self: center">Conoce la cofradía</a>
+</div>
+</section>
+
 <section style="max-width: 1120px; margin: 0 auto; padding: clamp(56px, 7cqw, 96px) 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 72px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
 <h2 style="font-size: 42px; line-height: 1.12">Próximos actos</h2>
@@ -71,6 +83,16 @@ ${v.noticias.map((n) => `<article style="background: #FFFFFF; border: 1px solid 
 <div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.1; font-variant-numeric: lining-nums" data-cuenta>228</div><div style="color: #6B6252">hermanos</div></div>
 <div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.1; font-variant-numeric: lining-nums" data-cuenta>1991</div><div style="color: #6B6252">año de fundación</div></div>
 <div><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.1; font-variant-numeric: lining-nums" data-cuenta>5</div><div style="color: #6B6252">secciones</div></div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: clamp(56px, 7cqw, 96px) 24px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="font-size: 42px; line-height: 1.12">No te olvides visitar….</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 64px">
+<div style="border-top: 1px solid #C9A227; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><h3 style="font-size: 28px; line-height: 1.2">Memoria de Actividades 2024-2025</h3><p style="margin: 0; font-size: 15px; color: #6B6252">Presentamos la memoria del curso cofrade 2024-25 marcado por la celebración del «Año Jubilar de la Esperanza» en el que se ha desarrollado una extensa actividad en múltiples eventos eclesiales, solidarios, formativos y de común-unión con cofradías hermanas.</p><a href="https://www.jesusdelahumillacion.com/wp-content/uploads/Memoria-Anual-Cofradia-Jesus-Humillacion-2024-2025.pdf" target="_blank" rel="noopener" style="font-weight: 500; padding: 10px 0; text-underline-offset: 6px; text-decoration-color: #C9A227">Descargar Memoria</a></div>
+<div style="border-top: 1px solid #C9A227; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><h3 style="font-size: 28px; line-height: 1.2">Revista Semana Santa en Zaragoza nº 26</h3><p style="margin: 0; font-size: 15px; color: #6B6252">Ya puedes descargar el número 26 de «Semana Santa en Zaragoza», la revista anual que edita la Junta Coordinadora de Cofradías y cuya portada está dedicada a nuestra Cofradía, incluyendo en su interior un artículo sobre el 25º aniversario de la bendición de nuestra Virgen.</p><a href="https://zaragozasemanasanta.es/wp-content/uploads/2026/03/REVISTA-JUNTA-CORDINADORA-2026.pdf" target="_blank" rel="noopener" style="font-weight: 500; padding: 10px 0; text-underline-offset: 6px; text-decoration-color: #C9A227">Descargar Revista</a></div>
+<div style="border-top: 1px solid #C9A227; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><h3 style="font-size: 28px; line-height: 1.2">Iglesia en Aragón</h3><p style="margin: 0; font-size: 15px; color: #6B6252">Conoce toda la actualidad de las diócesis aragonesas, animándoos a que os suscríbáis a su newsletter semanal para recibir las distintas informaciones en vuestro email. ¡Es una forma inmejorable de caminar juntos y permanecer conectados a nuestra Iglesia local!</p><a href="https://www.iglesiaenaragon.com/" target="_blank" rel="noopener" style="font-weight: 500; padding: 10px 0; text-underline-offset: 6px; text-decoration-color: #C9A227">Suscribirse a newsletter</a></div>
+<div style="border-top: 1px solid #C9A227; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><h3 style="font-size: 28px; line-height: 1.2">Pasión en Zaragoza</h3><p style="margin: 0; font-size: 15px; color: #6B6252">Siente nuestra Semana Santa todo el año con «Pasión en Zaragoza» en Onda Cero, de la mano de Carlos García Tejedor, Javi Casabona, Paco Sangorrín y su equipo. Toda la actualidad cofrade, con espacio plural para tertulia, la historia y la reflexión, para oírlo donde y cuando quieras.</p><a href="https://www.ondacero.es/emisoras/aragon/audios-podcast/semana-santa/" target="_blank" rel="noopener" style="font-weight: 500; padding: 10px 0; text-underline-offset: 6px; text-decoration-color: #C9A227">Escuchar podcast</a></div>
+</div>
 </section>
 
 <section id="hermano" style="background: #FAF8F5; border-top: 1px solid #DDD2B8">

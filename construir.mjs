@@ -2,7 +2,7 @@
 // Uso: node construir.mjs   (no necesita instalar nada; en GitHub lo hace solo .github/montar.sh)
 import { readFileSync as leer, writeFileSync as escribir, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { esc } from './src/motor.js';
-import { imagen, rellenar, portada, tira } from './src/contenido.mjs';
+import { imagen, rellenar, portada, tira, articulo } from './src/contenido.mjs';
 import { ficha, parrafos } from './src/noticias.js';
 
 // Lee las fichas que se rellenan en el editor (src/datos). Una ficha mal rellenada se salta y se avisa: no tumba la web.
@@ -46,8 +46,11 @@ const PRUEBAS = true; // al estrenar: false (quita la franja dorada y deja que G
 const PAGINAS = {
   'inicio': ['Cofradía Jesús de la Humillación', 'Cofradía de Semana Santa de Zaragoza, fundada en 1991, con sede en la parroquia de San Felipe.'],
   'cofradia': ['La Cofradía', 'Quiénes somos y cómo se organiza la cofradía.'],
-  'historia': ['Historia', 'La historia de la cofradía desde su fundación.'],
-  'habito': ['Hábito y emblema', 'El hábito, la medalla y el emblema de la cofradía.'],
+  'identidad': ['Señas de identidad y misión', 'Qué es una cofradía y qué significa formar parte de ella.'],
+  'asociacion-publica-de-fieles': ['Asociación pública de fieles', 'La cofradía como asociación pública de fieles de la Iglesia.'],
+  'antecedentes-fundacionales': ['Antecedentes fundacionales', 'La Real Cofradía del Rosario y la Sección de Jóvenes, origen de la cofradía.'],
+  'historia': ['Historia de la Cofradía', 'La historia de la cofradía, año por año, desde su fundación.'],
+  'habito': ['El hábito penitencial y la medalla', 'El hábito, la medalla y el escudo de la cofradía.'],
   'junta-de-gobierno': ['Junta de Gobierno', 'Quiénes forman la Junta de Gobierno.'],
   'titulares': ['Sagrados Titulares', 'Las imágenes titulares de la cofradía.'],
   'jesus-de-la-humillacion': ['Jesús de la Humillación', 'La imagen de Jesús de la Humillación.'],
@@ -61,7 +64,7 @@ const PAGINAS = {
   'hermanas-de-mantilla': ['Hermanas de Mantilla', 'La sección de Hermanas de Mantilla.'],
   'seccion-infantil': ['Sección Infantil', 'La sección de los más pequeños.'],
   'velas': ['Velas', 'La sección de Velas.'],
-  'atributos': ['Atributos', 'La sección de Atributos.'],
+  'atributos': ['Los atributos procesionales', 'Las insignias y enseres que lleva la cofradía en procesión.'],
   'agenda': ['Agenda', 'Los próximos cultos, procesiones y actos públicos.'],
   'actualidad': ['Actualidad', 'Las noticias de la cofradía.'],
   'galeria': ['Galería', 'Fotografías de las procesiones y los actos.'],
@@ -110,7 +113,8 @@ async function pagina(id, ruta, titulo, descripcion, noticia) {
   // Los enlaces se escriben como /pagina/ y aquí pasan a relativos: valen en /web y en el dominio final
   const relativos = (t) => t.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${base}`).replace(/(srcset="[^"]*?, )\/(?!\/)/g, `$1${base}`);
   const datos = (que) => (existsSync(`src/datos/paginas/${que}.json`) ? JSON.parse(src(`datos/paginas/${que}.json`)) : {});
-  let contenido = relativos(rellenar(src(`paginas/${id}.html`), datos(id), AUTORES).replace('<tira></tira>', () => tira(GALERIA.filter((f) => f.portada)))), guion = '';
+  let contenido = relativos(rellenar(src(`paginas/${id}.html`), datos(id), AUTORES).replace('<tira></tira>', () => tira(GALERIA.filter((f) => f.portada)))
+    .replace('<articulo></articulo>', () => articulo(id, datos(id), AUTORES))), guion = '';
   if (noticia) contenido = new Function(`return ${compilar(contenido)}`)()({ n: ficha(noticia, base) }, null, esc).replace('<!--TEXTO-->', () => parrafos(noticia.texto || noticia.resumen));
   if (existsSync(`src/logica/${id}.js`)) {
     const { default: Clase } = await import(`./src/logica/${id}.js`);

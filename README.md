@@ -20,4 +20,4 @@ En https://app.pagescms.org, entrando con la cuenta de GitHub: noticias, agenda,
 
 Este repositorio es público: aquí no van claves, PIN ni datos de hermanos.
 
-Textos adaptados de David Beneded Blázquez, CC BY-NC 3.0 ES.
+Los textos de «Señas de identidad» son los de la web anterior, sin cambios: David Beneded Blázquez, CC BY-NC 3.0 ES. El autor se cita al final de cada página.

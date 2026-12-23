@@ -32,5 +32,35 @@
     "foto": "",
     "autor": "",
     "encuadre": "centro"
-  }
+  },
+  "apartado_6": "Semana Santa de Zaragoza",
+  "texto_5": "Fiesta de Interés Turístico Internacional",
+  "texto_6": "Bienvenid@s a la web de la Cofradía Jesús de la Humillación, María Santísima de la Amargura y San Felipe y Santiago el Menor.\n\nNuestra Cofradía es parte indisoluble de la Semana Santa de Zaragoza, una celebración única, declarada de Fiesta de Interés Turístico Internacional por su sobriedad, historia y el estremecedor sonido de sus instrumentos. Con sede canónica en la emblemática Parroquia de San Felipe y Santiago el Menor, en el centro de la ciudad, somos una comunidad plenamente integrada en la vida eclesial de la Archidiócesis de Zaragoza, donde trabajamos para dar testimonio de fe y caridad durante todo el año.\n\nEn nuestra Cofradía, el término «hermano» trasciende lo protocolario. Somos una gran familia unida por la fe y el apoyo mutuo. Al ingresar como hermano, no solo participas en solemnes procesiones sino que entras a formar parte de un grupo donde tus vivencias cuentan y donde el compromiso cristiano se vive desde la el amor y la cercanía.\n\nSi buscas vivir tu fe en un entorno de hermandad auténtica, donde sentirte en casa y compartir un camino de vida, te esperamos con los brazos abiertos. Ven y conócenos.",
+  "apartado_7": "No te olvides visitar….",
+  "lista_2": [
+    {
+      "nombre": "Memoria de Actividades 2024-2025",
+      "texto": "Presentamos la memoria del curso cofrade 2024-25 marcado por la celebración del «Año Jubilar de la Esperanza» en el que se ha desarrollado una extensa actividad en múltiples eventos eclesiales, solidarios, formativos y de común-unión con cofradías hermanas.",
+      "boton": "Descargar Memoria",
+      "enlace": "https://www.jesusdelahumillacion.com/wp-content/uploads/Memoria-Anual-Cofradia-Jesus-Humillacion-2024-2025.pdf"
+    },
+    {
+      "nombre": "Revista Semana Santa en Zaragoza nº 26",
+      "texto": "Ya puedes descargar el número 26 de «Semana Santa en Zaragoza», la revista anual que edita la Junta Coordinadora de Cofradías y cuya portada está dedicada a nuestra Cofradía, incluyendo en su interior un artículo sobre el 25º aniversario de la bendición de nuestra Virgen.",
+      "boton": "Descargar Revista",
+      "enlace": "https://zaragozasemanasanta.es/wp-content/uploads/2026/03/REVISTA-JUNTA-CORDINADORA-2026.pdf"
+    },
+    {
+      "nombre": "Iglesia en Aragón",
+      "texto": "Conoce toda la actualidad de las diócesis aragonesas, animándoos a que os suscríbáis a su newsletter semanal para recibir las distintas informaciones en vuestro email. ¡Es una forma inmejorable de caminar juntos y permanecer conectados a nuestra Iglesia local!",
+      "boton": "Suscribirse a newsletter",
+      "enlace": "https://www.iglesiaenaragon.com/"
+    },
+    {
+      "nombre": "Pasión en Zaragoza",
+      "texto": "Siente nuestra Semana Santa todo el año con «Pasión en Zaragoza» en Onda Cero, de la mano de Carlos García Tejedor, Javi Casabona, Paco Sangorrín y su equipo. Toda la actualidad cofrade, con espacio plural para tertulia, la historia y la reflexión, para oírlo donde y cuando quieras.",
+      "boton": "Escuchar podcast",
+      "enlace": "https://www.ondacero.es/emisoras/aragon/audios-podcast/semana-santa/"
+    }
+  ]
 }

@@ -1,44 +1,25 @@
 {
   "titulo": "La Cofradía",
-  "texto": "Somos una comunidad de hermanos unida por la fe, en la parroquia de San Felipe y Santiago el Menor.",
   "foto": {
     "foto": "/fotos/sergio-funes-001-1500.webp",
     "autor": "Sergio Funes",
     "encuadre": "centro"
   },
-  "apartado": "Quiénes somos",
-  "texto_2": "Ser cofrade es sentir cada día la presencia de Jesús, descubrirlo en los hermanos y dar testimonio de él con la propia vida: en casa, en el trabajo y en la calle.",
-  "texto_3": "Cristo es lo que nos une. La estética, las tradiciones y las procesiones importan porque nacen de esa fe. Y en María, la primera discípula, tenemos el modelo de entrega y de servicio.",
-  "apartado_2": "Para qué estamos",
+  "apartado": "Señas de identidad y misión",
+  "texto": "Formar parte de la Cofradía supone emprender un camino nuevo. Es ir en busca de algo novedoso que cambia nuestras vidas. Y esa novedad sólo tiene un nombre: Jesucristo. Ser miembro de la Cofradía, ser cofrade, tiene como seña de identidad fundamental el sentir cada día a nuestro lado la presencia amorosa de Jesús y, por tanto, nuestra misión no puede ser otra que descubrirlo en nuestros hermanos, convertirlo realmente en la razón principal de nuestra existencia y dar fe de todo ello con el testimonio de nuestra propia vida.",
+  "apartado_2": "Los fines de la Cofradía",
+  "texto_2": "Los Fines de la Cofradía Jesús de la Humillación, María Santísima de la Amargura y San Felipe y Santiago el Menor son los siguientes:",
   "lista": [
-    "Vivir la hermandad entre los miembros de la cofradía",
-    "Dar culto a Jesús de la Humillación, en el momento en que Pilato se lava las manos",
-    "Acompañar a María en su Amargura",
-    "Formar parte activa de la vida de la parroquia",
-    "Salir en procesión y celebrar la Semana Santa",
-    "Ayudar a quien más lo necesita con la Obra Social"
+    "Promover la hermandad entre los miembros de la Cofradía de acuerdo con las enseñanzas de la Iglesia.",
+    "Dar culto a Jesús de la Humillación para recordar el momento en que Poncio Pilato, lavándose las manos, mandó crucificar a nuestro Redentor, como si fuera un malhechor. (Mateo, 27, 20-26).",
+    "Dar culto a la Virgen María y acompañarla en su Amargura por la sentencia de su Hijo.",
+    "Integrarse en la Parroquia de San Felipe y Santiago el Menor, cuyos titulares son patronos de la Cofradía, tomando parte activa en la vida parroquial.",
+    "Solemnizar la Semana Santa, mediante procesiones penitenciales y actos públicos conmemorativos de la Pasión Muerte y Resurrección de Nuestro Señor Jesucristo.",
+    "Realizar, con la debida aprobación eclesiástica, una decidida tarea social dirigida a los sectores más necesitados de la población."
   ],
   "apartado_3": "Asociación pública de fieles",
-  "texto_4": "La cofradía es una asociación de laicos creada por la Iglesia y que actúa en su nombre. No es una entidad independiente: camina con la parroquia, la diócesis y las demás cofradías de Zaragoza.",
-  "lista_2": [
-    {
-      "nombre": "28 de abril de 1991",
-      "texto": "Fundación, con 78 hermanos"
-    },
-    {
-      "nombre": "12 de marzo de 1992",
-      "texto": "Erección canónica por el arzobispo Elías Yanes, decreto 140/92"
-    }
-  ],
-  "texto_5": "Historia",
-  "texto_6": "De los orígenes a hoy, paso a paso.",
-  "texto_7": "Hábito y medalla",
-  "texto_8": "Qué vestimos y qué significa.",
-  "texto_9": "Atributos",
-  "texto_10": "Las insignias de la procesión.",
-  "texto_11": "Junta de Gobierno",
-  "texto_12": "Quién lleva la cofradía.",
+  "texto_3": "Nuestra Cofradía es una «Asociación Pública de Fieles» inscrita en el [Registro de Entidades Religiosas del Ministerio de Justicia](https://maper.mjusticia.gob.es/Maper/DetalleEntidadReligiosa.action?numeroInscripcion=016397) y en el [Censo Municipal de Entidades Ciudadanas del Ayuntamiento de Zaragoza](https://www.zaragoza.es/ciudadania/gobierno-abierto/participar/detalle_Asociacion?id=1653). Se encuentra integrada en:\n\n- Parroquia de San Felipe y Santiago el Menor\n- [Archidiócesis de Zaragoza](https://www.archizaragoza.org/)\n- [Junta Coordinadora de Cofradías de la Semana Santa de Zaragoza](https://zaragozasemanasanta.es/cofradias/humillacion/)",
   "apartado_4": "In Memoriam",
-  "texto_13": "Recordamos a los hermanos que ya no están. La Cruz In Memoriam los lleva en cada procesión, y rezamos por ellos durante todo el año.",
-  "estatutos": ""
+  "texto_4": "Difícilmente podremos encontrar una descripción mejor de esta Cruz que la reflejada en las páginas del programa de Semana Santa de 1993 de la [Cofradía de la Institución de la Sagrada Eucaristía](https://cofradiaeucaristia.es/): “Ser cofrade en Zaragoza y morir dentro de una de nuestras cofradías significa no dejar nunca de participar en sus cultos, continuar por siempre jamás, al menos mientras lo haga su cofradía, procesionando por las calles de Zaragoza. En todos y cada uno de los actos en los que se encuentra presente la Cruz In Memoriam desfilan los que un día estuvieron entre nosotros, aquellos gracias a los cuales hoy día debemos nuestra Cofradía”.",
+  "estatutos": "/documentos/estatutos-y-reglamento.pdf"
 }

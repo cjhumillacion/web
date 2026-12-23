@@ -46,7 +46,7 @@ document.addEventListener('click', (e) => {
   const enlace = e.target.closest(ENLACE);
   if (!enlace || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
-  fotos = [...enlace.closest('figure').parentElement.querySelectorAll(ENLACE)];
+  fotos = [...(enlace.closest('.articulo') ?? enlace.closest('figure').parentElement).querySelectorAll(ENLACE)];
   if (!visor) crearVisor();
   visor.showModal();
   mostrar(fotos.indexOf(enlace), 0);
@@ -82,4 +82,26 @@ function mostrar(i, lado) {
   visor.querySelector('p').textContent = `${a.closest('figure').querySelector('figcaption').textContent} · ${n + 1} de ${fotos.length}`;
   if (!calma) img.animate([{ opacity: 0, transform: lado ? `translateX(${lado * 60}px)` : 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: curva });
   new Image().src = fotos[(n + 1) % fotos.length].href;
+}
+
+// ── Páginas de lectura: el índice marca por dónde vas; en el móvil se cierra al elegir ──
+const bloques = [...document.querySelectorAll('.articulo .bloque[id]')];
+if (bloques.length) {
+  const enlaces = [...document.querySelectorAll('.indice a')], indice = document.querySelector('.indice');
+  let actual, pendiente = false;
+  const marcar = () => {
+    pendiente = false;
+    const b = bloques.filter((x) => x.getBoundingClientRect().top < innerHeight * 0.3).pop();
+    if (b === actual) return;
+    actual = b;
+    for (const a of enlaces) {
+      if (b && a.hash === `#${b.id}`) {
+        a.setAttribute('aria-current', 'true');
+        indice.scrollTop = a.offsetTop - indice.offsetTop - indice.clientHeight / 2;
+      } else a.removeAttribute('aria-current');
+    }
+  };
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(marcar); } }, { passive: true });
+  marcar();
+  document.querySelector('.indice-movil')?.addEventListener('click', (e) => { if (e.target.closest('a')) e.currentTarget.open = false; });
 }
