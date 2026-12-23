@@ -16,7 +16,7 @@ Web pública, en pruebas: https://cjhumillacion.github.io/web/
 
 Si trabajas en tu ordenador, también puedes montarla con `node construir.mjs`.
 
-- `src/efectos.js`: fotos de la portada, apariciones al bajar y visor de la galería.
+- `src/efectos.js`: apariciones al bajar y visor de la galería.
 
 Este repositorio es público: aquí no van claves, PIN ni datos de hermanos.
 

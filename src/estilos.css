@@ -25,23 +25,6 @@ x-vista,x-si{display:contents}
 .cjh:has(#solicitud) #boton-dudas{display:none!important}
 .credito{position:absolute;right:0;bottom:0;padding:4px 10px;background:rgba(17,17,17,0.72);color:#F5F1E8;font-size:12px;line-height:1.5;border-top-left-radius:6px}
 
-/* ── Portada ── */
-.portada{overflow:hidden;min-height:min(92svh,880px);display:flex;flex-direction:column}
-#laminas,.lamina,.lamina::after{position:absolute;inset:0}
-.lamina{opacity:0;transition:opacity 1.6s ease}
-.lamina[data-activa]{opacity:1}
-.lamina img{width:100%;height:100%;object-fit:cover}
-.lamina::after{content:"";background:linear-gradient(rgba(17,17,17,0.7),rgba(17,17,17,0.08) 22%,rgba(17,17,17,0.2) 38%,rgba(17,17,17,0.86) 74%,#111111);pointer-events:none}
-.portada-texto{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:18px;padding:300px 24px 40px;text-shadow:0 1px 14px rgba(17,17,17,0.7)}
-.portada-texto>img{height:92px;width:auto}
-.credito-movil{display:none}
-@media (max-width:760px){.credito-ancho{display:none}.credito-movil{display:block}.portada-texto{padding-top:260px}}
-.lamina .credito{z-index:1;left:0;right:auto;border-radius:0 6px 0 0}
-#mandos{display:flex;align-items:center;gap:4px;min-height:44px}
-#mandos button{width:36px;height:44px;padding:0;background:none;border:0;cursor:pointer;display:grid;place-items:center;color:#F5F1E8}
-#mandos i{width:9px;height:9px;transform:rotate(45deg);border:1px solid #C9A227;transition:background .4s,scale .4s}
-#mandos [aria-current=true] i{background:#C9A227;scale:1.35}
-
 /* ── Tira de fotos ── */
 .tira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px max(24px,calc((100cqw - 1072px)/2)) 16px;scrollbar-width:thin;scrollbar-color:#C9A227 transparent;overscroll-behavior-x:contain}
 .tira figure{margin:0;flex:none;scroll-snap-align:center}
@@ -67,6 +50,4 @@ article:hover{transform:translateY(-4px)}
 }
 @media (prefers-reduced-motion:no-preference){
 @view-transition{navigation:auto}
-.lamina[data-activa] img{animation:acercar 9s ease-out both}
-@keyframes acercar{from{transform:scale(1)}to{transform:scale(1.06)}}
 }

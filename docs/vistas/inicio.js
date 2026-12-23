@@ -1,11 +1,10 @@
 // Generado por construir.mjs: no editar
 export default [
-(v, on, esc) => `<div class="portada-texto">
-<img src="./escudo.png" alt="Escudo de la cofradía">
+(v, on, esc) => `<div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding: clamp(40px, 6cqw, 72px) 24px clamp(56px, 8cqw, 104px)">
+<img src="./escudo.png" alt="Escudo de la cofradía" style="height: 168px; width: auto">
 <h1 style="font-size: clamp(38px, 5.6cqw, 68px); line-height: 1.08; max-width: 15em; text-wrap: balance">Cofradía Jesús de la Humillación</h1>
 <div style="width: 72px; height: 1px; background: #C9A227"></div>
 <p style="margin: 0; font-size: 17px; max-width: 34em; color: #F5F1E8; text-wrap: balance">María Santísima de la Amargura y San Felipe y Santiago el Menor. Zaragoza, desde 1991.</p>
-<div id="mandos" role="group" aria-label="Fotos de la portada"></div>
 </div>
 `,
 (v, on, esc) => `

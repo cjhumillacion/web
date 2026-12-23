@@ -13,23 +13,7 @@
 <div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>
 <div class="cjh" style="position: relative; background: #F5F1E8; color: #111111; font-family: Montserrat, Arial, sans-serif; font-size: 16px; line-height: 1.65">
 
-<header class="portada" style="position: relative; background: #111111; color: #FFFFFF">
-<!-- Portada: tres fotos que se van turnando. En el móvil salen otras, en vertical -->
-<div id="laminas">
-<div class="lamina" data-activa>
-<picture><source media="(max-width: 760px)" srcset="./fotos/jorge-carbo-016-portada.webp"><img src="./fotos/silvia-belloc-009-portada.webp" alt="" fetchpriority="high" style="object-position: 50% 0%"></picture>
-<span class="credito credito-ancho">Foto: Silvia Belloc</span><span class="credito credito-movil">Foto: Jorge Carbó</span>
-</div>
-<div class="lamina">
-<picture><source media="(max-width: 760px)" srcset="./fotos/alberto-olmo-027-portada.webp"><img src="./fotos/alberto-olmo-012-portada.webp" alt="" loading="lazy" style="object-position: 50% 0%"></picture>
-<span class="credito credito-ancho">Foto: Alberto Olmo</span><span class="credito credito-movil">Foto: Alberto Olmo</span>
-</div>
-<div class="lamina">
-<picture><source media="(max-width: 760px)" srcset="./fotos/jorge-carbo-013-portada.webp"><img src="./fotos/sergio-funes-006-portada.webp" alt="" loading="lazy" style="object-position: 50% 20%"></picture>
-<span class="credito credito-ancho">Foto: Sergio Funes</span><span class="credito credito-movil">Foto: Jorge Carbó</span>
-</div>
-</div>
-
+<header style="position: relative; background: #111111; color: #FFFFFF">
 <div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px clamp(20px, 4cqw, 48px)">
 <nav class="menu-ancho" aria-label="Principal" style="display: flex; gap: 24px; font-size: 14px; font-weight: 500">
 <a href="./cofradia/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">La Cofradía</a>
@@ -61,12 +45,11 @@
 <a href="./hazte-hermano/" style="color: #C9A227; text-decoration: none; padding: 12px 0">Hazte hermano</a>
 </nav>
 
-<x-vista><div class="portada-texto">
-<img src="./escudo.png" alt="Escudo de la cofradía">
+<x-vista><div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding: clamp(40px, 6cqw, 72px) 24px clamp(56px, 8cqw, 104px)">
+<img src="./escudo.png" alt="Escudo de la cofradía" style="height: 168px; width: auto">
 <h1 style="font-size: clamp(38px, 5.6cqw, 68px); line-height: 1.08; max-width: 15em; text-wrap: balance">Cofradía Jesús de la Humillación</h1>
 <div style="width: 72px; height: 1px; background: #C9A227"></div>
 <p style="margin: 0; font-size: 17px; max-width: 34em; color: #F5F1E8; text-wrap: balance">María Santísima de la Amargura y San Felipe y Santiago el Menor. Zaragoza, desde 1991.</p>
-<div id="mandos" role="group" aria-label="Fotos de la portada"></div>
 </div>
 </x-vista></header><x-vista>
 

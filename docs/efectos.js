@@ -2,39 +2,6 @@
 const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const curva = 'cubic-bezier(.2,.7,.2,1)';
 
-// ── Portada: las fotos se turnan cada 7 segundos y hay botones para elegir o parar ──
-const laminas = [...document.querySelectorAll('.lamina')], mandos = document.getElementById('mandos');
-if (laminas.length > 1 && mandos) {
-  let actual = 0, reloj = null;
-  const puntos = laminas.map((_, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', `Foto ${i + 1}`);
-    b.innerHTML = '<i></i>';
-    b.onclick = () => { ver(i); parar(); };
-    return b;
-  });
-  const pausa = document.createElement('button');
-  pausa.type = 'button';
-  const ver = (i) => {
-    actual = i;
-    laminas.forEach((l, n) => {
-      l.toggleAttribute('data-activa', n === i);
-      l.querySelector('img').loading = 'eager';
-    });
-    puntos.forEach((p, n) => p.setAttribute('aria-current', n === i));
-  };
-  const pintarPausa = () => {
-    pausa.setAttribute('aria-label', reloj ? 'Parar las fotos' : 'Pasar las fotos solas');
-    pausa.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="${reloj ? 'M1 0h3v12H1zM8 0h3v12H8z' : 'M2 0l10 6-10 6z'}"/></svg>`;
-  };
-  const parar = () => { clearInterval(reloj); reloj = null; pintarPausa(); };
-  const seguir = () => { clearInterval(reloj); reloj = setInterval(() => ver((actual + 1) % laminas.length), 7000); pintarPausa(); };
-  pausa.onclick = () => (reloj ? parar() : seguir());
-  // Se colocan cuando la página ya está pintada: el motor repinta la portada una vez al cargar
-  addEventListener('load', () => { mandos.append(...puntos, pausa); ver(0); calma ? parar() : seguir(); });
-}
-
 // ── Al bajar, cada bloque aparece subiendo un poco; las cifras cuentan hasta su número ──
 if (!calma && 'IntersectionObserver' in window) {
   addEventListener('load', () => {
