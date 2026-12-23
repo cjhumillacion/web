@@ -3261,7 +3261,7 @@ content:
                 type: string
               - name: enlace
                 label: Dirección del PDF
-                description: 'Entera, con https:// delante. Si no hay dirección, no sale el enlace.'
+                description: 'Entera, con https:// delante, o /documentos/nombre.pdf si está subido aquí. Si no hay dirección, no sale el enlace.'
                 type: string
       - name: pagina-agenda
         label: Agenda

@@ -1,5 +1,5 @@
 // Lo que comparten la portada, Actualidad y la página de cada noticia
-import { esc } from './motor.js?v=c94eb4d5';
+import { esc } from './motor.js?v=05591642';
 
 // base: camino hasta la raíz de la web desde la página donde se enseña
 export const ficha = (n, base) => ({
