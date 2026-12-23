@@ -1,0 +1,63 @@
+{
+  "titulo": "Asistente",
+  "texto": "¡Hola! Soy el asistente de la cofradía. ¿Qué quieres saber?",
+  "preguntas": [
+    {
+      "pregunta": "¿Cómo me hago hermano?",
+      "respuesta": "Puede entrar cualquier persona católica y bautizada, de cualquier edad. Rellenas la solicitud en esta web y secretaría te escribe para firmar la ficha en la oficina.",
+      "enlace": "/hazte-hermano/",
+      "boton": "Hazte hermano"
+    },
+    {
+      "pregunta": "¿Qué documentos necesito?",
+      "respuesta": "Copia del DNI, partida de bautismo reciente o declaración jurada y el número de cuenta para la cuota. Si es menor de edad, también los datos y la firma de su padre, madre o tutor.",
+      "enlace": "/hazte-hermano/",
+      "boton": "Ver todo lo que hace falta"
+    },
+    {
+      "pregunta": "¿Cuánto cuesta ser hermano?",
+      "respuesta": "Secretaría te manda las cuotas por correo cuando recibe tu solicitud. Si quieres saberlas antes, escríbenos.",
+      "enlace": "/contacto/",
+      "boton": "Contacto"
+    },
+    {
+      "pregunta": "¿Pueden salir los niños?",
+      "respuesta": "Sí, desde la cuna. La Sección Infantil es para los hermanos de hasta 14 años, y los más pequeños salen en brazos de un hermano de Velas.",
+      "enlace": "/seccion-infantil/",
+      "boton": "Sección Infantil"
+    },
+    {
+      "pregunta": "¿Puedo tocar un instrumento?",
+      "respuesta": "Sí, desde los 4 años, y hace falta ser hermano. Tenemos tambores, bombos, timbales y cornetas. En la solicitud nos cuentas si quieres tocar.",
+      "enlace": "/instrumentos/",
+      "boton": "Sección de Instrumentos"
+    },
+    {
+      "pregunta": "¿Cuándo son las procesiones?",
+      "respuesta": "En 2027, el Vía Crucis es el Domingo de Ramos, 21 de marzo; la Amargura, el Miércoles Santo, 24 de marzo; y el Santo Entierro, el Viernes Santo, 26 de marzo.",
+      "enlace": "/semana-santa/",
+      "boton": "Horas y recorridos"
+    },
+    {
+      "pregunta": "¿Cuándo es la misa de la cofradía?",
+      "respuesta": "El tercer domingo de mes, a las 12:00, en la parroquia de San Felipe. Si algún mes cambia, lo verás en la agenda.",
+      "enlace": "/agenda/",
+      "boton": "Ver la agenda"
+    },
+    {
+      "pregunta": "¿Dónde está la oficina y cuándo abre?",
+      "respuesta": "En la calle Miguel Molino 3, bajo. Abre los miércoles de 18:30 a 19:30, menos festivos, julio y agosto.",
+      "enlace": "/contacto/",
+      "boton": "Contacto"
+    },
+    {
+      "pregunta": "Ya soy hermano, ¿dónde entro?",
+      "respuesta": "En Mi Cofradía. El espacio para todos los hermanos está en preparación. Si eres de la Sección de Instrumentos, sigue usando la app de siempre con tu código.",
+      "enlace": "/mi-cofradia/",
+      "boton": "Mi Cofradía"
+    }
+  ],
+  "texto_2": "Tengo otra duda",
+  "texto_3": "Escribe a secretaría y te contestarán por correo.",
+  "texto_4": "¿Te ayudo con algo más?"
+}

@@ -7,7 +7,7 @@
 <meta name="description" content="Las insignias y enseres que lleva la cofradía en procesión.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../escudo.png">
-<link rel="stylesheet" href="../estilos.css?v=05591642">
+<link rel="stylesheet" href="../estilos.css?v=59b9b815">
 </head>
 <body>
 <div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>
@@ -109,12 +109,28 @@
 </footer>
 
 <div style="position: sticky; bottom: 20px; height: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding-right: 20px">
-<a href="../contacto/" id="boton-dudas" aria-label="¿Tienes dudas? Ir a Contacto" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 48px; min-height: 48px; padding: 0 12px; background: #FFFFFF; color: #111111; border: 1px solid #C9A227; border-radius: 24px; font: 500 14px Montserrat, Arial, sans-serif; cursor: pointer; margin-bottom: 20px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#7A6536" stroke-width="1.5" stroke-linejoin="round"><path d="M3 3.5h14v10H9l-4 3.5v-3.5H3z"></path></svg><span class="texto-chat">¿Tienes dudas?</span></a>
+<a href="../contacto/" id="boton-dudas" aria-label="¿Tienes dudas? Abrir el asistente" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 48px; min-height: 48px; padding: 0 12px; background: #FFFFFF; color: #111111; border: 1px solid #C9A227; border-radius: 24px; font: 500 14px Montserrat, Arial, sans-serif; cursor: pointer; margin-bottom: 20px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#7A6536" stroke-width="1.5" stroke-linejoin="round"><path d="M3 3.5h14v10H9l-4 3.5v-3.5H3z"></path></svg><span class="texto-chat">¿Tienes dudas?</span></a>
 </div>
 </div>
 
+<dialog id="dudas" aria-labelledby="dudas-titulo">
+<div class="cabeza"><img src="../escudo.png" alt=""><h2 id="dudas-titulo">Asistente</h2><button type="button" id="cerrar-dudas" aria-label="Cerrar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="#C9A227" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"></path></svg></button></div>
+<div class="charla"><div class="suyo"><p>¡Hola! Soy el asistente de la cofradía. ¿Qué quieres saber?</p></div>
+<div class="opciones"><div class="opcion"><button type="button">¿Cómo me hago hermano?</button><div class="suyo" tabindex="-1" hidden><p>Puede entrar cualquier persona católica y bautizada, de cualquier edad. Rellenas la solicitud en esta web y secretaría te escribe para firmar la ficha en la oficina.</p><a href="../hazte-hermano/">Hazte hermano</a></div></div>
+<div class="opcion"><button type="button">¿Qué documentos necesito?</button><div class="suyo" tabindex="-1" hidden><p>Copia del DNI, partida de bautismo reciente o declaración jurada y el número de cuenta para la cuota. Si es menor de edad, también los datos y la firma de su padre, madre o tutor.</p><a href="../hazte-hermano/">Ver todo lo que hace falta</a></div></div>
+<div class="opcion"><button type="button">¿Cuánto cuesta ser hermano?</button><div class="suyo" tabindex="-1" hidden><p>Secretaría te manda las cuotas por correo cuando recibe tu solicitud. Si quieres saberlas antes, escríbenos.</p><a href="../contacto/">Contacto</a></div></div>
+<div class="opcion"><button type="button">¿Pueden salir los niños?</button><div class="suyo" tabindex="-1" hidden><p>Sí, desde la cuna. La Sección Infantil es para los hermanos de hasta 14 años, y los más pequeños salen en brazos de un hermano de Velas.</p><a href="../seccion-infantil/">Sección Infantil</a></div></div>
+<div class="opcion"><button type="button">¿Puedo tocar un instrumento?</button><div class="suyo" tabindex="-1" hidden><p>Sí, desde los 4 años, y hace falta ser hermano. Tenemos tambores, bombos, timbales y cornetas. En la solicitud nos cuentas si quieres tocar.</p><a href="../instrumentos/">Sección de Instrumentos</a></div></div>
+<div class="opcion"><button type="button">¿Cuándo son las procesiones?</button><div class="suyo" tabindex="-1" hidden><p>En 2027, el Vía Crucis es el Domingo de Ramos, 21 de marzo; la Amargura, el Miércoles Santo, 24 de marzo; y el Santo Entierro, el Viernes Santo, 26 de marzo.</p><a href="../semana-santa/">Horas y recorridos</a></div></div>
+<div class="opcion"><button type="button">¿Cuándo es la misa de la cofradía?</button><div class="suyo" tabindex="-1" hidden><p>El tercer domingo de mes, a las 12:00, en la parroquia de San Felipe. Si algún mes cambia, lo verás en la agenda.</p><a href="../agenda/">Ver la agenda</a></div></div>
+<div class="opcion"><button type="button">¿Dónde está la oficina y cuándo abre?</button><div class="suyo" tabindex="-1" hidden><p>En la calle Miguel Molino 3, bajo. Abre los miércoles de 18:30 a 19:30, menos festivos, julio y agosto.</p><a href="../contacto/">Contacto</a></div></div>
+<div class="opcion"><button type="button">Ya soy hermano, ¿dónde entro?</button><div class="suyo" tabindex="-1" hidden><p>En Mi Cofradía. El espacio para todos los hermanos está en preparación. Si eres de la Sección de Instrumentos, sigue usando la app de siempre con tu código.</p><a href="../mi-cofradia/">Mi Cofradía</a></div></div>
+<div class="opcion siempre"><button type="button">Tengo otra duda</button><div class="suyo" tabindex="-1" hidden><p>Escribe a secretaría y te contestarán por correo.</p><a href="mailto:secretaria@jesusdelahumillacion.org">secretaria@jesusdelahumillacion.org</a></div></div></div></div>
+<div class="suyo" id="algo-mas" hidden><p>¿Te ayudo con algo más?</p></div>
+</dialog>
+
 <div id="aviso" role="status" hidden></div>
-<script src="../comun.js?v=05591642" defer></script>
-<script src="../efectos.js?v=05591642" defer></script>
+<script src="../comun.js?v=59b9b815" defer></script>
+<script src="../efectos.js?v=59b9b815" defer></script>
 </body>
 </html>

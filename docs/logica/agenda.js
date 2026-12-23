@@ -1,5 +1,5 @@
-import { Pagina } from '../motor.js?v=05591642';
-import { AGENDA } from '../datos.js?v=05591642';
+import { Pagina } from '../motor.js?v=59b9b815';
+import { AGENDA } from '../datos.js?v=59b9b815';
 
 export default class extends Pagina {
   suave = true;

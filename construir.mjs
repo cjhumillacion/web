@@ -162,6 +162,7 @@ ${PRUEBAS ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
 ${PRUEBAS ? '<div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>\n' : ''}${relativos(src(inicio ? 'cabecera-inicio.html' : 'cabecera.html').replace('<portada></portada>', () => portada(datos('inicio'), AUTORES)).replace('<menu-ancho></menu-ancho>', () => menuAncho(`/${ruta}`, inicio)).replace('<menu-movil></menu-movil>', () => menuMovil(`/${ruta}`, inicio)))}
 ${contenido}
 ${relativos(rellenar(src('pie.html'), datos('pie'), AUTORES))}
+${relativos(rellenar(src('dudas.html'), datos('dudas'), AUTORES))}
 <div id="aviso" role="status" hidden></div>
 <script src="${base}comun.js?v=@@VERSION@@" defer></script>
 <script src="${base}efectos.js?v=@@VERSION@@" defer></script>

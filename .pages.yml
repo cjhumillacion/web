@@ -3376,6 +3376,47 @@ content:
           - name: texto_10
             label: Texto de «Cookies»
             type: text
+      - name: pagina-dudas
+        label: Asistente (preguntas y respuestas)
+        type: file
+        path: src/datos/paginas/dudas.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la ventana
+            type: string
+          - name: texto
+            label: Saludo
+            type: string
+          - name: preguntas
+            label: Preguntas
+            type: object
+            list: true
+            fields:
+              - name: pregunta
+                label: Pregunta
+                type: string
+              - name: respuesta
+                label: Respuesta
+                type: text
+              - name: enlace
+                label: Página a la que lleva
+                description: 'Por ejemplo /contacto/. Si lo dejas vacío, no sale enlace.'
+                type: string
+              - name: boton
+                label: Texto del enlace
+                type: string
+          - name: texto_2
+            label: Última opción («Tengo otra duda»)
+            type: string
+          - name: texto_3
+            label: Respuesta de la última opción (debajo sale el correo)
+            type: string
+          - name: texto_4
+            label: Frase después de cada respuesta
+            type: string
       - name: pagina-pie
         label: Pie de página
         type: file

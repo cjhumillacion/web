@@ -24,3 +24,35 @@ document.addEventListener('submit', (e) => e.preventDefault());
 const ancho = document.querySelector('.menu-ancho');
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ancho?.classList.add('cerrado'); });
 for (const que of ['pointerover', 'focusin']) ancho?.addEventListener(que, () => ancho.classList.remove('cerrado'));
+
+// Asistente: se elige una pregunta y la respuesta sale como en un chat. Sin esto, el botón lleva a Contacto
+const dudas = document.getElementById('dudas');
+document.getElementById('boton-dudas')?.addEventListener('click', (e) => { e.preventDefault(); dudas.showModal(); });
+dudas?.addEventListener('click', (e) => {
+  // Se cierra con la cruz, con Escape o tocando fuera
+  if (e.target === dudas || e.target.closest('#cerrar-dudas')) return dudas.close();
+  const opcion = e.target.closest('.opcion');
+  if (!opcion || e.target.tagName !== 'BUTTON') return;
+  const charla = dudas.querySelector('.charla'), opciones = charla.querySelector('.opciones'), mas = document.getElementById('algo-mas');
+  const mensaje = (clase, html) => { const m = document.createElement('div'); m.className = clase; m.innerHTML = html; opciones.before(m); return m; };
+  const mia = mensaje('mio', '<p></p>');
+  mia.firstChild.textContent = e.target.textContent;
+  charla.querySelector('.mas')?.remove();
+  opciones.hidden = true;
+  const espera = mensaje('suyo espera', '<i></i><i></i><i></i>');
+  charla.scrollTop = charla.scrollHeight;
+  setTimeout(() => {
+    espera.remove();
+    const respuesta = opcion.querySelector('.suyo').cloneNode(true);
+    respuesta.hidden = false;
+    opciones.before(respuesta);
+    mensaje('suyo mas', mas.innerHTML);
+    // La pregunta contestada ya no se ofrece, salvo la de escribir a secretaría
+    if (!opcion.classList.contains('siempre')) opcion.hidden = true;
+    // Al acabarlas todas, vuelven a salir
+    if (!opciones.querySelector('.opcion:not(.siempre):not([hidden])')) opciones.querySelectorAll('.opcion').forEach((o) => { o.hidden = false; });
+    opciones.hidden = false;
+    respuesta.focus({ preventScroll: true });
+    charla.scrollTo({ top: mia.offsetTop - 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, 700);
+});
