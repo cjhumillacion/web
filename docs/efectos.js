@@ -28,7 +28,9 @@ if (!calma && 'IntersectionObserver' in window) {
   });
 }
 function contar(el) {
-  const fin = Number(el.textContent), desde = fin > 1900 ? fin - 60 : 0, t0 = performance.now();
+  const fin = Number(el.textContent);
+  if (!/^\d+$/.test(el.textContent.trim())) return; // «+230» se deja tal cual
+  const desde = fin > 1900 ? fin - 60 : 0, t0 = performance.now();
   const paso = (t) => {
     const p = Math.min(1, (t - t0) / 1300);
     el.textContent = Math.round(desde + (fin - desde) * (1 - (1 - p) ** 3));
@@ -38,7 +40,7 @@ function contar(el) {
 }
 
 // ── Visor: al tocar una foto se abre en grande; se pasa con el dedo, las flechas o los botones ──
-const ENLACE = 'figure a[href$=".webp"]';
+const ENLACE = 'figure a:has(>img)';
 let visor, fotos, n;
 document.addEventListener('click', (e) => {
   const enlace = e.target.closest(ENLACE);

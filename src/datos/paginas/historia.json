@@ -1,0 +1,169 @@
+{
+  "titulo": "Historia",
+  "texto": "Más de treinta años de fe, procesiones y hermandad en el corazón de Zaragoza.",
+  "apartado": "Antes de la cofradía",
+  "texto_2": "1889 a 1990",
+  "foto": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "lista": [
+    {
+      "anio": "1889",
+      "nombre": "La Real Cofradía del Rosario",
+      "texto": "Se instituye en Zaragoza la Real Cofradía del Santísimo Rosario de Nuestra Señora del Pilar, de la que procedemos."
+    },
+    {
+      "anio": "1974",
+      "nombre": "La Sección de Jóvenes",
+      "texto": "Un grupo de cofrades la crea para dar nueva vida a la Real Cofradía."
+    },
+    {
+      "anio": "1986",
+      "nombre": "Procesión de la Soledad",
+      "texto": "La Sección empieza a salir en la tarde del Sábado Santo."
+    }
+  ],
+  "apartado_2": "Los primeros años",
+  "texto_3": "1991 a 1999",
+  "foto_2": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "lista_2": [
+    {
+      "anio": "1991",
+      "nombre": "Fundación",
+      "texto": "El 28 de abril, 78 hermanos fundan la cofradía en San Felipe."
+    },
+    {
+      "anio": "1992",
+      "nombre": "Primera procesión",
+      "texto": "El arzobispo Elías Yanes la erige canónicamente y el Domingo de Ramos sale por primera vez."
+    },
+    {
+      "anio": "1993",
+      "nombre": "Nueva carroza",
+      "texto": "Se estrena para Jesús de la Humillación. Ricardo Baos Muñoz es elegido Hermano Mayor."
+    },
+    {
+      "anio": "1994",
+      "nombre": "Los pequeños tocan",
+      "texto": "El grupo infantil participa por primera vez en la Exaltación."
+    },
+    {
+      "anio": "1997",
+      "nombre": "Adiós al Sábado Santo",
+      "texto": "Última procesión de la Amargura en ese día. Nace la revista «Aguamanil»."
+    }
+  ],
+  "apartado_3": "Nuevas imágenes",
+  "texto_4": "2000 a 2009",
+  "foto_3": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "lista_3": [
+    {
+      "anio": "2000",
+      "nombre": "María Santísima de la Amargura",
+      "texto": "La imagen se bendice el 31 de marzo y sale por primera vez el 19 de abril."
+    },
+    {
+      "anio": "2002",
+      "nombre": "Relevo",
+      "texto": "Juan Carlos García Peramato es elegido Hermano Mayor. La imagen fundacional de Jesús sale por última vez."
+    },
+    {
+      "anio": "2003",
+      "nombre": "Jesús de la Humillación",
+      "texto": "Se bendice la imagen actual. Fallece Alfredo Pariente, consiliario fundador."
+    },
+    {
+      "anio": "2005",
+      "nombre": "Miércoles Santo",
+      "texto": "La Amargura sale por primera vez ese día desde San Felipe."
+    },
+    {
+      "anio": "2006",
+      "nombre": "Nuevo Hermano Mayor",
+      "texto": "Juan Ramón Giménez León es elegido el 28 de mayo."
+    }
+  ],
+  "apartado_4": "Una cofradía que crece",
+  "texto_5": "2010 a 2019",
+  "foto_4": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "lista_4": [
+    {
+      "anio": "2011",
+      "nombre": "El Pregón",
+      "texto": "Organizamos el Pregón de la Semana Santa de Zaragoza."
+    },
+    {
+      "anio": "2014",
+      "nombre": "Nace el coro",
+      "texto": "La cofradía estrena voces propias."
+    },
+    {
+      "anio": "2016",
+      "nombre": "25 años",
+      "texto": "Lo celebramos con una exposición."
+    },
+    {
+      "anio": "2017",
+      "nombre": "Primer Ensayo Solidario",
+      "texto": "Más de 400 kg recogidos. Empieza también el Vía Crucis de los Niños."
+    },
+    {
+      "anio": "2018",
+      "nombre": "Obra Social",
+      "texto": "Recibe un nuevo impulso. Eduardo Sauras Moix es nombrado Hermano Mayor."
+    },
+    {
+      "anio": "2019",
+      "nombre": "El aguamanil",
+      "texto": "Se estrena como atributo y se reforma por completo el paso de la Amargura."
+    }
+  ],
+  "apartado_5": "Hoy",
+  "texto_6": "Desde 2020",
+  "foto_5": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "lista_5": [
+    {
+      "anio": "2020",
+      "nombre": "Sin procesiones",
+      "texto": "La pandemia las suspende y la cofradía sigue unida a distancia."
+    },
+    {
+      "anio": "2021",
+      "nombre": "Los pasos, en San Felipe",
+      "texto": "El Vía Crucis y el Acto de la Amargura se celebran dentro y se retransmiten."
+    },
+    {
+      "anio": "2022",
+      "nombre": "La vuelta",
+      "texto": "Se recupera la calle y empieza el proyecto de un paso de misterio."
+    },
+    {
+      "anio": "2024",
+      "nombre": "Más unidos",
+      "texto": "Se crea el Coro Inter-Cofradías y la Obra Social ayuda a los afectados por la DANA."
+    },
+    {
+      "anio": "2025",
+      "nombre": "25 años de la Amargura",
+      "texto": "Año jubilar, con procesión extraordinaria el 31 de mayo."
+    }
+  ]
+}

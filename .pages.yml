@@ -1,10 +1,33 @@
-# Formularios del editor (app.pagescms.org). Lo que se guarda aquí va a src/datos y la web se monta sola.
+# Formularios del editor (app.pagescms.org). Lo que se guarda va a src/datos y la web se monta sola.
+# Cada campo de «Páginas» rellena la marca [[campo]] de src/paginas.
 media:
-  input: src/publico/noticias
-  output: /noticias
-  extensions: [jpg, jpeg, png, webp]
-  rename: safe
-
+  - name: fotos
+    label: Fotos de la web
+    input: src/publico/fotos
+    output: /fotos
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+    rename: safe
+  - name: noticias
+    label: Fotos de noticias
+    input: src/publico/noticias
+    output: /noticias
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+    rename: safe
+  - name: documentos
+    label: Documentos PDF
+    input: src/publico/documentos
+    output: /documentos
+    extensions:
+      - pdf
+    rename: safe
 content:
   - name: noticias
     label: Noticias
@@ -15,10 +38,18 @@ content:
     create:
       label: Nueva noticia
     view:
-      fields: [titulo, fecha, tipo, visible]
+      fields:
+        - titulo
+        - fecha
+        - tipo
+        - visible
       primary: titulo
-      sort: [fecha, titulo]
-      search: [titulo, resumen]
+      sort:
+        - fecha
+        - titulo
+      search:
+        - titulo
+        - resumen
       default:
         sort: fecha
         order: desc
@@ -38,9 +69,12 @@ content:
         default: cofradia
         options:
           values:
-            - { value: cofradia, label: Cofradía }
-            - { value: cultos, label: Cultos }
-            - { value: obra, label: Obra Social }
+            - value: cofradia
+              label: Cofradía
+            - value: cultos
+              label: Cultos
+            - value: obra
+              label: Obra Social
       - name: resumen
         label: Resumen
         description: Una o dos frases. Salen en la portada y en Actualidad.
@@ -54,6 +88,8 @@ content:
         label: Foto
         description: Mejor horizontal. Sin foto sale el escudo. No subas fotos donde se reconozca a niños sin permiso de sus padres.
         type: image
+        options:
+          media: noticias
       - name: fotografo
         label: Autor de la foto
         type: string
@@ -61,7 +97,6 @@ content:
         label: Se ve en la web
         type: boolean
         default: true
-
   - name: agenda
     label: Agenda
     type: collection
@@ -71,10 +106,18 @@ content:
     create:
       label: Nuevo acto
     view:
-      fields: [titulo, fecha, tipo, visible]
+      fields:
+        - titulo
+        - fecha
+        - tipo
+        - visible
       primary: titulo
-      sort: [fecha, titulo]
-      search: [titulo, lugar]
+      sort:
+        - fecha
+        - titulo
+      search:
+        - titulo
+        - lugar
       default:
         sort: fecha
         order: asc
@@ -95,24 +138,2742 @@ content:
         default: acto
         options:
           values:
-            - { value: culto, label: Culto }
-            - { value: procesion, label: Procesión }
-            - { value: acto, label: Acto }
+            - value: culto
+              label: Culto
+            - value: procesion
+              label: Procesión
+            - value: acto
+              label: Acto
       - name: hora
         label: Hora
-        description: 'Por ejemplo, 19:00. Déjala vacía si aún no se sabe.'
+        description: Por ejemplo, 19:00. Déjala vacía si aún no se sabe.
         type: string
         pattern:
-          regex: '^((([01]?[0-9])|(2[0-3])):[0-5][0-9])?$'
+          regex: ^((([01]?[0-9])|(2[0-3])):[0-5][0-9])?$
           message: Escríbela así, 19:00
       - name: lugar
         label: Lugar
         type: string
       - name: nota
         label: Si no hay hora, qué ponemos
-        description: 'Por ejemplo, Hora por confirmar.'
+        description: Por ejemplo, Hora por confirmar.
         type: string
       - name: visible
         label: Se ve en la web
         type: boolean
         default: true
+  - name: galeria-fotos
+    label: Fotos de la galería
+    type: collection
+    path: src/datos/galeria
+    format: json
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.json'
+    create:
+      label: Nueva foto
+    view:
+      fields:
+        - foto
+        - texto
+        - autor
+        - acto
+      primary: texto
+      sort:
+        - orden
+        - autor
+        - acto
+      search:
+        - texto
+        - autor
+      default:
+        sort: orden
+        order: asc
+    fields:
+      - name: foto
+        label: Foto
+        type: image
+        required: true
+        options:
+          media: fotos
+        description: No subas fotos donde se reconozca a niños sin permiso de sus padres.
+      - name: autor
+        label: Autor
+        type: string
+        required: true
+      - name: acto
+        label: Acto
+        type: select
+        required: true
+        default: via
+        options:
+          values:
+            - value: via
+              label: Vía Crucis
+            - value: amargura
+              label: La Amargura
+            - value: entierro
+              label: Santo Entierro
+            - value: actos
+              label: Otros actos
+      - name: texto
+        label: Qué se ve
+        type: string
+        required: true
+        description: Para quien no puede verla. No sale escrito en la página.
+      - name: portada
+        label: Sale también en la portada, en «Así lo vivimos»
+        type: boolean
+        default: false
+      - name: orden
+        label: Orden
+        type: number
+        description: 'Las de número más bajo salen antes. Vacío: sale la primera.'
+      - name: visible
+        label: Se ve en la web
+        type: boolean
+        default: true
+  - name: paginas
+    label: Páginas
+    type: group
+    items:
+      - name: inicio
+        label: Portada
+        type: file
+        path: src/datos/paginas/inicio.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: portada
+            label: Foto de fondo en el ordenador (horizontal)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: portada_movil
+            label: Foto de fondo en el móvil (vertical, opcional)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: apartado
+            label: Título «Próximos actos»
+            type: string
+          - name: texto_2
+            label: Texto de «Próximos actos»
+            type: text
+          - name: apartado_2
+            label: Título «Últimas noticias»
+            type: string
+          - name: apartado_3
+            label: Título «Así lo vivimos»
+            type: string
+          - name: lista
+            label: Cifras
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Cifra
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+          - name: apartado_4
+            label: Título «Hazte hermano»
+            type: string
+          - name: texto_3
+            label: Texto de «Hazte hermano»
+            type: text
+          - name: apartado_5
+            label: Título «Sección de Instrumentos»
+            type: string
+          - name: texto_4
+            label: Texto de «Sección de Instrumentos»
+            type: text
+      - name: cofradia
+        label: La Cofradía
+        type: file
+        path: src/datos/paginas/cofradia.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Quiénes somos»
+            type: string
+          - name: texto_2
+            label: Texto de «Quiénes somos»
+            type: text
+          - name: texto_3
+            label: Texto de «Quiénes somos»
+            type: text
+          - name: apartado_2
+            label: Título «Para qué estamos»
+            type: string
+          - name: lista
+            label: Lista de «Para qué estamos»
+            type: text
+            list: true
+          - name: apartado_3
+            label: Título «Asociación pública de fieles»
+            type: string
+          - name: texto_4
+            label: Texto de «Asociación pública de fieles»
+            type: text
+          - name: lista_2
+            label: Lista de «Asociación pública de fieles»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: texto_5
+            label: Texto «Historia»
+            type: string
+          - name: texto_6
+            label: Texto de «Asociación pública de fieles»
+            type: string
+          - name: texto_7
+            label: Texto «Hábito y medalla»
+            type: string
+          - name: texto_8
+            label: Texto de «Asociación pública de fieles»
+            type: string
+          - name: texto_9
+            label: Texto «Atributos»
+            type: string
+          - name: texto_10
+            label: Texto de «Asociación pública de fieles»
+            type: string
+          - name: texto_11
+            label: Texto «Junta de Gobierno»
+            type: string
+          - name: texto_12
+            label: Texto «Quién lleva la cofradía.»
+            type: string
+          - name: apartado_4
+            label: Título «In Memoriam»
+            type: string
+          - name: texto_13
+            label: Texto de «In Memoriam»
+            type: text
+          - name: estatutos
+            label: 'PDF: Estatutos y Reglamento (PDF)'
+            type: file
+            options:
+              media: documentos
+      - name: historia
+        label: Historia
+        type: file
+        path: src/datos/paginas/historia.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: apartado
+            label: Título «Antes de la cofradía»
+            type: string
+          - name: texto_2
+            label: Texto «1889 a 1990»
+            type: string
+          - name: foto
+            label: Foto de «Antes de la cofradía»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: lista
+            label: Lista de «Antes de la cofradía»
+            type: object
+            list: true
+            fields:
+              - name: anio
+                label: Año
+                type: string
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_2
+            label: Título «Los primeros años»
+            type: string
+          - name: texto_3
+            label: Texto «1991 a 1999»
+            type: string
+          - name: foto_2
+            label: Foto de «Los primeros años»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: lista_2
+            label: Lista de «Los primeros años»
+            type: object
+            list: true
+            fields:
+              - name: anio
+                label: Año
+                type: string
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_3
+            label: Título «Nuevas imágenes»
+            type: string
+          - name: texto_4
+            label: Texto «2000 a 2009»
+            type: string
+          - name: foto_3
+            label: Foto de «Nuevas imágenes»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: lista_3
+            label: Lista de «Nuevas imágenes»
+            type: object
+            list: true
+            fields:
+              - name: anio
+                label: Año
+                type: string
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_4
+            label: Título «Una cofradía que crece»
+            type: string
+          - name: texto_5
+            label: Texto «2010 a 2019»
+            type: string
+          - name: foto_4
+            label: Foto de «Una cofradía que crece»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: lista_4
+            label: Lista de «Una cofradía que crece»
+            type: object
+            list: true
+            fields:
+              - name: anio
+                label: Año
+                type: string
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_5
+            label: Título «Hoy»
+            type: string
+          - name: texto_6
+            label: Texto «Desde 2020»
+            type: string
+          - name: foto_5
+            label: Foto de «Hoy»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: lista_5
+            label: Lista de «Hoy»
+            type: object
+            list: true
+            fields:
+              - name: anio
+                label: Año
+                type: string
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+      - name: habito
+        label: Hábito y emblema
+        type: file
+        path: src/datos/paginas/habito.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «El hábito»
+            type: string
+          - name: lista
+            label: Lista de «El hábito»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: texto_2
+            label: Texto de «El hábito»
+            type: string
+          - name: apartado_2
+            label: Título «Blanco»
+            type: string
+          - name: texto_3
+            label: Texto de «Blanco»
+            type: text
+          - name: apartado_3
+            label: Título «Negro»
+            type: string
+          - name: texto_4
+            label: Texto de «Negro»
+            type: text
+          - name: apartado_4
+            label: Título «La medalla»
+            type: string
+          - name: texto_5
+            label: Texto de «La medalla»
+            type: text
+          - name: foto_2
+            label: Foto de «La medalla»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_5
+            label: Título «El escudo»
+            type: string
+          - name: lista_2
+            label: Lista de «El escudo»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+      - name: junta-de-gobierno
+        label: Junta de Gobierno
+        type: file
+        path: src/datos/paginas/junta-de-gobierno.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: lista
+            label: Lista
+            type: object
+            list: true
+            fields:
+              - name: cargo
+                label: Cargo
+                type: string
+              - name: nombre
+                label: Nombre
+                type: string
+          - name: apartado
+            label: Título «Junta Consultiva»
+            type: string
+          - name: lista_2
+            label: Lista de «Junta Consultiva»
+            type: string
+            list: true
+          - name: apartado_2
+            label: Título «Hermanos Mayores de Honor»
+            type: string
+          - name: lista_3
+            label: Lista de «Hermanos Mayores de Honor»
+            type: string
+            list: true
+          - name: lista_4
+            label: Lista de «Hermanos Mayores de Honor»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+          - name: apartado_3
+            label: Título «¿Quieres hablar con la Junta?»
+            type: string
+          - name: texto_2
+            label: Texto de «¿Quieres hablar con la Junta?»
+            type: text
+      - name: titulares
+        label: Sagrados Titulares
+        type: file
+        path: src/datos/paginas/titulares.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Jesús de la Humillación»
+            type: string
+          - name: texto_2
+            label: Texto de «Jesús de la Humillación»
+            type: text
+          - name: foto_2
+            label: Foto de «Jesús de la Humillación»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_2
+            label: Título «María Santísima de la Amargura»
+            type: string
+          - name: texto_3
+            label: Texto de «María Santísima de la Amargura»
+            type: text
+          - name: apartado_3
+            label: Título «San Felipe y Santiago el Menor»
+            type: string
+          - name: texto_4
+            label: Texto de «San Felipe y Santiago el Menor»
+            type: text
+          - name: lista
+            label: Lista de «San Felipe y Santiago el Menor»
+            type: object
+            list: true
+            fields:
+              - name: foto
+                label: Foto
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+                  - name: encuadre
+                    label: Qué parte se ve si hay que recortar
+                    type: select
+                    default: centro
+                    options:
+                      values:
+                        - value: arriba
+                          label: Arriba
+                        - value: casi-arriba
+                          label: Un poco arriba
+                        - value: centro
+                          label: Centro
+                        - value: casi-abajo
+                          label: Un poco abajo
+                        - value: abajo
+                          label: Abajo
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_4
+            label: Título «Otras imágenes»
+            type: string
+          - name: texto_5
+            label: Texto de «Otras imágenes»
+            type: text
+          - name: lista_2
+            label: Lista de «Otras imágenes»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: foto_3
+            label: Foto de «Otras imágenes»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_5
+            label: Título «Camareras y mayordomos»
+            type: string
+          - name: texto_6
+            label: Texto de «Camareras y mayordomos»
+            type: text
+          - name: texto_7
+            label: Texto de «Camareras y mayordomos»
+            type: text
+      - name: jesus-de-la-humillacion
+        label: Jesús de la Humillación
+        type: file
+        path: src/datos/paginas/jesus-de-la-humillacion.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «El momento que contemplamos»
+            type: string
+          - name: texto_2
+            label: Texto de «El momento que contemplamos»
+            type: text
+          - name: texto_3
+            label: Texto de «El momento que contemplamos»
+            type: text
+          - name: apartado_2
+            label: Título «La imagen»
+            type: string
+          - name: lista
+            label: Lista de «La imagen»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_3
+            label: Título «Lo que viste»
+            type: string
+          - name: lista_2
+            label: Lista de «Lo que viste»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+          - name: apartado_4
+            label: Título «El paso»
+            type: string
+          - name: texto_4
+            label: Texto de «El paso»
+            type: text
+          - name: texto_5
+            label: Texto de «El paso»
+            type: text
+          - name: foto_2
+            label: Foto de «El paso»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+      - name: maria-santisima-de-la-amargura
+        label: María Santísima de la Amargura
+        type: file
+        path: src/datos/paginas/maria-santisima-de-la-amargura.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Junto a la cruz»
+            type: string
+          - name: texto_2
+            label: Texto de «Junto a la cruz»
+            type: text
+          - name: texto_3
+            label: Texto de «Junto a la cruz»
+            type: text
+          - name: apartado_2
+            label: Título «La imagen»
+            type: string
+          - name: lista
+            label: Lista de «La imagen»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+          - name: apartado_3
+            label: Título «Lo que viste»
+            type: string
+          - name: lista_2
+            label: Lista de «Lo que viste»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_4
+            label: Título «El paso»
+            type: string
+          - name: texto_4
+            label: Texto de «El paso»
+            type: text
+          - name: texto_5
+            label: Texto de «El paso»
+            type: string
+          - name: foto_2
+            label: Foto de «El paso»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+      - name: parroquia
+        label: Parroquia de San Felipe
+        type: file
+        path: src/datos/paginas/parroquia.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: apartado
+            label: Título «Ven a rezar»
+            type: string
+          - name: lista
+            label: Lista de «Ven a rezar»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+          - name: mapa
+            label: Mapa (una imagen)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_2
+            label: Título «Casi nueve siglos»
+            type: string
+          - name: texto_2
+            label: Texto de «Casi nueve siglos»
+            type: text
+          - name: foto
+            label: Foto de «Casi nueve siglos»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: lista_2
+            label: Lista de «Casi nueve siglos»
+            type: object
+            list: true
+            fields:
+              - name: anio
+                label: Año
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_3
+            label: Título «Qué ver en el templo»
+            type: string
+          - name: lista_3
+            label: Lista de «Qué ver en el templo»
+            type: object
+            list: true
+            fields:
+              - name: foto
+                label: Foto
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+                  - name: encuadre
+                    label: Qué parte se ve si hay que recortar
+                    type: select
+                    default: centro
+                    options:
+                      values:
+                        - value: arriba
+                          label: Arriba
+                        - value: casi-arriba
+                          label: Un poco arriba
+                        - value: centro
+                          label: Centro
+                        - value: casi-abajo
+                          label: Un poco abajo
+                        - value: abajo
+                          label: Abajo
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+      - name: semana-santa
+        label: Semana Santa
+        type: file
+        path: src/datos/paginas/semana-santa.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Procesión del Vía Crucis»
+            type: string
+          - name: texto_2
+            label: Texto de «Procesión del Vía Crucis»
+            type: string
+          - name: texto_3
+            label: Texto de «Procesión del Vía Crucis»
+            type: text
+          - name: lista
+            label: Lista de «Procesión del Vía Crucis»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+          - name: apartado_2
+            label: Título «Recorrido»
+            type: string
+          - name: lista_2
+            label: Calles del recorrido (con * delante, en negrita)
+            type: string
+            list: true
+          - name: texto_4
+            label: Texto de «Recorrido»
+            type: text
+          - name: mapa
+            label: Mapa (una imagen)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_3
+            label: Título «Momentos para no perderse»
+            type: string
+          - name: lista_3
+            label: Lista de «Momentos para no perderse»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: foto_2
+            label: Foto de «Momentos para no perderse»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_4
+            label: Título «Procesión de la Amargura»
+            type: string
+          - name: texto_5
+            label: Texto de «Procesión de la Amargura»
+            type: string
+          - name: texto_6
+            label: Texto de «Procesión de la Amargura»
+            type: text
+          - name: lista_4
+            label: Lista de «Procesión de la Amargura»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+          - name: apartado_5
+            label: Título «Recorrido»
+            type: string
+          - name: lista_5
+            label: Calles del recorrido (con * delante, en negrita)
+            type: string
+            list: true
+          - name: texto_7
+            label: Texto de «Recorrido»
+            type: text
+          - name: mapa_2
+            label: Mapa (una imagen)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_6
+            label: Título «Momentos para no perderse»
+            type: string
+          - name: lista_6
+            label: Lista de «Momentos para no perderse»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+          - name: foto_3
+            label: Foto de «Momentos para no perderse»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_7
+            label: Título «Procesión del Santo Entierro»
+            type: string
+          - name: texto_8
+            label: Texto de «Procesión del Santo Entierro»
+            type: string
+          - name: texto_9
+            label: Texto de «Procesión del Santo Entierro»
+            type: text
+          - name: lista_7
+            label: Lista de «Procesión del Santo Entierro»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+          - name: apartado_8
+            label: Título «Recorrido»
+            type: string
+          - name: texto_10
+            label: Texto de «Recorrido»
+            type: text
+          - name: texto_11
+            label: Texto de «Recorrido»
+            type: string
+          - name: mapa_3
+            label: Mapa (una imagen)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_9
+            label: Título «Momentos para no perderse»
+            type: string
+          - name: lista_8
+            label: Lista de «Momentos para no perderse»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_10
+            label: Título «Día a día»
+            type: string
+          - name: texto_12
+            label: Texto de «Día a día»
+            type: text
+          - name: lista_9
+            label: Lista de «Día a día»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+      - name: todo-el-ano
+        label: Todo el año
+        type: file
+        path: src/datos/paginas/todo-el-ano.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Fiesta Titular»
+            type: string
+          - name: texto_2
+            label: Texto de «Fiesta Titular»
+            type: text
+          - name: texto_3
+            label: Texto de «Fiesta Titular»
+            type: string
+          - name: apartado_2
+            label: Título «Qué se vive ese día»
+            type: string
+          - name: lista
+            label: Lista de «Qué se vive ese día»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_3
+            label: Título «Mes a mes»
+            type: string
+          - name: texto_4
+            label: Texto de «Mes a mes»
+            type: text
+          - name: lista_2
+            label: Lista de «Mes a mes»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_4
+            label: Título «Navidad»
+            type: string
+          - name: texto_5
+            label: Texto de «Navidad»
+            type: text
+          - name: foto_2
+            label: Foto de «Navidad»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+      - name: obra-social
+        label: Obra Social
+        type: file
+        path: src/datos/paginas/obra-social.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Ensayo Solidario»
+            type: string
+          - name: texto_2
+            label: Texto de «Ensayo Solidario»
+            type: text
+          - name: texto_3
+            label: Texto de «Ensayo Solidario»
+            type: text
+          - name: apartado_2
+            label: Título «Qué hacemos»
+            type: string
+          - name: lista
+            label: Lista de «Qué hacemos»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_3
+            label: Título «¿Quieres ayudar?»
+            type: string
+          - name: texto_4
+            label: Texto de «¿Quieres ayudar?»
+            type: text
+      - name: secciones
+        label: Secciones
+        type: file
+        path: src/datos/paginas/secciones.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: foto
+            label: Foto de «Sección de Instrumentos»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Sección de Instrumentos»
+            type: string
+          - name: texto_2
+            label: Texto de «Sección de Instrumentos»
+            type: text
+          - name: foto_2
+            label: Foto de «Hermanas de Mantilla»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_2
+            label: Título «Hermanas de Mantilla»
+            type: string
+          - name: texto_3
+            label: Texto de «Hermanas de Mantilla»
+            type: text
+          - name: foto_3
+            label: Foto de «Sección Infantil»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_3
+            label: Título «Sección Infantil»
+            type: string
+          - name: texto_4
+            label: Texto de «Sección Infantil»
+            type: text
+          - name: foto_4
+            label: Foto de «Velas»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_4
+            label: Título «Velas»
+            type: string
+          - name: texto_5
+            label: Texto de «Velas»
+            type: text
+          - name: foto_5
+            label: Foto de «Atributos»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_5
+            label: Título «Atributos»
+            type: string
+          - name: texto_6
+            label: Texto de «Atributos»
+            type: text
+          - name: apartado_6
+            label: Título «¿Quieres salir con nosotros?»
+            type: string
+          - name: texto_7
+            label: Texto de «¿Quieres salir con nosotros?»
+            type: text
+      - name: instrumentos
+        label: Sección de Instrumentos
+        type: file
+        path: src/datos/paginas/instrumentos.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: apartado
+            label: Título «Nuestros instrumentos»
+            type: string
+          - name: lista
+            label: Lista de «Nuestros instrumentos»
+            type: object
+            list: true
+            fields:
+              - name: foto
+                label: Foto
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+                  - name: encuadre
+                    label: Qué parte se ve si hay que recortar
+                    type: select
+                    default: centro
+                    options:
+                      values:
+                        - value: arriba
+                          label: Arriba
+                        - value: casi-arriba
+                          label: Un poco arriba
+                        - value: centro
+                          label: Centro
+                        - value: casi-abajo
+                          label: Un poco abajo
+                        - value: abajo
+                          label: Abajo
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_2
+            label: Título «Las marchas»
+            type: string
+          - name: texto_2
+            label: Texto de «Las marchas»
+            type: text
+          - name: lista_2
+            label: Lista de «Las marchas»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: anio
+                label: Año
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: foto
+            label: Foto de «Las marchas»
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado_3
+            label: Título «La Exaltación»
+            type: string
+          - name: texto_3
+            label: Texto de «La Exaltación»
+            type: text
+          - name: apartado_4
+            label: Título «Toca con nosotros»
+            type: string
+          - name: texto_4
+            label: Texto de «Toca con nosotros»
+            type: text
+          - name: lista_3
+            label: Lista de «Toca con nosotros»
+            type: string
+            list: true
+          - name: texto_5
+            label: Texto de «Toca con nosotros»
+            type: string
+      - name: hermanas-de-mantilla
+        label: Hermanas de Mantilla
+        type: file
+        path: src/datos/paginas/hermanas-de-mantilla.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Luto y oración»
+            type: string
+          - name: texto_2
+            label: Texto de «Luto y oración»
+            type: text
+          - name: texto_3
+            label: Texto de «Luto y oración»
+            type: text
+          - name: apartado_2
+            label: Título «Cómo van vestidas»
+            type: string
+          - name: lista
+            label: Lista de «Cómo van vestidas»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_3
+            label: Título «¿Quieres salir con nosotros?»
+            type: string
+          - name: texto_4
+            label: Texto de «¿Quieres salir con nosotros?»
+            type: text
+      - name: seccion-infantil
+        label: Sección Infantil
+        type: file
+        path: src/datos/paginas/seccion-infantil.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Desde la cuna»
+            type: string
+          - name: texto_2
+            label: Texto de «Desde la cuna»
+            type: text
+          - name: texto_3
+            label: Texto de «Desde la cuna»
+            type: text
+          - name: texto_4
+            label: Texto de «Desde la cuna»
+            type: text
+          - name: apartado_2
+            label: Título «El hábito infantil»
+            type: string
+          - name: lista
+            label: Lista de «El hábito infantil»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_3
+            label: Título «¿Quieres salir con nosotros?»
+            type: string
+          - name: texto_5
+            label: Texto de «¿Quieres salir con nosotros?»
+            type: string
+      - name: velas
+        label: Velas
+        type: file
+        path: src/datos/paginas/velas.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Portadores de luz»
+            type: string
+          - name: texto_2
+            label: Texto de «Portadores de luz»
+            type: text
+          - name: texto_3
+            label: Texto de «Portadores de luz»
+            type: text
+          - name: apartado_2
+            label: Título «Qué se lleva»
+            type: string
+          - name: lista
+            label: Lista de «Qué se lleva»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_3
+            label: Título «¿Quieres salir con nosotros?»
+            type: string
+          - name: texto_4
+            label: Texto de «¿Quieres salir con nosotros?»
+            type: text
+      - name: atributos
+        label: Atributos
+        type: file
+        path: src/datos/paginas/atributos.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: foto
+            label: Foto
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Cada pieza cuenta algo»
+            type: string
+          - name: texto_2
+            label: Texto de «Cada pieza cuenta algo»
+            type: text
+          - name: texto_3
+            label: Texto de «Cada pieza cuenta algo»
+            type: text
+          - name: apartado_2
+            label: Título «Nuestros atributos»
+            type: string
+          - name: lista
+            label: Lista de «Nuestros atributos»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_3
+            label: Título «¿Quieres salir con nosotros?»
+            type: string
+          - name: texto_4
+            label: Texto de «¿Quieres salir con nosotros?»
+            type: text
+      - name: hazte-hermano
+        label: Hazte hermano
+        type: file
+        path: src/datos/paginas/hazte-hermano.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: apartado
+            label: Título «Cómo funciona»
+            type: string
+          - name: lista
+            label: Lista de «Cómo funciona»
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: apartado_2
+            label: Título «Qué necesitas»
+            type: string
+          - name: texto_2
+            label: Texto de «Qué necesitas»
+            type: text
+          - name: lista_2
+            label: Lista de «Qué necesitas»
+            type: text
+            list: true
+          - name: apartado_3
+            label: Título «¿Lo tienes todo?»
+            type: string
+          - name: texto_3
+            label: Texto de «¿Lo tienes todo?»
+            type: string
+          - name: ficha
+            label: 'PDF: Ficha en papel (PDF)'
+            type: file
+            options:
+              media: documentos
+          - name: estatutos
+            label: 'PDF: Estatutos y Reglamento (PDF)'
+            type: file
+            options:
+              media: documentos
+      - name: contacto
+        label: Contacto
+        type: file
+        path: src/datos/paginas/contacto.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: lista
+            label: Datos
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+          - name: texto_2
+            label: Texto «Correo»
+            type: string
+          - name: texto_3
+            label: Texto «Sede canónica»
+            type: string
+          - name: texto_4
+            label: Frase de la cabecera
+            type: text
+          - name: mapa
+            label: Mapa (una imagen)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+              - name: encuadre
+                label: Qué parte se ve si hay que recortar
+                type: select
+                default: centro
+                options:
+                  values:
+                    - value: arriba
+                      label: Arriba
+                    - value: casi-arriba
+                      label: Un poco arriba
+                    - value: centro
+                      label: Centro
+                    - value: casi-abajo
+                      label: Un poco abajo
+                    - value: abajo
+                      label: Abajo
+          - name: apartado
+            label: Título «Síguenos»
+            type: string
+      - name: actualidad
+        label: Actualidad
+        type: file
+        path: src/datos/paginas/actualidad.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: apartado
+            label: Título «Para leer con calma»
+            type: string
+          - name: texto_2
+            label: Texto de «Para leer con calma»
+            type: string
+          - name: publicaciones
+            label: Publicaciones en PDF
+            type: object
+            list: true
+            fields:
+              - name: nombre
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: string
+              - name: archivo
+                label: PDF
+                type: file
+                options:
+                  media: documentos
+      - name: agenda
+        label: Agenda
+        type: file
+        path: src/datos/paginas/agenda.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: apartado
+            label: Título «¿Eres hermano?»
+            type: string
+          - name: texto_2
+            label: Texto de «¿Eres hermano?»
+            type: text
+      - name: galeria
+        label: Galería
+        type: file
+        path: src/datos/paginas/galeria.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+      - name: mi-cofradia
+        label: Mi Cofradía
+        type: file
+        path: src/datos/paginas/mi-cofradia.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: string
+          - name: apartado
+            label: Título «Si eres de la Sección de Instrumentos»
+            type: string
+          - name: texto_2
+            label: Texto de «Si eres de la Sección de Instrumentos»
+            type: text
+          - name: apartado_2
+            label: Título «¿Llevas la web?»
+            type: string
+          - name: texto_3
+            label: Texto de «¿Llevas la web?»
+            type: string
+      - name: aviso-legal
+        label: Aviso legal
+        type: file
+        path: src/datos/paginas/aviso-legal.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Frase de la cabecera
+            type: text
+          - name: texto_2
+            label: Frase de la cabecera
+            type: text
+          - name: apartado
+            label: Título «Titular»
+            type: string
+          - name: texto_3
+            label: Texto de «Titular»
+            type: text
+          - name: texto_4
+            label: Texto de «Titular»
+            type: string
+          - name: apartado_2
+            label: Título «Textos y fotografías»
+            type: string
+          - name: texto_5
+            label: Texto de «Textos y fotografías»
+            type: text
+          - name: texto_6
+            label: Texto de «Textos y fotografías»
+            type: string
+          - name: apartado_3
+            label: Título «Protección de datos»
+            type: string
+          - name: texto_7
+            label: Texto de «Protección de datos»
+            type: text
+          - name: texto_8
+            label: Texto de «Protección de datos»
+            type: text
+          - name: texto_9
+            label: Texto de «Protección de datos»
+            type: text
+          - name: apartado_4
+            label: Título «Cookies»
+            type: string
+          - name: texto_10
+            label: Texto de «Cookies»
+            type: text
+      - name: pie
+        label: Pie de página
+        type: file
+        path: src/datos/paginas/pie.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: apartado
+            label: Título «Oficina»
+            type: string
+          - name: texto
+            label: Texto «C/ Miguel Molino 3, bajo»
+            type: string
+          - name: texto_2
+            label: Texto «50003 Zaragoza»
+            type: string
+          - name: texto_3
+            label: Texto de «Oficina»
+            type: text
+          - name: apartado_2
+            label: Título «Escríbenos»
+            type: string
+          - name: apartado_3
+            label: Título «Síguenos»
+            type: string
+          - name: texto_4
+            label: Texto de «Síguenos»
+            type: string

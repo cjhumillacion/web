@@ -1,0 +1,64 @@
+{
+  "titulo": "Sagrados Titulares",
+  "texto": "Las imágenes a las que rezamos y que dan nombre a nuestra cofradía.",
+  "foto": {
+    "foto": "/fotos/oscar-puigdevall-001-1500.webp",
+    "autor": "Oscar Puigdevall",
+    "encuadre": "arriba"
+  },
+  "apartado": "Jesús de la Humillación",
+  "texto_2": "Jesús en el momento en que Pilato se lava las manos y lo condena a muerte. Sale en procesión el Domingo de Ramos.",
+  "foto_2": {
+    "foto": "/fotos/jorge-carbo-025-1500.webp",
+    "autor": "Jorge Carbó",
+    "encuadre": "casi-arriba"
+  },
+  "apartado_2": "María Santísima de la Amargura",
+  "texto_3": "La Madre que acompaña el dolor de su Hijo. Recorre las calles de Zaragoza en la noche del Miércoles Santo.",
+  "apartado_3": "San Felipe y Santiago el Menor",
+  "texto_4": "Son los patronos de la cofradía, en agradecimiento a la parroquia que nos acogió incluso antes de la fundación. La Iglesia los celebra juntos el 3 de mayo, porque sus reliquias se guardan juntas en Roma.",
+  "lista": [
+    {
+      "foto": {
+        "foto": "",
+        "autor": "",
+        "encuadre": "centro"
+      },
+      "nombre": "San Felipe",
+      "texto": "Apóstol, nacido en Betsaida. Se le reconoce por la cruz en forma de T. En nuestro escudo, la palma del martirio."
+    },
+    {
+      "foto": {
+        "foto": "",
+        "autor": "",
+        "encuadre": "centro"
+      },
+      "nombre": "Santiago el Menor",
+      "texto": "Apóstol, hijo de Alfeo y primer obispo de Jerusalén. Se le reconoce por la maza de batanero, que está también en nuestro escudo."
+    }
+  ],
+  "apartado_4": "Otras imágenes",
+  "texto_5": "Tres imágenes que nos acompañaron en las procesiones de los primeros años.",
+  "lista_2": [
+    {
+      "nombre": "La primera imagen de Jesús",
+      "texto": "Atribuida a José Alegre y propiedad de la parroquia. Salió hasta 2002 y hoy está en nuestra sede."
+    },
+    {
+      "nombre": "La primera imagen de la Amargura",
+      "texto": "Cedida por la Orden Franciscana Seglar. Salió con nosotros hasta 1997 y está en el convento de Santa Catalina."
+    },
+    {
+      "nombre": "Santísimo Cristo de los Mártires",
+      "texto": "De principios del siglo XVIII, propiedad de la parroquia de San Gil. Lo llevamos cada Miércoles Santo hasta 2004."
+    }
+  ],
+  "foto_3": {
+    "foto": "/fotos/jorge-carbo-026-1500.webp",
+    "autor": "Jorge Carbó",
+    "encuadre": "casi-arriba"
+  },
+  "apartado_5": "Camareras y mayordomos",
+  "texto_6": "Son los hermanos y hermanas que visten a las imágenes y cuidan de su ropa, su altar y sus pasos durante todo el año. Lo hacen desde la fundación de la cofradía.",
+  "texto_7": "Puede unirse cualquier hermano que quiera. Los coordina el Hermano Cetro."
+}

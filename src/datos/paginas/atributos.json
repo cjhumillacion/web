@@ -1,0 +1,53 @@
+{
+  "titulo": "Atributos",
+  "texto": "Las insignias que dan sentido y orden a la procesión.",
+  "foto": {
+    "foto": "/fotos/sergio-funes-001-1500.webp",
+    "autor": "Sergio Funes",
+    "encuadre": "centro"
+  },
+  "apartado": "Cada pieza cuenta algo",
+  "texto_2": "Los atributos son los objetos que identifican a la cofradía y recuerdan la Pasión. Cada uno tiene su sitio en la procesión y un hermano que lo lleva.",
+  "texto_3": "La sección también cuida de ellos y los prepara para cada acto del año.",
+  "apartado_2": "Nuestros atributos",
+  "lista": [
+    {
+      "nombre": "Guion",
+      "texto": "El estandarte que abre la procesión y representa a la cofradía. De terciopelo negro bordado en oro, lo hicieron en 1992 las Franciscanas Concepcionistas de Épila."
+    },
+    {
+      "nombre": "Faroles de cabecera",
+      "texto": "Dos faroles de metal dorado que alumbran el guion, uno a cada lado."
+    },
+    {
+      "nombre": "Santo Crucifijo",
+      "texto": "Abre el primer tramo. Lo cedió el Cabildo Metropolitano al fundarse la cofradía y sale en procesión desde 2009."
+    },
+    {
+      "nombre": "Banderín",
+      "texto": "Representa a la cofradía en los actos en los que no sale el guion. El actual se bendijo en 2016."
+    },
+    {
+      "nombre": "Cruz In Memoriam",
+      "texto": "Encabeza la sección de Velas en recuerdo de los hermanos difuntos. La actual es de 2015."
+    },
+    {
+      "nombre": "Aguamanil",
+      "texto": "Recuerda a Pilato lavándose las manos y está en nuestro escudo. Sale el Domingo de Ramos, sobre un cojín negro."
+    },
+    {
+      "nombre": "Pebeteros y arqueta",
+      "texto": "Dos pebeteros de incienso van delante del paso titular. Entre ellos, un hermano lleva la arqueta con el incienso y los carbones."
+    },
+    {
+      "nombre": "Varas",
+      "texto": "Plateadas, con el escudo. Las llevan el Hermano Mayor y el Hermano Cetro con sus colaboradores."
+    },
+    {
+      "nombre": "Reposteros",
+      "texto": "Dos paños negros que se cuelgan en los balcones donde hay un acto importante, como el de la Amargura."
+    }
+  ],
+  "apartado_3": "¿Quieres salir con nosotros?",
+  "texto_4": "Primero hay que ser hermano. Si te interesa llevar un atributo, cuéntaselo a secretaría."
+}

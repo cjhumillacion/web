@@ -1,0 +1,126 @@
+{
+  "titulo": "Parroquia de San Felipe",
+  "texto": "Nuestra casa, en el corazón de Zaragoza.",
+  "apartado": "Ven a rezar",
+  "lista": [
+    {
+      "nombre": "Misa diaria",
+      "texto": "De lunes a sábado, a las 10:30"
+    },
+    {
+      "nombre": "Domingos y festivos",
+      "texto": "A las 12:00"
+    },
+    {
+      "nombre": "Misa de la cofradía",
+      "texto": "Tercer domingo de cada mes, a las 12:00, con nuestro coro"
+    },
+    {
+      "nombre": "Despacho parroquial",
+      "texto": "Martes y jueves, de 18:00 a 20:00"
+    },
+    {
+      "nombre": "Dirección",
+      "texto": "Plaza de San Felipe, 50003 Zaragoza"
+    }
+  ],
+  "mapa": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado_2": "Casi nueve siglos",
+  "texto_2": "El templo que vemos hoy es barroco, pero la parroquia es mucho más antigua.",
+  "foto": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "lista_2": [
+    {
+      "anio": "1145",
+      "texto": "Primera noticia escrita de la parroquia."
+    },
+    {
+      "anio": "1504",
+      "texto": "Se levanta junto a ella la Torre Nueva, mudéjar e inclinada, de unos 84 metros."
+    },
+    {
+      "anio": "1686",
+      "texto": "Primera piedra del templo actual, tras derribar el antiguo."
+    },
+    {
+      "anio": "1691",
+      "texto": "Se bendice la primera parte de la obra."
+    },
+    {
+      "anio": "1716",
+      "texto": "Se termina la capilla mayor."
+    },
+    {
+      "anio": "1752",
+      "texto": "Reforma de las naves y nuevas esculturas de José Ramírez de Arellano."
+    },
+    {
+      "anio": "1892",
+      "texto": "El Ayuntamiento derriba la Torre Nueva. Su cruz-veleta se conserva en la torre de San Felipe."
+    }
+  ],
+  "apartado_3": "Qué ver en el templo",
+  "lista_3": [
+    {
+      "foto": {
+        "foto": "/fotos/sergio-funes-019-1500.webp",
+        "autor": "Sergio Funes",
+        "encuadre": "centro"
+      },
+      "nombre": "La fachada",
+      "texto": "De ladrillo, con una portada entre dos columnas salomónicas de piedra negra de Calatorao. Arriba, Santa Elena con la Vera Cruz."
+    },
+    {
+      "foto": {
+        "foto": "",
+        "autor": "",
+        "encuadre": "centro"
+      },
+      "nombre": "El retablo mayor",
+      "texto": "Un baldaquino barroco contratado en 1721, con cuatro columnas de mármol negro. En él están San Felipe y Santiago el Menor."
+    },
+    {
+      "foto": {
+        "foto": "",
+        "autor": "",
+        "encuadre": "centro"
+      },
+      "nombre": "El apostolado",
+      "texto": "Nueve apóstoles de madera policromada, tallados por José Ramírez de Arellano en 1752, reciben a quien entra en la nave."
+    },
+    {
+      "foto": {
+        "foto": "",
+        "autor": "",
+        "encuadre": "centro"
+      },
+      "nombre": "El Santísimo Ecce Homo",
+      "texto": "Talla de roble hallada en 1681 en el altar mayor. Es titular de la cofradía del mismo nombre, hermana nuestra en la parroquia."
+    },
+    {
+      "foto": {
+        "foto": "",
+        "autor": "",
+        "encuadre": "centro"
+      },
+      "nombre": "Las capillas",
+      "texto": "Del altar de San Homobono, el más antiguo, a la pila bautismal de jaspe de 1614 en San Antonio de Padua."
+    },
+    {
+      "foto": {
+        "foto": "/fotos/oscar-puigdevall-002-1500.webp",
+        "autor": "Oscar Puigdevall",
+        "encuadre": "centro"
+      },
+      "nombre": "Nuestros titulares",
+      "texto": "Jesús de la Humillación y la Virgen de la Amargura están en el templo todo el año, para quien quiera acercarse a rezar."
+    }
+  ]
+}

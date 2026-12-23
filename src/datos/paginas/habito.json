@@ -1,0 +1,63 @@
+{
+  "titulo": "Hábito y medalla",
+  "texto": "Blanco y negro: la pureza y la penitencia.",
+  "foto": {
+    "foto": "/fotos/alberto-olmo-038-1500.webp",
+    "autor": "Alberto Olmo",
+    "encuadre": "centro"
+  },
+  "apartado": "El hábito",
+  "lista": [
+    {
+      "nombre": "Túnica",
+      "texto": "Blanca, con dos palas."
+    },
+    {
+      "nombre": "Capa y cíngulo",
+      "texto": "Negros."
+    },
+    {
+      "nombre": "Capirote",
+      "texto": "Negro, con el escudo. Es la prenda de cabeza oficial."
+    },
+    {
+      "nombre": "Tercerol",
+      "texto": "Solo para el Hermano Guion y para quienes tocan el bombo."
+    },
+    {
+      "nombre": "Bonete",
+      "texto": "Para los hermanos infantiles, hasta los 14 años. Gorro redondo, sin antifaz."
+    },
+    {
+      "nombre": "Guantes, zapatos y calcetines",
+      "texto": "Negros."
+    }
+  ],
+  "texto_2": "El hábito se lleva sin adornos ni complementos.",
+  "apartado_2": "Blanco",
+  "texto_3": "El color de la gloria, del gozo y de la pureza. Es el color de la Virgen.",
+  "apartado_3": "Negro",
+  "texto_4": "El color del luto, del silencio y de la penitencia. Cubre al blanco como la penitencia protege la pureza.",
+  "apartado_4": "La medalla",
+  "texto_5": "Es plateada y cuelga de un cordón de seda trenzada, blanco y negro. Por delante lleva a María Santísima de la Amargura; por detrás, el escudo y el nombre de la cofradía y la parroquia.",
+  "foto_2": {
+    "foto": "/fotos/jorge-carbo-medalla-1500.webp",
+    "autor": "Jorge Carbó",
+    "encuadre": "centro"
+  },
+  "apartado_5": "El escudo",
+  "lista_2": [
+    {
+      "nombre": "Aguamanil de oro",
+      "texto": "Pilato se lava las manos ante Jesús."
+    },
+    {
+      "nombre": "Corazón con una espada",
+      "texto": "La Amargura de María, con una gota de sangre."
+    },
+    {
+      "nombre": "Palma y palo de batán",
+      "texto": "El martirio de San Felipe y de Santiago el Menor."
+    }
+  ]
+}

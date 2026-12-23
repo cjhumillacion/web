@@ -29,26 +29,26 @@ ${v.dias.map((d) => `<button data-on="${on('click', d.elegir)}" aria-pressed="${
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 64px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 16px"><h3 style="font-size: 32px; line-height: 1.15">Recorrido</h3>
 <ol style="list-style: none; margin: 0; padding: 0; columns: 2 130px; column-gap: 24px">
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; font-weight: 500">Plaza de San Felipe</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Gil Berges</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; font-weight: 500">Fuenclara</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Alfonso I</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Santa Isabel</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Plaza del Justicia</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Manifestación</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Alfonso I</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; font-weight: 500">Plaza del Pilar</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Don Jaime I</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">San Jorge</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">San Andrés</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Eusebio Blasco</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Coso</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Don Jaime I</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Estébanes</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Ossau</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Méndez Núñez</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Torrenueva</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; font-weight: 500">Plaza de San Felipe</li>
+<li class="calle"><strong>Plaza de San Felipe</strong></li>
+<li class="calle">Gil Berges</li>
+<li class="calle"><strong>Fuenclara</strong></li>
+<li class="calle">Alfonso I</li>
+<li class="calle">Santa Isabel</li>
+<li class="calle">Plaza del Justicia</li>
+<li class="calle">Manifestación</li>
+<li class="calle">Alfonso I</li>
+<li class="calle"><strong>Plaza del Pilar</strong></li>
+<li class="calle">Don Jaime I</li>
+<li class="calle">San Jorge</li>
+<li class="calle">San Andrés</li>
+<li class="calle">Eusebio Blasco</li>
+<li class="calle">Coso</li>
+<li class="calle">Don Jaime I</li>
+<li class="calle">Estébanes</li>
+<li class="calle">Ossau</li>
+<li class="calle">Méndez Núñez</li>
+<li class="calle">Torrenueva</li>
+<li class="calle"><strong>Plaza de San Felipe</strong></li>
 </ol>
 <p style="margin: 0; font-size: 14px; color: #6B6252">Recorrido y horas de otros años. Los de 2027 están por confirmar.</p></div>
 <div style="display: flex; flex-direction: column; gap: 16px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #E9E1CF; color: #6B6252; font-size: 13px">Mapa del recorrido</div>
@@ -77,29 +77,29 @@ ${v.dias.map((d) => `<button data-on="${on('click', d.elegir)}" aria-pressed="${
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 64px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 16px"><h3 style="font-size: 32px; line-height: 1.15">Recorrido</h3>
 <ol style="list-style: none; margin: 0; padding: 0; columns: 2 130px; column-gap: 24px">
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; font-weight: 500">Plaza de San Felipe</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Gil Berges</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Fuenclara</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Alfonso I</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Méndez Núñez</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Ossau</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Estébanes</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Don Jaime I</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Josefa Amar y Borbón</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Isaac Peral</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Plaza de Santa Engracia</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Casa Jiménez</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Marceliano Isábal</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Plaza del Carmen</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Azoque</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Plaza Salamero</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Teniente Coronel Valenzuela</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; font-weight: 500">Plaza de San Roque</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Teniente Coronel Valenzuela</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Coso</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Alfonso I</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; color: #6B6252">Torrenueva</li>
-<li style="break-inside: avoid; padding: 7px 0; border-bottom: 1px solid #DDD2B8; font-size: 15px; font-weight: 500">Plaza de San Felipe</li>
+<li class="calle"><strong>Plaza de San Felipe</strong></li>
+<li class="calle">Gil Berges</li>
+<li class="calle">Fuenclara</li>
+<li class="calle">Alfonso I</li>
+<li class="calle">Méndez Núñez</li>
+<li class="calle">Ossau</li>
+<li class="calle">Estébanes</li>
+<li class="calle">Don Jaime I</li>
+<li class="calle">Josefa Amar y Borbón</li>
+<li class="calle">Isaac Peral</li>
+<li class="calle">Plaza de Santa Engracia</li>
+<li class="calle">Casa Jiménez</li>
+<li class="calle">Marceliano Isábal</li>
+<li class="calle">Plaza del Carmen</li>
+<li class="calle">Azoque</li>
+<li class="calle">Plaza Salamero</li>
+<li class="calle">Teniente Coronel Valenzuela</li>
+<li class="calle"><strong>Plaza de San Roque</strong></li>
+<li class="calle">Teniente Coronel Valenzuela</li>
+<li class="calle">Coso</li>
+<li class="calle">Alfonso I</li>
+<li class="calle">Torrenueva</li>
+<li class="calle"><strong>Plaza de San Felipe</strong></li>
 </ol>
 <p style="margin: 0; font-size: 14px; color: #6B6252">Recorrido y horas de otros años. Los de 2027 están por confirmar.</p></div>
 <div style="display: flex; flex-direction: column; gap: 16px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #E9E1CF; color: #6B6252; font-size: 13px">Mapa del recorrido</div>
@@ -115,7 +115,7 @@ ${v.dias.map((d) => `<button data-on="${on('click', d.elegir)}" aria-pressed="${
 <x-si>${v.dia2 ? `
 <div style="display: flex; flex-direction: column; gap: 48px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 64px; align-items: center">
-<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; border-radius: 8px"><img src="../fotos/alberto-olmo-006-700.webp" srcset="../fotos/alberto-olmo-006-700.webp 700w, ../fotos/alberto-olmo-006-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="Jesús de la Humillación y la Virgen de la Amargura juntos en el paso" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%"><span class="credito">Foto: Alberto Olmo</span></div>
+<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; border-radius: 8px"><img src="../fotos/alberto-olmo-006-700.webp" srcset="../fotos/alberto-olmo-006-700.webp 700w, ../fotos/alberto-olmo-006-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="Jesús de la Humillación y la Virgen de la Amargura juntos en el paso" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"><span class="credito">Foto: Alberto Olmo</span></div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div><h2 style="font-size: 42px; line-height: 1.12">Procesión del Santo Entierro</h2><p style="margin: 6px 0 0; font-weight: 500">Viernes Santo, 26 de marzo de 2027</p></div>
 <p style="margin: 0; color: #6B6252">Todas las cofradías de Zaragoza acompañan al Santo Cristo de la Cama. Nosotros vamos con nuestros dos pasos, detrás de la cofradía del Ecce Homo.</p>

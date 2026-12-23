@@ -1,0 +1,18 @@
+{
+  "titulo": "Actualidad",
+  "texto": "Lo que pasa en la cofradía, contado por nosotros.",
+  "apartado": "Para leer con calma",
+  "texto_2": "Nuestras publicaciones, en PDF.",
+  "publicaciones": [
+    {
+      "nombre": "Memoria de actividades 2024-2025",
+      "texto": "Todo lo que hicimos en el Año Jubilar de la Esperanza.",
+      "archivo": ""
+    },
+    {
+      "nombre": "Revista «Semana Santa en Zaragoza», nº 26",
+      "texto": "Con nuestra cofradía en la portada.",
+      "archivo": ""
+    }
+  ]
+}

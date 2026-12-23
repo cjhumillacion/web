@@ -1,0 +1,196 @@
+{
+  "titulo": "Semana Santa",
+  "texto": "Tres procesiones y muchos días de oración, del Domingo de Ramos a la Vigilia Pascual.",
+  "foto": {
+    "foto": "/fotos/sergio-funes-006-1500.webp",
+    "autor": "Sergio Funes",
+    "encuadre": "centro"
+  },
+  "apartado": "Procesión del Vía Crucis",
+  "texto_2": "Domingo de Ramos, 21 de marzo de 2027",
+  "texto_3": "Nuestra primera salida. Con Jesús de la Humillación recorremos el camino hasta la Cruz, rezando las catorce estaciones por las calles.",
+  "lista": [
+    {
+      "nombre": "Salida",
+      "texto": "19:00, parroquia de San Felipe"
+    },
+    {
+      "nombre": "Llegada",
+      "texto": "Hacia las 22:20, a la misma parroquia"
+    }
+  ],
+  "apartado_2": "Recorrido",
+  "lista_2": [
+    "* Plaza de San Felipe",
+    "Gil Berges",
+    "* Fuenclara",
+    "Alfonso I",
+    "Santa Isabel",
+    "Plaza del Justicia",
+    "Manifestación",
+    "Alfonso I",
+    "* Plaza del Pilar",
+    "Don Jaime I",
+    "San Jorge",
+    "San Andrés",
+    "Eusebio Blasco",
+    "Coso",
+    "Don Jaime I",
+    "Estébanes",
+    "Ossau",
+    "Méndez Núñez",
+    "Torrenueva",
+    "* Plaza de San Felipe"
+  ],
+  "texto_4": "Recorrido y horas de otros años. Los de 2027 están por confirmar.",
+  "mapa": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado_3": "Momentos para no perderse",
+  "lista_3": [
+    {
+      "nombre": "La saeta de Fuenclara",
+      "texto": "Se canta al paso, recién empezada la procesión."
+    },
+    {
+      "nombre": "Las estaciones",
+      "texto": "En cada una nos detenemos a rezar y a escuchar la predicación."
+    },
+    {
+      "nombre": "Plaza del Pilar",
+      "texto": "El paso, delante de la Basílica."
+    }
+  ],
+  "foto_2": {
+    "foto": "/fotos/jorge-carbo-003-1500.webp",
+    "autor": "Jorge Carbó",
+    "encuadre": "centro"
+  },
+  "apartado_4": "Procesión de la Amargura",
+  "texto_5": "Miércoles Santo, 24 de marzo de 2027",
+  "texto_6": "La noche de María Santísima de la Amargura. Antes de salir rezamos juntos dentro de la parroquia.",
+  "lista_4": [
+    {
+      "nombre": "Salida",
+      "texto": "21:30, parroquia de San Felipe"
+    },
+    {
+      "nombre": "Llegada",
+      "texto": "Hacia las 00:50, a la misma parroquia"
+    }
+  ],
+  "apartado_5": "Recorrido",
+  "lista_5": [
+    "* Plaza de San Felipe",
+    "Gil Berges",
+    "Fuenclara",
+    "Alfonso I",
+    "Méndez Núñez",
+    "Ossau",
+    "Estébanes",
+    "Don Jaime I",
+    "Josefa Amar y Borbón",
+    "Isaac Peral",
+    "Plaza de Santa Engracia",
+    "Casa Jiménez",
+    "Marceliano Isábal",
+    "Plaza del Carmen",
+    "Azoque",
+    "Plaza Salamero",
+    "Teniente Coronel Valenzuela",
+    "* Plaza de San Roque",
+    "Teniente Coronel Valenzuela",
+    "Coso",
+    "Alfonso I",
+    "Torrenueva",
+    "* Plaza de San Felipe"
+  ],
+  "texto_7": "Recorrido y horas de otros años. Los de 2027 están por confirmar.",
+  "mapa_2": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado_6": "Momentos para no perderse",
+  "lista_6": [
+    {
+      "nombre": "El Acto de la Amargura",
+      "texto": "En la plaza de San Roque, a los pies de la Mantería."
+    },
+    {
+      "nombre": "Las jotas",
+      "texto": "Cada parada de oración termina con una jota."
+    },
+    {
+      "nombre": "La salida y la entrada",
+      "texto": "La Virgen, en la puerta de San Felipe."
+    }
+  ],
+  "foto_3": {
+    "foto": "/fotos/alberto-olmo-006-1500.webp",
+    "autor": "Alberto Olmo",
+    "encuadre": "centro"
+  },
+  "apartado_7": "Procesión del Santo Entierro",
+  "texto_8": "Viernes Santo, 26 de marzo de 2027",
+  "texto_9": "Todas las cofradías de Zaragoza acompañan al Santo Cristo de la Cama. Nosotros vamos con nuestros dos pasos, detrás de la cofradía del Ecce Homo.",
+  "lista_7": [
+    {
+      "nombre": "Salida",
+      "texto": "Desde San Felipe, después de los Santos Oficios"
+    },
+    {
+      "nombre": "Organiza",
+      "texto": "Hermandad de la Sangre de Cristo, desde 1617"
+    }
+  ],
+  "apartado_8": "Recorrido",
+  "texto_10": "La procesión la organiza la Hermandad de la Sangre de Cristo, que fija el recorrido y el orden de las cofradías.",
+  "texto_11": "La hora y el recorrido de 2027 están por confirmar.",
+  "mapa_3": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado_9": "Momentos para no perderse",
+  "lista_8": [
+    {
+      "nombre": "Nuestros dos pasos, juntos",
+      "texto": "Jesús de la Humillación y la Amargura salen el mismo día."
+    },
+    {
+      "nombre": "El Cristo de la Cama",
+      "texto": "El centro de la procesión, salvado en 1809 durante los Sitios."
+    },
+    {
+      "nombre": "La Pasión en orden",
+      "texto": "Las cofradías desfilan siguiendo el relato del Evangelio."
+    }
+  ],
+  "apartado_10": "Día a día",
+  "texto_12": "La Semana Santa no son solo las procesiones. Estos son los demás momentos en los que nos reunimos.",
+  "lista_9": [
+    {
+      "nombre": "Domingo de Ramos",
+      "texto": "Misa y bendición de ramos. Por la tarde, el Vía Crucis."
+    },
+    {
+      "nombre": "Miércoles Santo",
+      "texto": "Por la noche, la Amargura."
+    },
+    {
+      "nombre": "Jueves Santo",
+      "texto": "Santos Oficios y turnos de Guardia de Honor."
+    },
+    {
+      "nombre": "Viernes Santo",
+      "texto": "Guardia de Honor por la mañana. Por la tarde, los Santos Oficios y el Santo Entierro."
+    },
+    {
+      "nombre": "Sábado Santo",
+      "texto": "Jornada ante el Sepulcro y, por la noche, la Vigilia Pascual."
+    }
+  ]
+}

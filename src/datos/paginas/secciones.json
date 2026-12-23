@@ -1,0 +1,41 @@
+{
+  "titulo": "Secciones",
+  "texto": "Cinco maneras de salir en procesión y de vivir la cofradía durante el año.",
+  "foto": {
+    "foto": "/fotos/alberto-olmo-012-1500.webp",
+    "autor": "Alberto Olmo",
+    "encuadre": "centro"
+  },
+  "apartado": "Sección de Instrumentos",
+  "texto_2": "Tambores, bombos, timbales y cornetas que rezan tocando desde la fundación de la cofradía. Los ensayos de 2027 empiezan el 9 de enero.",
+  "foto_2": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado_2": "Hermanas de Mantilla",
+  "texto_3": "Acompañan a nuestros titulares detrás de los pasos, con traje negro, teja y mantilla española, y una pequeña vela en la mano.",
+  "foto_3": {
+    "foto": "/fotos/jorge-carbo-005-1500.webp",
+    "autor": "Jorge Carbó",
+    "encuadre": "abajo"
+  },
+  "apartado_3": "Sección Infantil",
+  "texto_4": "Para los hermanos de hasta 14 años, con túnica blanca y bonete negro. Los más pequeños salen en brazos de un hermano de Velas.",
+  "foto_4": {
+    "foto": "/fotos/jorge-carbo-028-1500.webp",
+    "autor": "Jorge Carbó",
+    "encuadre": "arriba"
+  },
+  "apartado_4": "Velas",
+  "texto_5": "Los hermanos de hábito que alumbran la procesión con sus hachas, detrás de la Cruz In Memoriam que recuerda a los que ya no están.",
+  "foto_5": {
+    "foto": "/fotos/silvia-belloc-002-1500.webp",
+    "autor": "Silvia Belloc",
+    "encuadre": "abajo"
+  },
+  "apartado_5": "Atributos",
+  "texto_6": "Llevan las insignias de la cofradía: el guion que abre el cortejo, los faroles, el Crucifijo, el aguamanil y el incienso.",
+  "apartado_6": "¿Quieres salir con nosotros?",
+  "texto_7": "Primero hay que ser hermano. En la solicitud nos cuentas si quieres tocar."
+}
