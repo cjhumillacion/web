@@ -1,126 +1,20 @@
 {
-  "titulo": "Parroquia de San Felipe",
-  "texto": "Nuestra casa, en el corazón de Zaragoza.",
-  "apartado": "Ven a rezar",
-  "lista": [
-    {
-      "nombre": "Misa diaria",
-      "texto": "De lunes a sábado, a las 10:30"
-    },
-    {
-      "nombre": "Domingos y festivos",
-      "texto": "A las 12:00"
-    },
-    {
-      "nombre": "Misa de la cofradía",
-      "texto": "Tercer domingo de cada mes, a las 12:00, con nuestro coro"
-    },
-    {
-      "nombre": "Despacho parroquial",
-      "texto": "Martes y jueves, de 18:00 a 20:00"
-    },
-    {
-      "nombre": "Dirección",
-      "texto": "Plaza de San Felipe, 50003 Zaragoza"
-    }
-  ],
-  "mapa": {
-    "foto": "",
-    "autor": "",
-    "encuadre": "centro"
-  },
-  "apartado_2": "Casi nueve siglos",
-  "texto_2": "El templo que vemos hoy es barroco, pero la parroquia es mucho más antigua.",
+  "titulo": "Nuestra comunidad parroquial de San Felipe",
+  "texto": "La Cofradía forma parte de la comunidad parroquial de San Felipe y Santiago el Menor, parte integrante del Cuerpo de Cristo y, como tal, debe dejarse llenar del Espíritu para descubrir sus respectivas funciones específicas como parte de la Iglesia así como para que, a través de su carisma y actuación, cada uno de sus hermanos descubra la misión a la que es llamado por Dios.\n\nPero, para ello, y como miembros de la Iglesia, ¿acaso podremos prescindir del resto de los miembros del Cuerpo de la Iglesia?; y más aún, ¿podremos prescindir de Cristo, su Cabeza? La Cofradía, pese a ofrecer -como otras congregaciones y asociaciones de fieles- rasgos específicos, tiene en común con todas ellas lo fundamental: nuestra fe en Cristo y en su Palabra.\n\nDe ahí que, como miembros de un movimiento eclesial, debemos alimentarnos de actuaciones que son la base de la vida cristiana: la lectura de la Palabra como revelación del Plan de Dios concretado en la Historia de la Salvación; la Catequesis como proceso de formación y maduración de nuestra fe personal y comunitaria; la participación en los Sacramentos como cauce e impulso de una vida renovada de fidelidad a Cristo muerto y resucitado; la oración como punto y lugar de encuentro con el plan que Dios tiene para nosotros particularmente; la vida en la caridad y el amor como signo inequívoco de nuestra fraternidad con Cristo y nuestra filiación del Padre.\n\nPues bien, todo eso es lo que, principalmente, nos ofrece la parroquia. La parroquia es la visión de la Iglesia dentro de la ciudad, en el barrio; ella nos ofrece los medios para vivir la vida cristiana. Y es, después de la familia y la propia comunidad cristiana en la que vivimos nuestra fe, la célula básica de la Iglesia, la “comunidad de referencia” en la cual nos unimos a nuestros hermanos más cercanos, a los sacerdotes y pastores que nos asisten y al resto de las comunidades eclesiales.\n\nComo cristianos, estamos llamados a formar parte de ella, bien en la propia, a la que cada uno pertenece en función del lugar en el que vive o, de manera especial, en la que todos nosotros nos integramos por ser la sede canónica de la Cofradía.\n\nDe ella es de la que os vamos a hablar ahora. Porque la [Parroquia de San Felipe y Santiago el Menor](/siglos-de-tradicion-arte-y-fe/) es más que la sede “oficial” en donde quedó establecida la Cofradía y mucho más que un mero punto de partida de nuestras salidas procesionales. Nos han acogido, desde incluso antes de nuestra fundación, con los brazos abiertos.\n\nNo sólo nos permiten que en una de las históricas capillas del templo podamos exponer al culto durante todo el año a nuestras Sagradas Imágenes Titulares. No sólo acceden a que «tomemos» sus dependencias durante una semana al año, sino que, además, nos han permitido que nuestra sede social, nuestra «casa de hermandad», el lugar en donde nos reunimos, en donde la Junta de Gobierno trabaja y nos atiende, el sitio en donde guardamos nuestro patrimonio, quede integrado en su complejo parroquial.\n\nPoco a poco, hemos convertido «San Felipe» (como habitualmente le llamamos) en el centro y eje de nuestra vida cofrade. Allí hacemos prácticamente todo: desde los capítulos, juntas y reuniones de trabajo hasta cultos y celebraciones litúrgicas, pasando por todo tipo de actividades, desde las más lúdicas a las más formativas. En definitiva, gracias a la Parroquia la Cofradía puede cumplir de una manera más eficaz los requisitos de «evangelicidad» y «eclesialidad» y, desde luego, seguir siendo, [como nos dijo Benedicto XVI](https://www.vatican.va/content/benedict-xvi/es/speeches/2007/november/documents/hf_ben-xvi_spe_20071110_confraternite.html), «escuela de fe vivida y taller de santidad».\n\nPor eso, todos nosotros debemos involucrarnos en su vida, y junto a sacerdotes y laicos que integran los otros movimientos eclesiales debemos luchar porque no haya en ningún caso elementos que dificulten la unidad ni, mucho menos -por supuesto-, que estorben una auténtica vida de comunidad y fraternidad en atención a los diversos carismas. La unidad de la parroquia y la integración entre laicos y de estos con los consagrados, es el elemento primordial para llegar a Dios. Sólo de esta unidad se puede hacer de nuestra Iglesia una Iglesia universal: la de todos los hijos de Dios.",
   "foto": {
-    "foto": "",
-    "autor": "",
-    "encuadre": "centro"
+    "foto": "/fotos/sergio-funes-006-1500.webp",
+    "autor": "Sergio Funes"
   },
-  "lista_2": [
+  "apartados": [
     {
-      "anio": "1145",
-      "texto": "Primera noticia escrita de la parroquia."
-    },
-    {
-      "anio": "1504",
-      "texto": "Se levanta junto a ella la Torre Nueva, mudéjar e inclinada, de unos 84 metros."
-    },
-    {
-      "anio": "1686",
-      "texto": "Primera piedra del templo actual, tras derribar el antiguo."
-    },
-    {
-      "anio": "1691",
-      "texto": "Se bendice la primera parte de la obra."
-    },
-    {
-      "anio": "1716",
-      "texto": "Se termina la capilla mayor."
-    },
-    {
-      "anio": "1752",
-      "texto": "Reforma de las naves y nuevas esculturas de José Ramírez de Arellano."
-    },
-    {
-      "anio": "1892",
-      "texto": "El Ayuntamiento derriba la Torre Nueva. Su cruz-veleta se conserva en la torre de San Felipe."
+      "titulo": "Datos de la Parroquia",
+      "texto": "Iglesia Parroquial de San Felipe y Santiago el Menor.\nPerteneciente al Arciprestazgo Centro de la Vicaría I de la Archidiócesis de Zaragoza.\nPlaza de San Felipe, s/n. 50003 – Zaragoza.\n\n### Horarios de eucaristías\n\nDe lunes a sábados: a las 10:30 horas (todos los lunes a las 10:30 horas, misa por San Expedito).\nDomingos y festivos a las 12.00 horas.\n\n### Misa Mensual de la Cofradía\n\nTercer domingo de cada mes a las 12:00 horas, con la participación de nuestro Coro.\n\n### Despacho Parroquial\n\nPárroco: Rvdo. Sr. D. Sergio Blanco Izar\nApertura: martes y jueves en horario de tarde de 18.00 a 20.00 horas.",
+      "foto": {
+        "foto": "",
+        "autor": ""
+      }
     }
   ],
-  "apartado_3": "Qué ver en el templo",
-  "lista_3": [
-    {
-      "foto": {
-        "foto": "/fotos/sergio-funes-019-1500.webp",
-        "autor": "Sergio Funes",
-        "encuadre": "centro"
-      },
-      "nombre": "La fachada",
-      "texto": "De ladrillo, con una portada entre dos columnas salomónicas de piedra negra de Calatorao. Arriba, Santa Elena con la Vera Cruz."
-    },
-    {
-      "foto": {
-        "foto": "",
-        "autor": "",
-        "encuadre": "centro"
-      },
-      "nombre": "El retablo mayor",
-      "texto": "Un baldaquino barroco contratado en 1721, con cuatro columnas de mármol negro. En él están San Felipe y Santiago el Menor."
-    },
-    {
-      "foto": {
-        "foto": "",
-        "autor": "",
-        "encuadre": "centro"
-      },
-      "nombre": "El apostolado",
-      "texto": "Nueve apóstoles de madera policromada, tallados por José Ramírez de Arellano en 1752, reciben a quien entra en la nave."
-    },
-    {
-      "foto": {
-        "foto": "",
-        "autor": "",
-        "encuadre": "centro"
-      },
-      "nombre": "El Santísimo Ecce Homo",
-      "texto": "Talla de roble hallada en 1681 en el altar mayor. Es titular de la cofradía del mismo nombre, hermana nuestra en la parroquia."
-    },
-    {
-      "foto": {
-        "foto": "",
-        "autor": "",
-        "encuadre": "centro"
-      },
-      "nombre": "Las capillas",
-      "texto": "Del altar de San Homobono, el más antiguo, a la pila bautismal de jaspe de 1614 en San Antonio de Padua."
-    },
-    {
-      "foto": {
-        "foto": "/fotos/oscar-puigdevall-002-1500.webp",
-        "autor": "Oscar Puigdevall",
-        "encuadre": "centro"
-      },
-      "nombre": "Nuestros titulares",
-      "texto": "Jesús de la Humillación y la Virgen de la Amargura están en el templo todo el año, para quien quiera acercarse a rezar."
-    }
-  ]
+  "notas": "",
+  "creditos": "El texto «Nuestra comunidad parroquial» creado por David Beneded Blázquez para www.jesusdelahumillacion.org, se encuentra bajo una Licencia Creative Commons Reconocimiento-NoComercial 3.0 España. Zaragoza, 2007-2026."
 }
