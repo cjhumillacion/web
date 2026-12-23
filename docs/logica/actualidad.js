@@ -1,6 +1,6 @@
-import { Pagina } from '../motor.js?v=59b9b815';
-import { NOTICIAS } from '../datos.js?v=59b9b815';
-import { ficha } from '../noticias.js?v=59b9b815';
+import { Pagina } from '../motor.js?v=b00ce174';
+import { NOTICIAS } from '../datos.js?v=b00ce174';
+import { ficha } from '../noticias.js?v=b00ce174';
 
 export default class extends Pagina {
   suave = true;

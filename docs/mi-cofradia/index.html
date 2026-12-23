@@ -7,7 +7,7 @@
 <meta name="description" content="El espacio privado de los hermanos.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../escudo.png">
-<link rel="stylesheet" href="../estilos.css?v=59b9b815">
+<link rel="stylesheet" href="../estilos.css?v=b00ce174">
 </head>
 <body>
 <div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>
@@ -33,18 +33,32 @@
 <img src="../escudo.png" alt="Escudo de la cofradía" style="height: 120px; width: auto">
 <h1 style="font-size: clamp(38px, 5cqw, 60px); line-height: 1.08">Mi Cofradía</h1>
 <div style="width: 72px; height: 1px; background: #C9A227"></div>
-<p style="margin: 0; font-size: 17px; max-width: 34em; color: #F5F1E8; text-wrap: balance">El espacio privado de los hermanos está en preparación.</p>
+<p style="margin: 0; font-size: 17px; max-width: 34em; color: #F5F1E8; text-wrap: balance">El espacio privado de los hermanos.</p>
 </div>
 </header>
 
-<section style="max-width: 720px; margin: 0 auto; padding: clamp(48px, 7cqw, 80px) 24px clamp(64px, 9cqw, 112px); display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<section style="max-width: 1000px; margin: 0 auto; padding: clamp(48px, 7cqw, 80px) 24px clamp(64px, 9cqw, 112px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 48px 72px; align-items: center">
+<!-- Entrada de los hermanos. Mientras no haya base de datos va apagada (fieldset disabled): no se puede escribir nada.
+     Para encenderla: quitar «disabled» y el aviso, y conectar el envío. La contraseña nunca se comprueba ni se guarda aquí. -->
+<form id="entrar" method="post" style="background: #FFFFFF; border: 1px solid #DDD2B8; border-top: 2px solid #C9A227; border-radius: 8px; padding: clamp(24px, 4cqw, 36px)">
+<fieldset disabled aria-describedby="entrar-aviso" style="border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<legend style="padding: 0; margin-bottom: 14px; font: 600 34px/1.15 'Cormorant Garamond', Georgia, serif">Entrar</legend>
+<p id="entrar-aviso" style="margin: 0; padding: 12px 16px; border-left: 3px solid #C9A227; background: #F5F1E8; font-size: 15px">Lo estamos preparando. Todavía no se puede entrar.</p>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="usuario" style="font-size: 14px; font-weight: 500">DNI</label><input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="characters" spellcheck="false" required style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FAF8F5; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="clave" style="font-size: 14px; font-weight: 500">Contraseña</label><input id="clave" name="clave" type="password" autocomplete="current-password" required style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FAF8F5; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div>
+<button type="submit" style="min-height: 50px; background: #C9A227; color: #111111; border: 0; border-radius: 4px; font: 500 16px Montserrat, Arial, sans-serif">Entrar</button>
+<p style="margin: 0; font-size: 14px; color: #6B6252">¿Primera vez o has olvidado la contraseña? Cuando esté listo, podrás crearla aquí con un código que te llegará al correo.</p>
+</fieldset>
+</form>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
 <h2 style="font-size: 36px; line-height: 1.15">Si eres de la Sección de Instrumentos</h2>
 <p style="margin: 0">Hasta que esté listo, sigue usando la app de siempre con tu código personal.</p>
-<a href="https://cjhumillacion.github.io/miembros/" style="color: #111111; background: #C9A227; text-decoration: none; font-weight: 500; padding: 13px 24px; border-radius: 4px" target="_blank" rel="noopener">Abrir la app</a>
+<a href="https://cjhumillacion.github.io/miembros/" style="color: #111111; border: 1px solid #111111; text-decoration: none; font-weight: 500; padding: 12px 24px; border-radius: 4px" target="_blank" rel="noopener">Abrir la app</a>
+</div>
 </section>
 
 <section style="background: #FAF8F5; border-top: 1px solid #DDD2B8">
-<div style="max-width: 720px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="max-width: 1000px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
 <div><h2 style="font-size: 28px; line-height: 1.2">¿Llevas la web?</h2><p style="margin: 4px 0 0; color: #6B6252">Textos, fotos, noticias y agenda. Se entra con la cuenta de GitHub.</p></div>
 <a href="https://app.pagescms.org/" target="_blank" rel="noopener" style="border: 1px solid #111111; text-decoration: none; font-weight: 500; padding: 11px 20px; border-radius: 4px">Editar la web</a>
 </div>
@@ -91,7 +105,7 @@
 </dialog>
 
 <div id="aviso" role="status" hidden></div>
-<script src="../comun.js?v=59b9b815" defer></script>
-<script src="../efectos.js?v=59b9b815" defer></script>
+<script src="../comun.js?v=b00ce174" defer></script>
+<script src="../efectos.js?v=b00ce174" defer></script>
 </body>
 </html>

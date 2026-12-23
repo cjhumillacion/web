@@ -1,8 +1,12 @@
 {
   "titulo": "Mi Cofradía",
-  "texto": "El espacio privado de los hermanos está en preparación.",
+  "texto": "El espacio privado de los hermanos.",
   "apartado": "Si eres de la Sección de Instrumentos",
   "texto_2": "Hasta que esté listo, sigue usando la app de siempre con tu código personal.",
   "apartado_2": "¿Llevas la web?",
-  "texto_3": "Textos, fotos, noticias y agenda. Se entra con la cuenta de GitHub."
+  "texto_3": "Textos, fotos, noticias y agenda. Se entra con la cuenta de GitHub.",
+  "apartado_3": "Entrar",
+  "texto_4": "Lo estamos preparando. Todavía no se puede entrar.",
+  "texto_5": "DNI",
+  "texto_6": "¿Primera vez o has olvidado la contraseña? Cuando esté listo, podrás crearla aquí con un código que te llegará al correo."
 }

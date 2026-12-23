@@ -3323,6 +3323,18 @@ content:
           - name: texto_3
             label: Texto de «¿Llevas la web?»
             type: string
+          - name: apartado_3
+            label: Título de la entrada
+            type: string
+          - name: texto_4
+            label: Aviso de la entrada
+            type: string
+          - name: texto_5
+            label: Nombre de la primera casilla
+            type: string
+          - name: texto_6
+            label: Ayuda con la contraseña
+            type: text
       - name: pagina-aviso-legal
         label: Aviso legal
         type: file
