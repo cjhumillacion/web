@@ -1,5 +1,5 @@
 // Monta la web: une cabecera + página + pie y deja el resultado en docs/, que es lo que publica GitHub Pages.
-// Uso: node construir.mjs   (no necesita instalar nada; en GitHub lo hace .github/montar.sh)
+// Uso: node construir.mjs   (no necesita instalar nada; en GitHub lo hace solo .github/montar.sh)
 import { readFileSync as leer, writeFileSync as escribir, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { esc } from './src/motor.js';
 import { imagen, rellenar, portada, tira } from './src/contenido.mjs';
