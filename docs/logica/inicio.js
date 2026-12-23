@@ -1,6 +1,6 @@
-import { Pagina } from '../motor.js?v=e126b9c1';
-import { NOTICIAS, AGENDA } from '../datos.js?v=e126b9c1';
-import { ficha } from '../noticias.js?v=e126b9c1';
+import { Pagina } from '../motor.js?v=c089e442';
+import { NOTICIAS, AGENDA } from '../datos.js?v=c089e442';
+import { ficha } from '../noticias.js?v=c089e442';
 
 export default class extends Pagina {
   constructor() {
