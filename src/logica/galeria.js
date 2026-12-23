@@ -16,7 +16,8 @@ export default class extends Pagina {
       grupos: anios.map((anio) => ({
         anio,
         fotos: visibles.filter((f) => f.anio === anio).map((f) => ({
-          ...f, nombre: NOMBRES[f.acto], mini: `../fotos/${f.id}-700.webp`, grande: `../fotos/${f.id}-1500.webp`
+          ...f, caja: `margin: 0; flex: ${f.forma} 1 clamp(130px, ${Math.round(f.forma * 25)}cqw, ${Math.round(f.forma * 270)}px); min-width: 0`,
+          nombre: NOMBRES[f.acto], mini: `../fotos/${f.id}-700.webp`, grande: `../fotos/${f.id}-1500.webp`
         }))
       })),
       filtros: [['todo', 'Todo'], ['via', 'Vía Crucis'], ['amargura', 'La Amargura'], ['entierro', 'Santo Entierro'], ['actos', 'Actos']].map(([id, texto]) => ({

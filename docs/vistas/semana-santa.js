@@ -16,7 +16,7 @@ ${v.dias.map((d) => `<button data-on="${on('click', d.elegir)}" aria-pressed="${
 <x-si>${v.dia0 ? `
 <div style="display: flex; flex-direction: column; gap: 48px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 64px; align-items: center">
-<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px"><img src="../fotos/sergio-funes-006-700.webp" srcset="../fotos/sergio-funes-006-700.webp 700w, ../fotos/sergio-funes-006-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="Tambores en la puerta de San Felipe, con Jesús de la Humillación detrás" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"><span class="credito">Foto: Sergio Funes</span></div>
+<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 3 / 2; border-radius: 8px"><img src="../fotos/sergio-funes-006-700.webp" srcset="../fotos/sergio-funes-006-700.webp 700w, ../fotos/sergio-funes-006-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="Tambores en la puerta de San Felipe, con Jesús de la Humillación detrás" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"><span class="credito">Foto: Sergio Funes</span></div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div><h2 style="font-size: 42px; line-height: 1.12">Procesión del Vía Crucis</h2><p style="margin: 6px 0 0; font-weight: 500">Domingo de Ramos, 21 de marzo de 2027</p></div>
 <p style="margin: 0; color: #6B6252">Nuestra primera salida. Con Jesús de la Humillación recorremos el camino hasta la Cruz, rezando las catorce estaciones por las calles.</p>
@@ -64,7 +64,7 @@ ${v.dias.map((d) => `<button data-on="${on('click', d.elegir)}" aria-pressed="${
 <x-si>${v.dia1 ? `
 <div style="display: flex; flex-direction: column; gap: 48px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 64px; align-items: center">
-<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px"><img src="../fotos/jorge-carbo-003-700.webp" srcset="../fotos/jorge-carbo-003-700.webp 700w, ../fotos/jorge-carbo-003-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="La Virgen de la Amargura entre las farolas de la calle" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%"><span class="credito">Foto: Jorge Carbó</span></div>
+<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; border-radius: 8px"><img src="../fotos/jorge-carbo-003-700.webp" srcset="../fotos/jorge-carbo-003-700.webp 700w, ../fotos/jorge-carbo-003-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="La Virgen de la Amargura entre las farolas de la calle" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"><span class="credito">Foto: Jorge Carbó</span></div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div><h2 style="font-size: 42px; line-height: 1.12">Procesión de la Amargura</h2><p style="margin: 6px 0 0; font-weight: 500">Miércoles Santo, 24 de marzo de 2027</p></div>
 <p style="margin: 0; color: #6B6252">La noche de María Santísima de la Amargura. Antes de salir rezamos juntos dentro de la parroquia.</p>
@@ -115,7 +115,7 @@ ${v.dias.map((d) => `<button data-on="${on('click', d.elegir)}" aria-pressed="${
 <x-si>${v.dia2 ? `
 <div style="display: flex; flex-direction: column; gap: 48px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 64px; align-items: center">
-<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px"><img src="../fotos/alberto-olmo-006-700.webp" srcset="../fotos/alberto-olmo-006-700.webp 700w, ../fotos/alberto-olmo-006-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="Jesús de la Humillación y la Virgen de la Amargura juntos en el paso" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%"><span class="credito">Foto: Alberto Olmo</span></div>
+<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 5; border-radius: 8px"><img src="../fotos/alberto-olmo-006-700.webp" srcset="../fotos/alberto-olmo-006-700.webp 700w, ../fotos/alberto-olmo-006-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="Jesús de la Humillación y la Virgen de la Amargura juntos en el paso" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%"><span class="credito">Foto: Alberto Olmo</span></div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div><h2 style="font-size: 42px; line-height: 1.12">Procesión del Santo Entierro</h2><p style="margin: 6px 0 0; font-weight: 500">Viernes Santo, 26 de marzo de 2027</p></div>
 <p style="margin: 0; color: #6B6252">Todas las cofradías de Zaragoza acompañan al Santo Cristo de la Cama. Nosotros vamos con nuestros dos pasos, detrás de la cofradía del Ecce Homo.</p>
