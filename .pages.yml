@@ -1,0 +1,118 @@
+# Formularios del editor (app.pagescms.org). Lo que se guarda aquí va a src/datos y la web se monta sola.
+media:
+  input: src/publico/noticias
+  output: /noticias
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: noticias
+    label: Noticias
+    type: collection
+    path: src/datos/noticias
+    format: json
+    filename: '{fecha}-{primary}.json'
+    create:
+      label: Nueva noticia
+    view:
+      fields: [titulo, fecha, tipo, visible]
+      primary: titulo
+      sort: [fecha, titulo]
+      search: [titulo, resumen]
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+      - name: tipo
+        label: Apartado
+        type: select
+        required: true
+        default: cofradia
+        options:
+          values:
+            - { value: cofradia, label: Cofradía }
+            - { value: cultos, label: Cultos }
+            - { value: obra, label: Obra Social }
+      - name: resumen
+        label: Resumen
+        description: Una o dos frases. Salen en la portada y en Actualidad.
+        type: text
+        required: true
+      - name: texto
+        label: Texto completo
+        description: 'Deja una línea en blanco entre párrafos. Para un subtítulo, empieza la línea por ## y un espacio. Si lo dejas vacío, sale el resumen.'
+        type: text
+      - name: foto
+        label: Foto
+        description: Mejor horizontal. Sin foto sale el escudo. No subas fotos donde se reconozca a niños sin permiso de sus padres.
+        type: image
+      - name: fotografo
+        label: Autor de la foto
+        type: string
+      - name: visible
+        label: Se ve en la web
+        type: boolean
+        default: true
+
+  - name: agenda
+    label: Agenda
+    type: collection
+    path: src/datos/agenda
+    format: json
+    filename: '{fecha}-{primary}.json'
+    create:
+      label: Nuevo acto
+    view:
+      fields: [titulo, fecha, tipo, visible]
+      primary: titulo
+      sort: [fecha, titulo]
+      search: [titulo, lugar]
+      default:
+        sort: fecha
+        order: asc
+    fields:
+      - name: titulo
+        label: Título
+        description: Solo actos públicos. Los ensayos y sus horarios no van aquí.
+        type: string
+        required: true
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+      - name: tipo
+        label: Tipo
+        type: select
+        required: true
+        default: acto
+        options:
+          values:
+            - { value: culto, label: Culto }
+            - { value: procesion, label: Procesión }
+            - { value: acto, label: Acto }
+      - name: hora
+        label: Hora
+        description: 'Por ejemplo, 19:00. Déjala vacía si aún no se sabe.'
+        type: string
+        pattern:
+          regex: '^((([01]?[0-9])|(2[0-3])):[0-5][0-9])?$'
+          message: Escríbela así, 19:00
+      - name: lugar
+        label: Lugar
+        type: string
+      - name: nota
+        label: Si no hay hora, qué ponemos
+        description: 'Por ejemplo, Hora por confirmar.'
+        type: string
+      - name: visible
+        label: Se ve en la web
+        type: boolean
+        default: true

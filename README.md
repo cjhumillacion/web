@@ -8,6 +8,10 @@ Web pública, en pruebas: https://cjhumillacion.github.io/web/
 - `src/publico/`: escudo, tipos de letra y fotos (la lista, en `src/fotos.js`).
 - `docs/`: la web montada. No se edita a mano.
 
+## Noticias y agenda, con formularios
+
+En https://app.pagescms.org, entrando con la cuenta de GitHub. Los formularios se definen en `.pages.yml` y lo que se guarda va a `src/datos/`. Las fotos se reducen solas y se les quita la ubicación.
+
 ## Cambiar un texto desde el navegador
 
 1. Abre el archivo en `src/paginas/` y pulsa el lápiz.

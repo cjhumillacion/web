@@ -1,8 +1,32 @@
 // Monta la web: une cabecera + página + pie y deja el resultado en docs/, que es lo que publica GitHub Pages.
 // Uso: node construir.mjs   (no necesita instalar nada)
-import { readFileSync as leer, writeFileSync as escribir, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { readFileSync as leer, writeFileSync as escribir, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { esc } from './src/motor.js';
 import { FOTOS, OTRAS } from './src/fotos.js';
+import { ficha, parrafos } from './src/noticias.js';
+
+// Lee las fichas que se rellenan en el editor (src/datos). Una ficha mal rellenada se salta y se avisa: no tumba la web.
+function fichas(carpeta, tipos) {
+  const dir = `src/datos/${carpeta}/`;
+  return (existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith('.json')).flatMap((f) => {
+    try {
+      const d = JSON.parse(leer(dir + f, 'utf8')), texto = (k) => String(d[k] ?? '').trim();
+      if (d.visible === false) return [];
+      if (!texto('titulo') || !/^\d{4}-\d{2}-\d{2}$/.test(texto('fecha')) || !tipos.includes(d.tipo)) throw new Error('falta el título, la fecha o el tipo');
+      // La clave da nombre a la página: solo letras sin acento, números y guiones
+      const clave = f.slice(0, -5).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const hora = texto('hora').replace(/^(\d):/, '0$1:');
+      return [{ clave, ...Object.fromEntries(['titulo', 'fecha', 'tipo', 'resumen', 'texto', 'foto', 'fotografo', 'lugar', 'nota'].map((k) => [k, texto(k)])), hora: /^\d{2}:\d{2}$/.test(hora) ? hora : '' }];
+    } catch (e) {
+      console.log(`::warning file=${dir}${f}::No sale en la web: ${e.message}`);
+      return [];
+    }
+  });
+}
+const orden = (a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora) || a.clave.localeCompare(b.clave);
+const NOTICIAS = fichas('noticias', ['cultos', 'cofradia', 'obra']).sort((a, b) => orden(b, a));
+const AGENDA = fichas('agenda', ['culto', 'procesion', 'acto']).sort(orden);
+escribir('src/datos.js', `// Generado por construir.mjs a partir de src/datos: no editar\nexport const NOTICIAS = ${JSON.stringify(NOTICIAS.map(({ texto, lugar, nota, hora, ...n }) => n))};\nexport const AGENDA = ${JSON.stringify(AGENDA.map(({ resumen, texto, foto, fotografo, ...a }) => a))};\n`);
 
 const PRUEBAS = true; // al estrenar: false (quita la franja dorada y deja que Google muestre la web)
 
@@ -27,7 +51,6 @@ const PAGINAS = {
   'atributos': ['Atributos', 'La sección de Atributos.'],
   'agenda': ['Agenda', 'Los próximos cultos, procesiones y actos públicos.'],
   'actualidad': ['Actualidad', 'Las noticias de la cofradía.'],
-  'noticia': ['Noticia', 'Noticia de la cofradía.'],
   'galeria': ['Galería', 'Fotografías de las procesiones y los actos.'],
   'contacto': ['Contacto', 'Dónde está la oficina, su horario y cómo escribirnos.'],
   'aviso-legal': ['Aviso legal', 'Aviso legal, protección de datos y cookies.'],
@@ -81,16 +104,18 @@ function tiras(html) {
 const SALIDA = 'docs/', src = (f) => leer('src/' + f, 'utf8');
 rmSync(SALIDA, { recursive: true, force: true });
 cpSync('src/publico', SALIDA, { recursive: true });
-for (const f of ['estilos.css', 'motor.js', 'comun.js', 'efectos.js', 'fotos.js']) cpSync('src/' + f, SALIDA + f);
+for (const f of ['estilos.css', 'motor.js', 'comun.js', 'efectos.js', 'fotos.js', 'noticias.js', 'datos.js']) cpSync('src/' + f, SALIDA + f);
 if (existsSync('src/logica')) cpSync('src/logica', SALIDA + 'logica', { recursive: true });
 escribir(SALIDA + '.nojekyll', '');
 mkdirSync(SALIDA + 'vistas');
 
-for (const [id, [titulo, descripcion]] of Object.entries(PAGINAS)) {
-  const inicio = id === 'inicio', base = inicio ? './' : '../';
+// ruta: carpeta donde queda la página. noticia: solo en las páginas de cada noticia
+async function pagina(id, ruta, titulo, descripcion, noticia) {
+  const inicio = id === 'inicio', base = '../'.repeat(ruta.split('/').length - 1) || './';
   // Los enlaces se escriben como /pagina/ y aquí pasan a relativos: valen en /web y en el dominio final
   const relativos = (t) => t.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${base}`).replace(/, \/fotos\//g, `, ${base}fotos/`);
   let contenido = relativos(tiras(fotos(src(`paginas/${id}.html`)))), guion = '';
+  if (noticia) contenido = new Function(`return ${compilar(contenido)}`)()({ n: ficha(noticia, base) }, null, esc).replace('<!--TEXTO-->', () => parrafos(noticia.texto || noticia.resumen));
   if (existsSync(`src/logica/${id}.js`)) {
     const { default: Clase } = await import(`./src/logica/${id}.js`);
     const partes = contenido.split('</header>').map(compilar);
@@ -107,8 +132,8 @@ for (const [id, [titulo, descripcion]] of Object.entries(PAGINAS)) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${nombre}</title>
-<meta name="description" content="${descripcion}">
+<title>${esc(nombre)}</title>
+<meta name="description" content="${esc(descripcion)}">
 ${PRUEBAS ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${base}escudo.png">
 <link rel="stylesheet" href="${base}estilos.css">
 </head>
@@ -122,8 +147,10 @@ ${relativos(src('pie.html'))}
 ${guion}</body>
 </html>
 `;
-  const dir = SALIDA + (inicio ? '' : id + '/');
+  const dir = SALIDA + ruta;
   mkdirSync(dir, { recursive: true });
   escribir(dir + 'index.html', html);
 }
-console.log(Object.keys(PAGINAS).length + ' páginas en ' + SALIDA);
+for (const [id, [titulo, descripcion]] of Object.entries(PAGINAS)) await pagina(id, id === 'inicio' ? '' : id + '/', titulo, descripcion);
+for (const n of NOTICIAS) await pagina('noticia', `noticia/${n.clave}/`, n.titulo, n.resumen, n);
+console.log(`${Object.keys(PAGINAS).length} páginas y ${NOTICIAS.length} noticias en ${SALIDA}`);
