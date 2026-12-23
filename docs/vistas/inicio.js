@@ -36,6 +36,7 @@ ${v.actos.map((acto) => `
 <span class="tipo" style="font-size: 13px; color: #6B6252; border: 1px solid #DDD2B8; border-radius: 4px; padding: 3px 10px; background: #FFFFFF">${esc(acto.tipo)}</span>
 </div>
 `).join('')}
+<x-si>${v.sinActos ? `<p style="margin: 0; padding: 20px 0; color: #6B6252">Pronto publicaremos los próximos actos.</p>` : ''}</x-si>
 </div>
 </section>
 
@@ -46,30 +47,14 @@ ${v.actos.map((acto) => `
 <a href="./actualidad/" style="font-weight: 500; padding: 10px 0; text-underline-offset: 6px; text-decoration-color: #C9A227">Todas las noticias</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
-<article style="background: #FFFFFF; border: 1px solid #DDD2B8; border-radius: 8px; overflow: hidden">
-<div style="width: 100%; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; background: #111111"><img src="./escudo.png" alt="" style="height: 56%; width: auto"></div>
+${v.noticias.map((n) => `<article style="background: #FFFFFF; border: 1px solid #DDD2B8; border-radius: 8px; overflow: hidden">
+<x-si>${n.foto ? `<div style="position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden"><img src="${esc(n.imagen)}" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"><x-si>${n.fotografo ? `<span class="credito">Foto: ${esc(n.fotografo)}</span>` : ''}</x-si></div>` : ''}</x-si>
+<x-si>${n.sinFoto ? `<div style="width: 100%; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; background: #111111"><img src="./escudo.png" alt="" style="height: 56%; width: auto"></div>` : ''}</x-si>
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 13px; color: #6B6252">23 de diciembre de 2026</span>
-<h3 style="font-size: 26px; line-height: 1.2"><a href="./noticia/" style="text-decoration: none">Reintegro en la Lotería de Navidad</a></h3>
-<p style="margin: 0; font-size: 15px; color: #6B6252">Las participaciones se cobran en la oficina desde el miércoles 13 de enero.</p>
-</div>
-</article>
-<article style="background: #FFFFFF; border: 1px solid #DDD2B8; border-radius: 8px; overflow: hidden">
-<div style="width: 100%; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; background: #111111"><img src="./escudo.png" alt="" style="height: 56%; width: auto"></div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 13px; color: #6B6252">23 de diciembre de 2026</span>
-<h3 style="font-size: 26px; line-height: 1.2"><a href="#" style="text-decoration: none">Misas de Navidad en San Felipe</a></h3>
-<p style="margin: 0; font-size: 15px; color: #6B6252">Celebramos juntos la Navidad en nuestra parroquia. Estáis todos invitados.</p>
-</div>
-</article>
-<article style="background: #FFFFFF; border: 1px solid #DDD2B8; border-radius: 8px; overflow: hidden">
-<div style="width: 100%; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; background: #111111"><img src="./escudo.png" alt="" style="height: 56%; width: auto"></div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 13px; color: #6B6252">23 de noviembre de 2026</span>
-<h3 style="font-size: 26px; line-height: 1.2"><a href="#" style="text-decoration: none">Estrenamos local</a></h3>
-<p style="margin: 0; font-size: 15px; color: #6B6252">La oficina está ahora en la calle Miguel Molino 3, bajo. Abre los miércoles por la tarde.</p>
-</div>
-</article>
+<span style="font-size: 13px; color: #6B6252">${esc(n.dia)}</span>
+<h3 style="font-size: 26px; line-height: 1.2"><a href="${esc(n.enlace)}" style="text-decoration: none">${esc(n.titulo)}</a></h3>
+<p style="margin: 0; font-size: 15px; color: #6B6252">${esc(n.resumen)}</p></div>
+</article>`).join('')}
 </div>
 </div>
 </section>
