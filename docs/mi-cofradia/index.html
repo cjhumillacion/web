@@ -7,7 +7,7 @@
 <meta name="description" content="El espacio privado de los hermanos.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../escudo.png">
-<link rel="stylesheet" href="../estilos.css?v=b00ce174">
+<link rel="stylesheet" href="../estilos.css?v=bab6336e">
 </head>
 <body>
 <div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>
@@ -38,18 +38,18 @@
 </header>
 
 <section style="max-width: 1000px; margin: 0 auto; padding: clamp(48px, 7cqw, 80px) 24px clamp(64px, 9cqw, 112px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 48px 72px; align-items: center">
-<!-- Entrada de los hermanos. Mientras no haya base de datos va apagada (fieldset disabled): no se puede escribir nada.
-     Para encenderla: quitar «disabled» y el aviso, y conectar el envío. La contraseña nunca se comprueba ni se guarda aquí. -->
-<form id="entrar" method="post" style="background: #FFFFFF; border: 1px solid #DDD2B8; border-top: 2px solid #C9A227; border-radius: 8px; padding: clamp(24px, 4cqw, 36px)">
-<fieldset disabled aria-describedby="entrar-aviso" style="border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<!-- Entrada de los hermanos. Mientras no haya base de datos lleva a una muestra con datos inventados; las casillas
+     van rellenas y no se pueden tocar, para que nadie escriba los suyos. La contraseña nunca se comprueba ni se guarda aquí. -->
+<div id="entrar" style="background: #FFFFFF; border: 1px solid #DDD2B8; border-top: 2px solid #C9A227; border-radius: 8px; padding: clamp(24px, 4cqw, 36px)">
+<fieldset aria-describedby="entrar-aviso" style="border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <legend style="padding: 0; margin-bottom: 14px; font: 600 34px/1.15 'Cormorant Garamond', Georgia, serif">Entrar</legend>
-<p id="entrar-aviso" style="margin: 0; padding: 12px 16px; border-left: 3px solid #C9A227; background: #F5F1E8; font-size: 15px">Lo estamos preparando. Todavía no se puede entrar.</p>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="usuario" style="font-size: 14px; font-weight: 500">DNI</label><input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="characters" spellcheck="false" required style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FAF8F5; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="clave" style="font-size: 14px; font-weight: 500">Contraseña</label><input id="clave" name="clave" type="password" autocomplete="current-password" required style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FAF8F5; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div>
-<button type="submit" style="min-height: 50px; background: #C9A227; color: #111111; border: 0; border-radius: 4px; font: 500 16px Montserrat, Arial, sans-serif">Entrar</button>
+<p id="entrar-aviso" style="margin: 0; padding: 12px 16px; border-left: 3px solid #C9A227; background: #F5F1E8; font-size: 15px">Lo estamos preparando. De momento puedes entrar a ver una muestra, con datos inventados.</p>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="usuario" style="font-size: 14px; font-weight: 500">DNI</label><input id="usuario" type="text" value="12345678Z" readonly autocomplete="off" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FAF8F5; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="clave" style="font-size: 14px; font-weight: 500">Contraseña</label><input id="clave" type="password" value="muestra1" readonly autocomplete="off" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FAF8F5; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div>
+<a href="../mi-cofradia/muestra/" style="display: flex; align-items: center; justify-content: center; min-height: 50px; background: #C9A227; color: #111111; border-radius: 4px; font-weight: 500; text-decoration: none">Entrar en la muestra</a>
 <p style="margin: 0; font-size: 14px; color: #6B6252">¿Primera vez o has olvidado la contraseña? Cuando esté listo, podrás crearla aquí con un código que te llegará al correo.</p>
 </fieldset>
-</form>
+</div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
 <h2 style="font-size: 36px; line-height: 1.15">Si eres de la Sección de Instrumentos</h2>
 <p style="margin: 0">Hasta que esté listo, sigue usando la app de siempre con tu código personal.</p>
@@ -105,7 +105,7 @@
 </dialog>
 
 <div id="aviso" role="status" hidden></div>
-<script src="../comun.js?v=b00ce174" defer></script>
-<script src="../efectos.js?v=b00ce174" defer></script>
+<script src="../comun.js?v=bab6336e" defer></script>
+<script src="../efectos.js?v=bab6336e" defer></script>
 </body>
 </html>
