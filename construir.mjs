@@ -31,6 +31,7 @@ const PAGINAS = {
   'contacto': ['Contacto', 'Dónde está la oficina, su horario y cómo escribirnos.'],
   'aviso-legal': ['Aviso legal', 'Aviso legal, protección de datos y cookies.'],
   'hazte-hermano': ['Hazte hermano', 'Cómo entrar en la cofradía y solicitud de ingreso.'],
+  'solicitud': ['Solicitud de ingreso', 'Formulario para entrar en la cofradía.'],
   'mi-cofradia': ['Mi Cofradía', 'El espacio privado de los hermanos.'],
 };
 
