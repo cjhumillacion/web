@@ -11,6 +11,7 @@ concurrency: montar
 jobs:
   montar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - run: bash .github/montar.sh
