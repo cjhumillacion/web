@@ -60,11 +60,11 @@ ${v.actos.map((acto) => `
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
 ${v.noticias.map((n) => `<article style="background: #FFFFFF; border: 1px solid #DDD2B8; border-radius: 8px; overflow: hidden">
-<x-si>${n.foto ? `<div style="position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #111111"><img src="${esc(n.imagen)}" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: contain"><x-si>${n.fotografo ? `<span class="credito">Foto: ${esc(n.fotografo)}</span>` : ''}</x-si></div>` : ''}</x-si>
+<x-si>${n.foto ? `<div style="position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #111111"><img src="${esc(n.imagen)}" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${esc(n.encuadre)}"><x-si>${n.fotografo ? `<span class="credito">Foto: ${esc(n.fotografo)}</span>` : ''}</x-si></div>` : ''}</x-si>
 <x-si>${n.sinFoto ? `<div style="width: 100%; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: #111111"><img src="./escudo.png" alt="" style="height: 40%; width: auto"></div>` : ''}</x-si>
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 13px; color: #6B6252">${esc(n.dia)}</span>
-<h3 style="font-size: 26px; line-height: 1.2"><a href="${esc(n.enlace)}" style="text-decoration: none">${esc(n.titulo)}</a></h3>
+<h3 style="font-size: 26px; line-height: 1.2"><a class="cubre" href="${esc(n.enlace)}" style="text-decoration: none">${esc(n.titulo)}</a></h3>
 <p style="margin: 0; font-size: 15px; color: #6B6252">${esc(n.resumen)}</p></div>
 </article>`).join('')}
 </div>

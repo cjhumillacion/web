@@ -18,7 +18,7 @@ function fichas(carpeta, tipos) {
       // La clave da nombre a la página: solo letras sin acento, números y guiones
       const clave = f.slice(0, -5).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       const hora = texto('hora').replace(/^(\d):/, '0$1:');
-      return [{ clave, ...Object.fromEntries(['titulo', 'fecha', 'tipo', 'resumen', 'texto', 'foto', 'fotografo', 'lugar', 'nota'].map((k) => [k, texto(k)])), hora: /^\d{2}:\d{2}$/.test(hora) ? hora : '' }];
+      return [{ clave, ...Object.fromEntries(['titulo', 'fecha', 'tipo', 'resumen', 'texto', 'foto', 'fotografo', 'encuadre', 'lugar', 'nota'].map((k) => [k, texto(k)])), hora: /^\d{2}:\d{2}$/.test(hora) ? hora : '' }];
     } catch (e) {
       console.log(`::warning file=${dir}${f}::No sale en la web: ${e.message}`);
       return [];
@@ -41,7 +41,7 @@ const GALERIA = (existsSync(dirGaleria) ? readdirSync(dirGaleria) : []).filter((
   }
 }).sort((a, b) => a.orden - b.orden || b.archivo.localeCompare(a.archivo));
 const AUTORES = new Map(GALERIA.map((f) => [f.grande, { autor: f.autor, texto: esc(f.texto) }]));
-escribir('src/datos.js', `// Generado por construir.mjs a partir de src/datos: no editar\nexport const NOTICIAS = ${JSON.stringify(NOTICIAS.map(({ texto, lugar, nota, hora, ...n }) => n))};\nexport const AGENDA = ${JSON.stringify(AGENDA.map(({ resumen, texto, foto, fotografo, ...a }) => a))};\nexport const FOTOS = ${JSON.stringify(GALERIA.map(({ archivo, orden, portada: _, ...f }) => f))};\n`);
+escribir('src/datos.js', `// Generado por construir.mjs a partir de src/datos: no editar\nexport const NOTICIAS = ${JSON.stringify(NOTICIAS.map(({ texto, lugar, nota, hora, ...n }) => n))};\nexport const AGENDA = ${JSON.stringify(AGENDA.map(({ resumen, texto, foto, fotografo, encuadre, ...a }) => a))};\nexport const FOTOS = ${JSON.stringify(GALERIA.map(({ archivo, orden, portada: _, ...f }) => f))};\n`);
 
 const PRUEBAS = true; // al estrenar: false (quita la franja dorada y deja que Google muestre la web)
 
@@ -131,6 +131,8 @@ async function pagina(id, ruta, titulo, descripcion, noticia) {
   const inicio = id === 'inicio', base = '../'.repeat(ruta.split('/').length - 1) || './';
   // Los enlaces se escriben como /pagina/ y aquí pasan a relativos: valen en /web y en el dominio final
   const relativos = (t) => t.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${base}`).replace(/(srcset="[^"]*?, )\/(?!\/)/g, `$1${base}`);
+  // Un enlace sin dirección no se enseña. Los PDF y las webs de fuera se abren siempre en otra pestaña
+  const enlaces = (t) => t.replace(/<a href="#"[^>]*>[\s\S]*?<\/a>/g, '').replace(/<a (?![^>]*target=)([^>]*href="(?:https?:\/\/|[^"]*\.pdf")[^>]*)>/g, '<a $1 target="_blank" rel="noopener">');
   const datos = (que) => (existsSync(`src/datos/paginas/${que}.json`) ? JSON.parse(src(`datos/paginas/${que}.json`)) : {});
   let contenido = relativos(rellenar(src(`paginas/${id}.html`), datos(id), AUTORES).replace('<tira></tira>', () => tira(GALERIA.filter((f) => f.portada)))
     .replace('<articulo></articulo>', () => articulo(id, datos(id), AUTORES))), guion = '';
@@ -168,7 +170,7 @@ ${guion}</body>
 `;
   const dir = SALIDA + ruta;
   mkdirSync(dir, { recursive: true });
-  escribir(dir + 'index.html', html);
+  escribir(dir + 'index.html', enlaces(html));
 }
 for (const [id, [titulo, descripcion]] of Object.entries(PAGINAS)) await pagina(id, id === 'inicio' ? '' : id + '/', titulo, descripcion);
 for (const n of NOTICIAS) await pagina('noticia', `noticia/${n.clave}/`, n.titulo, n.resumen, n);

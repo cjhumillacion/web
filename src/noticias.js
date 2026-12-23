@@ -5,6 +5,8 @@ import { esc } from './motor.js';
 export const ficha = (n, base) => ({
   ...n,
   sinFoto: !n.foto,
+  // Qué parte del cartel se ve en la tarjeta cuando no cabe entero
+  encuadre: { izquierda: '25% 50%', derecha: '75% 50%', arriba: '50% 0%', abajo: '50% 100%' }[n.encuadre] ?? '50% 50%',
   imagen: n.foto && base + n.foto.replace(/^\/+/, ''),
   enlace: `${base}noticia/${n.clave}/`,
   dia: new Date(n.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }),

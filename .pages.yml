@@ -86,13 +86,29 @@ content:
         type: text
       - name: foto
         label: Foto
-        description: Sale entera; lo ideal es un cartel vertical (4:5). Sin foto sale el escudo. No subas fotos donde se reconozca a niños sin permiso de sus padres.
+        description: En la tarjeta llena el hueco y puede perder un poco de los bordes; al entrar en la noticia se ve entera. Sin foto sale el escudo. No subas fotos donde se reconozca a niños sin permiso de sus padres.
         type: image
         options:
           media: noticias
       - name: fotografo
         label: Autor de la foto
         type: string
+      - name: encuadre
+        label: Qué parte se ve en la tarjeta
+        type: select
+        default: centro
+        options:
+          values:
+            - value: centro
+              label: Centro
+            - value: izquierda
+              label: Izquierda
+            - value: derecha
+              label: Derecha
+            - value: arriba
+              label: Arriba
+            - value: abajo
+              label: Abajo
       - name: visible
         label: Se ve en la web
         type: boolean
@@ -3243,11 +3259,10 @@ content:
               - name: texto
                 label: Texto
                 type: string
-              - name: archivo
-                label: PDF
-                type: file
-                options:
-                  media: documentos
+              - name: enlace
+                label: Dirección del PDF
+                description: 'Entera, con https:// delante. Si no hay dirección, no sale el enlace.'
+                type: string
       - name: pagina-agenda
         label: Agenda
         type: file

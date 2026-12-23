@@ -16,7 +16,6 @@ const avisar = (texto) => {
 };
 document.addEventListener('click', (e) => {
   if (e.target.closest('a[href="#"]')) { e.preventDefault(); avisar('Este enlace todavía está pendiente.'); }
-  if (e.target.closest('#boton-dudas')) avisar('El asistente llegará más adelante. Escribe a secretaría.');
 });
 // Ningún formulario se envía solo (por ejemplo, al pulsar Intro)
 document.addEventListener('submit', (e) => e.preventDefault());
