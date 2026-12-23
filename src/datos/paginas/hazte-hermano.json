@@ -1,0 +1,36 @@
+{
+  "titulo": "Hazte hermano",
+  "texto": "Puede entrar en la cofradía cualquier persona católica y bautizada, de cualquier edad. La solicitud se rellena en esta web y la recibe secretaría.",
+  "apartado": "Cómo funciona",
+  "lista": [
+    {
+      "nombre": "1. Solicitud",
+      "texto": "Rellena el formulario y adjunta los documentos. Llega directamente a secretaría."
+    },
+    {
+      "nombre": "2. Respuesta y firma",
+      "texto": "Secretaría te escribe con las cuotas y firmas la ficha en la oficina, un miércoles de 18:30 a 19:30."
+    },
+    {
+      "nombre": "3. Aprobación",
+      "texto": "La Junta de Gobierno la estudia en su siguiente reunión y el Capítulo General toma el acuerdo definitivo."
+    },
+    {
+      "nombre": "4. Bienvenida",
+      "texto": "Recibes tu número y entras como aspirante. Tras un año, como mínimo, puedes pasar a hermano numerario."
+    }
+  ],
+  "apartado_2": "Qué necesitas",
+  "texto_2": "Ten a mano estos documentos antes de empezar. También puedes descargar la ficha, rellenarla a mano y llevarla a la oficina.",
+  "lista_2": [
+    "Copia del DNI del nuevo hermano",
+    "Copia del DNI de quien paga la cuota, si es otra persona",
+    "Partida de bautismo reciente o declaración jurada",
+    "Número de cuenta (IBAN) para domiciliar la cuota",
+    "Si es menor de edad, los datos y la firma de su padre, madre o tutor"
+  ],
+  "apartado_3": "¿Lo tienes todo?",
+  "texto_3": "Rellena la solicitud y adjunta los documentos.",
+  "ficha": "",
+  "estatutos": ""
+}

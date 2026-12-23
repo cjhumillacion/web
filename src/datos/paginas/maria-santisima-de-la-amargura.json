@@ -1,0 +1,62 @@
+{
+  "titulo": "María Santísima de la Amargura",
+  "texto": "La Madre que no se aparta de su Hijo.",
+  "foto": {
+    "foto": "/fotos/alberto-olmo-027-1500.webp",
+    "autor": "Alberto Olmo",
+    "encuadre": "arriba"
+  },
+  "apartado": "Junto a la cruz",
+  "texto_2": "Su advocación nace de la Pasión: es el dolor de María al conocer la sentencia de su Hijo.",
+  "texto_3": "La acompañamos cada Miércoles Santo. En la plaza de San Roque la procesión se detiene para el Acto de la Amargura.",
+  "apartado_2": "La imagen",
+  "lista": [
+    {
+      "nombre": "Autor",
+      "texto": "Anónimo, de finales del siglo XIX o principios del XX."
+    },
+    {
+      "nombre": "Cómo es",
+      "texto": "Talla de madera policromada para vestir, de unos 160 cm."
+    },
+    {
+      "nombre": "Origen",
+      "texto": "La cofradía la compró en 1999 a un coleccionista."
+    },
+    {
+      "nombre": "Bendición",
+      "texto": "31 de marzo de 2000, en San Felipe."
+    },
+    {
+      "nombre": "Restauración",
+      "texto": "Taller Restauro Aragón."
+    }
+  ],
+  "apartado_3": "Lo que viste",
+  "lista_2": [
+    {
+      "nombre": "Saya",
+      "texto": "De raso blanco, hecha por las camareras y bordada en plata por Bordados Olga."
+    },
+    {
+      "nombre": "Manto",
+      "texto": "De terciopelo negro, de las Misioneras Eucarísticas de Nazaret."
+    },
+    {
+      "nombre": "Fajín y rostrillo",
+      "texto": "De terciopelo negro y de encaje blanco."
+    },
+    {
+      "nombre": "Diadema",
+      "texto": "De los talleres Orovio de la Torre."
+    }
+  ],
+  "apartado_4": "El paso",
+  "texto_4": "Es sencillo, de madera revestida en plata, con el escudo tallado por el taller Clavero al frente. Las camareras y los mayordomos lo renovaron en 2013.",
+  "texto_5": "Solo lleva rosas blancas.",
+  "foto_2": {
+    "foto": "/fotos/alberto-olmo-032-1500.webp",
+    "autor": "Alberto Olmo",
+    "encuadre": "arriba"
+  }
+}

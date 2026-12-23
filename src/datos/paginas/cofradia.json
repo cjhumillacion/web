@@ -1,0 +1,44 @@
+{
+  "titulo": "La Cofradía",
+  "texto": "Somos una comunidad de hermanos unida por la fe, en la parroquia de San Felipe y Santiago el Menor.",
+  "foto": {
+    "foto": "/fotos/sergio-funes-001-1500.webp",
+    "autor": "Sergio Funes",
+    "encuadre": "centro"
+  },
+  "apartado": "Quiénes somos",
+  "texto_2": "Ser cofrade es sentir cada día la presencia de Jesús, descubrirlo en los hermanos y dar testimonio de él con la propia vida: en casa, en el trabajo y en la calle.",
+  "texto_3": "Cristo es lo que nos une. La estética, las tradiciones y las procesiones importan porque nacen de esa fe. Y en María, la primera discípula, tenemos el modelo de entrega y de servicio.",
+  "apartado_2": "Para qué estamos",
+  "lista": [
+    "Vivir la hermandad entre los miembros de la cofradía",
+    "Dar culto a Jesús de la Humillación, en el momento en que Pilato se lava las manos",
+    "Acompañar a María en su Amargura",
+    "Formar parte activa de la vida de la parroquia",
+    "Salir en procesión y celebrar la Semana Santa",
+    "Ayudar a quien más lo necesita con la Obra Social"
+  ],
+  "apartado_3": "Asociación pública de fieles",
+  "texto_4": "La cofradía es una asociación de laicos creada por la Iglesia y que actúa en su nombre. No es una entidad independiente: camina con la parroquia, la diócesis y las demás cofradías de Zaragoza.",
+  "lista_2": [
+    {
+      "nombre": "28 de abril de 1991",
+      "texto": "Fundación, con 78 hermanos"
+    },
+    {
+      "nombre": "12 de marzo de 1992",
+      "texto": "Erección canónica por el arzobispo Elías Yanes, decreto 140/92"
+    }
+  ],
+  "texto_5": "Historia",
+  "texto_6": "De los orígenes a hoy, paso a paso.",
+  "texto_7": "Hábito y medalla",
+  "texto_8": "Qué vestimos y qué significa.",
+  "texto_9": "Atributos",
+  "texto_10": "Las insignias de la procesión.",
+  "texto_11": "Junta de Gobierno",
+  "texto_12": "Quién lleva la cofradía.",
+  "apartado_4": "In Memoriam",
+  "texto_13": "Recordamos a los hermanos que ya no están. La Cruz In Memoriam los lleva en cada procesión, y rezamos por ellos durante todo el año.",
+  "estatutos": ""
+}

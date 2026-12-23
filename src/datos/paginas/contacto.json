@@ -1,0 +1,23 @@
+{
+  "titulo": "Contacto",
+  "texto": "Estamos los miércoles por la tarde en la oficina. Y siempre, por correo.",
+  "lista": [
+    {
+      "nombre": "Oficina",
+      "texto": "C/ Miguel Molino 3, bajo, 50003 Zaragoza"
+    },
+    {
+      "nombre": "Horario",
+      "texto": "Miércoles de 18:30 a 19:30. Cerrado festivos, julio y agosto."
+    }
+  ],
+  "texto_2": "Correo",
+  "texto_3": "Sede canónica",
+  "texto_4": "Parroquia de San Felipe y Santiago el Menor, plaza de San Felipe",
+  "mapa": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado": "Síguenos"
+}

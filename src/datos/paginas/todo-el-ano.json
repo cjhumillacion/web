@@ -1,0 +1,70 @@
+{
+  "titulo": "Todo el año",
+  "texto": "La cofradía no termina en Semana Santa.",
+  "foto": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado": "Fiesta Titular",
+  "texto_2": "Es el día grande de la cofradía. En Cuaresma, toda la hermandad se reúne en la misa de San Felipe para renovar la fe y recibir a los nuevos hermanos.",
+  "texto_3": "En 2027 es el 20 de febrero.",
+  "apartado_2": "Qué se vive ese día",
+  "lista": [
+    {
+      "nombre": "La promesa",
+      "texto": "Los nuevos hermanos dicen «sí, quiero» ante el Consiliario."
+    },
+    {
+      "nombre": "La medalla",
+      "texto": "El Consiliario la bendice y se la impone a cada uno."
+    },
+    {
+      "nombre": "Las capas",
+      "texto": "Las reciben quienes visten por primera vez el hábito completo, también los infantiles que llegan a la edad."
+    },
+    {
+      "nombre": "Los reconocimientos",
+      "texto": "Insignia de plata a los 25 años en la cofradía y nombramientos de honor."
+    }
+  ],
+  "apartado_3": "Mes a mes",
+  "texto_4": "Además, cada tercer domingo de mes celebramos la misa de la cofradía a las 12:00, con nuestro coro.",
+  "lista_2": [
+    {
+      "nombre": "Cuaresma",
+      "texto": "Imposición de la Ceniza, Vía Crucis de los Niños y Fiesta Titular."
+    },
+    {
+      "nombre": "Semana Santa",
+      "texto": "Nuestras tres procesiones y los oficios en la parroquia."
+    },
+    {
+      "nombre": "3 de mayo",
+      "texto": "San Felipe y Santiago el Menor, nuestros patronos."
+    },
+    {
+      "nombre": "Corpus Christi",
+      "texto": "Lo celebramos con la parroquia."
+    },
+    {
+      "nombre": "Septiembre",
+      "texto": "María Santísima de la Amargura, el domingo más cercano al día 15."
+    },
+    {
+      "nombre": "12 y 13 de octubre",
+      "texto": "Ofrenda de Flores y Rosario de Cristal."
+    },
+    {
+      "nombre": "Diciembre",
+      "texto": "Campaña de Navidad y fiesta de la Sagrada Familia."
+    }
+  ],
+  "apartado_4": "Navidad",
+  "texto_5": "Recogemos alimentos, ropa y juguetes para quien más lo necesita. Y con la parroquia celebramos la Sagrada Familia: misa, taller de manualidades y chocolatada para los niños y sus padres.",
+  "foto_2": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  }
+}

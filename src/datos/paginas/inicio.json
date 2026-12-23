@@ -1,0 +1,36 @@
+{
+  "titulo": "Cofradía Jesús de la Humillación",
+  "texto": "María Santísima de la Amargura y San Felipe y Santiago el Menor. Zaragoza, desde 1991.",
+  "apartado": "Próximos actos",
+  "texto_2": "Cultos, procesiones y actos de la cofradía. Puedes guardarlos en el calendario de tu teléfono.",
+  "apartado_2": "Últimas noticias",
+  "apartado_3": "Así lo vivimos",
+  "lista": [
+    {
+      "nombre": "228",
+      "texto": "hermanos"
+    },
+    {
+      "nombre": "1991",
+      "texto": "año de fundación"
+    },
+    {
+      "nombre": "5",
+      "texto": "secciones"
+    }
+  ],
+  "apartado_4": "Hazte hermano",
+  "texto_3": "Rellena la solicitud, la estudia la Junta de Gobierno y te damos la bienvenida.",
+  "apartado_5": "Sección de Instrumentos",
+  "texto_4": "Tambor, bombo, timbal y corneta. Se puede salir tocando desde los 4 años.",
+  "portada_movil": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "portada": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  }
+}

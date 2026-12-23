@@ -2,7 +2,7 @@
 // Uso: node construir.mjs   (no necesita instalar nada)
 import { readFileSync as leer, writeFileSync as escribir, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { esc } from './src/motor.js';
-import { FOTOS, OTRAS } from './src/fotos.js';
+import { imagen, rellenar, portada, tira } from './src/contenido.mjs';
 import { ficha, parrafos } from './src/noticias.js';
 
 // Lee las fichas que se rellenan en el editor (src/datos). Una ficha mal rellenada se salta y se avisa: no tumba la web.
@@ -26,7 +26,20 @@ function fichas(carpeta, tipos) {
 const orden = (a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora) || a.clave.localeCompare(b.clave);
 const NOTICIAS = fichas('noticias', ['cultos', 'cofradia', 'obra']).sort((a, b) => orden(b, a));
 const AGENDA = fichas('agenda', ['culto', 'procesion', 'acto']).sort(orden);
-escribir('src/datos.js', `// Generado por construir.mjs a partir de src/datos: no editar\nexport const NOTICIAS = ${JSON.stringify(NOTICIAS.map(({ texto, lugar, nota, hora, ...n }) => n))};\nexport const AGENDA = ${JSON.stringify(AGENDA.map(({ resumen, texto, foto, fotografo, ...a }) => a))};\n`);
+
+// Fotos de la galería: primero las que no tienen número (las recién subidas) y luego por orden
+const dirGaleria = 'src/datos/galeria/';
+const GALERIA = (existsSync(dirGaleria) ? readdirSync(dirGaleria) : []).filter((f) => f.endsWith('.json')).flatMap((f) => {
+  try {
+    const d = JSON.parse(leer(dirGaleria + f, 'utf8')), im = d.visible === false ? null : imagen(d.foto);
+    return im ? [{ archivo: f, orden: d.orden === '' ? -1 : Number(d.orden ?? -1) || 0, grande: im.grande, mini: im.mini, forma: im.forma, autor: String(d.autor ?? '').trim(), acto: d.acto, texto: String(d.texto ?? '').trim(), portada: d.portada === true }] : [];
+  } catch (e) {
+    console.log(`::warning file=${dirGaleria}${f}::No sale en la galería: ${e.message}`);
+    return [];
+  }
+}).sort((a, b) => a.orden - b.orden || b.archivo.localeCompare(a.archivo));
+const AUTORES = new Map(GALERIA.map((f) => [f.grande, { autor: f.autor, texto: esc(f.texto) }]));
+escribir('src/datos.js', `// Generado por construir.mjs a partir de src/datos: no editar\nexport const NOTICIAS = ${JSON.stringify(NOTICIAS.map(({ texto, lugar, nota, hora, ...n }) => n))};\nexport const AGENDA = ${JSON.stringify(AGENDA.map(({ resumen, texto, foto, fotografo, ...a }) => a))};\nexport const FOTOS = ${JSON.stringify(GALERIA.map(({ archivo, orden, portada: _, ...f }) => f))};\n`);
 
 const PRUEBAS = true; // al estrenar: false (quita la franja dorada y deja que Google muestre la web)
 
@@ -83,28 +96,10 @@ function compilar(html) {
   return `(v, on, esc) => \`${codigo}\``;
 }
 
-// <foto id="…" ratio="4 / 3" pos="50% 30%" redonda></foto>: pone la imagen con el nombre de su autor encima
-function fotos(html) {
-  return html.replace(/<foto id="([^"]+)" ratio="([^"]+)" pos="([^"]+)"( redonda)?><\/foto>/g, (_, id, ratio, pos, redonda) => {
-    const f = [...FOTOS, ...OTRAS].find((x) => x.id === id);
-    if (!f) throw new Error('No existe la foto ' + id);
-    return `<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: ${ratio}${redonda ? '; border-radius: 8px' : ''}"><img src="/fotos/${id}-700.webp" srcset="/fotos/${id}-700.webp 700w, /fotos/${id}-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="${esc(f.texto)}" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${pos}"><span class="credito">Foto: ${esc(f.autor)}</span></div>`;
-  });
-}
-
-// <tira ids="…"></tira>: fila de fotos enteras que se desliza hacia los lados
-function tiras(html) {
-  return html.replace(/<tira ids="([^"]+)"><\/tira>/g, (_, ids) => `<div class="tira" tabindex="0" role="group" aria-label="Fotos. Desliza para ver más">${ids.split(' ').map((id) => {
-    const f = FOTOS.find((x) => x.id === id);
-    if (!f) throw new Error('No existe la foto ' + id);
-    return `<figure><a href="/fotos/${id}-1500.webp"><img src="/fotos/${id}-700.webp" alt="${esc(f.texto)}" loading="lazy" style="aspect-ratio: ${f.forma}"></a><figcaption>Foto: ${esc(f.autor)}</figcaption></figure>`;
-  }).join('')}</div>`);
-}
-
 const SALIDA = 'docs/', src = (f) => leer('src/' + f, 'utf8');
 rmSync(SALIDA, { recursive: true, force: true });
 cpSync('src/publico', SALIDA, { recursive: true });
-for (const f of ['estilos.css', 'motor.js', 'comun.js', 'efectos.js', 'fotos.js', 'noticias.js', 'datos.js']) cpSync('src/' + f, SALIDA + f);
+for (const f of ['estilos.css', 'motor.js', 'comun.js', 'efectos.js', 'noticias.js', 'datos.js']) cpSync('src/' + f, SALIDA + f);
 if (existsSync('src/logica')) cpSync('src/logica', SALIDA + 'logica', { recursive: true });
 escribir(SALIDA + '.nojekyll', '');
 mkdirSync(SALIDA + 'vistas');
@@ -113,8 +108,9 @@ mkdirSync(SALIDA + 'vistas');
 async function pagina(id, ruta, titulo, descripcion, noticia) {
   const inicio = id === 'inicio', base = '../'.repeat(ruta.split('/').length - 1) || './';
   // Los enlaces se escriben como /pagina/ y aquí pasan a relativos: valen en /web y en el dominio final
-  const relativos = (t) => t.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${base}`).replace(/, \/fotos\//g, `, ${base}fotos/`);
-  let contenido = relativos(tiras(fotos(src(`paginas/${id}.html`)))), guion = '';
+  const relativos = (t) => t.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${base}`).replace(/(srcset="[^"]*?, )\/(?!\/)/g, `$1${base}`);
+  const datos = (que) => (existsSync(`src/datos/paginas/${que}.json`) ? JSON.parse(src(`datos/paginas/${que}.json`)) : {});
+  let contenido = relativos(rellenar(src(`paginas/${id}.html`), datos(id), AUTORES).replace('<tira></tira>', () => tira(GALERIA.filter((f) => f.portada)))), guion = '';
   if (noticia) contenido = new Function(`return ${compilar(contenido)}`)()({ n: ficha(noticia, base) }, null, esc).replace('<!--TEXTO-->', () => parrafos(noticia.texto || noticia.resumen));
   if (existsSync(`src/logica/${id}.js`)) {
     const { default: Clase } = await import(`./src/logica/${id}.js`);
@@ -138,9 +134,9 @@ ${PRUEBAS ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
 <link rel="stylesheet" href="${base}estilos.css">
 </head>
 <body>
-${PRUEBAS ? '<div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>\n' : ''}${relativos(src(inicio ? 'cabecera-inicio.html' : 'cabecera.html'))}
+${PRUEBAS ? '<div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>\n' : ''}${relativos(src(inicio ? 'cabecera-inicio.html' : 'cabecera.html').replace('<portada></portada>', () => portada(datos('inicio'), AUTORES)))}
 ${contenido}
-${relativos(src('pie.html'))}
+${relativos(rellenar(src('pie.html'), datos('pie'), AUTORES))}
 <div id="aviso" role="status" hidden></div>
 <script src="${base}comun.js" defer></script>
 <script src="${base}efectos.js" defer></script>

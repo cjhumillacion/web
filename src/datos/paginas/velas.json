@@ -1,0 +1,33 @@
+{
+  "titulo": "Velas",
+  "texto": "La luz de cera que acompaña a Jesús de la Humillación y a su Madre.",
+  "foto": {
+    "foto": "/fotos/sergio-funes-011-1500.webp",
+    "autor": "Sergio Funes",
+    "encuadre": "centro"
+  },
+  "apartado": "Portadores de luz",
+  "texto_2": "Los hermanos de hábito de esta sección caminan detrás de la Sección de Instrumentos, alumbrando la procesión con sus hachas.",
+  "texto_3": "Abre la sección la Cruz In Memoriam, que recuerda a los hermanos difuntos.",
+  "apartado_2": "Qué se lleva",
+  "lista": [
+    {
+      "nombre": "El hacha",
+      "texto": "Una vara de metal dorado con una vela de cera natural de unos 40 cm. Se lleva siempre en vertical."
+    },
+    {
+      "nombre": "El hábito",
+      "texto": "Túnica blanca, cíngulo y capa negros, y la medalla. Guantes, zapatos y calcetines, también negros."
+    },
+    {
+      "nombre": "El capirote",
+      "texto": "Negro, con el escudo de la cofradía."
+    },
+    {
+      "nombre": "La Cruz In Memoriam",
+      "texto": "De madera barnizada en negro, con el escudo dorado. Se estrenó en 2015 y lleva en el reverso los nombres de los hermanos difuntos."
+    }
+  ],
+  "apartado_3": "¿Quieres salir con nosotros?",
+  "texto_4": "Primero hay que ser hermano. El hábito se impone al terminar el periodo de aspirante."
+}

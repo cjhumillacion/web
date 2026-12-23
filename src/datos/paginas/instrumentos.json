@@ -1,0 +1,152 @@
+{
+  "titulo": "Sección de Instrumentos",
+  "texto": "Tocamos para rezar. Acompañamos a nuestros titulares desde que nació la cofradía, en 1991.",
+  "apartado": "Nuestros instrumentos",
+  "lista": [
+    {
+      "foto": {
+        "foto": "/fotos/jorge-carbo-009-1500.webp",
+        "autor": "Jorge Carbó",
+        "encuadre": "centro"
+      },
+      "nombre": "Tambor",
+      "texto": "Caja de metal y dos parches. Marca el paso con baquetas de madera y es el sonido más reconocible de la Semana Santa."
+    },
+    {
+      "foto": {
+        "foto": "/fotos/alberto-olmo-015-1500.webp",
+        "autor": "Alberto Olmo",
+        "encuadre": "centro"
+      },
+      "nombre": "Bombo",
+      "texto": "Grande y de piel natural, se cuelga del hombro. Los nuestros llevan la caja blanca y los aros negros."
+    },
+    {
+      "foto": {
+        "foto": "",
+        "autor": "",
+        "encuadre": "centro"
+      },
+      "nombre": "Timbal",
+      "texto": "Caja de madera, más alta que la del tambor, y parches de piel natural. Se toca con maza."
+    },
+    {
+      "foto": {
+        "foto": "/fotos/jorge-carbo-013-1500.webp",
+        "autor": "Jorge Carbó",
+        "encuadre": "arriba"
+      },
+      "nombre": "Corneta",
+      "texto": "No lleva melodía: da los toques de atención y de silencio que ordenan la procesión."
+    }
+  ],
+  "apartado_2": "Las marchas",
+  "texto_2": "La mayoría son de Juan Ramón Giménez, compuestas para la cofradía. No están escritas en partitura: se aprenden tocando.",
+  "lista_2": [
+    {
+      "nombre": "Redoble de Honor",
+      "anio": "",
+      "texto": "De los toques más antiguos; hoy suena en ocasiones contadas."
+    },
+    {
+      "nombre": "La Gitana",
+      "anio": "",
+      "texto": "Con raíz en Calanda y reajustada en 2009."
+    },
+    {
+      "nombre": "Misterios",
+      "anio": "",
+      "texto": "Tradicional del Bajo Aragón, a contragolpe."
+    },
+    {
+      "nombre": "Zaragoza",
+      "anio": "1992",
+      "texto": "La comparten varias cofradías de la ciudad."
+    },
+    {
+      "nombre": "Farmacia de Guardia",
+      "anio": "1993",
+      "texto": "La primera compuesta para nosotros."
+    },
+    {
+      "nombre": "Canon",
+      "anio": "1994",
+      "texto": "Las voces entran una detrás de otra."
+    },
+    {
+      "nombre": "Calcetines",
+      "anio": "1994",
+      "texto": "Por el cambio de los calcetines del hábito, de blanco a negro."
+    },
+    {
+      "nombre": "Swing",
+      "anio": "1995",
+      "texto": "La primera que se toca cada año."
+    },
+    {
+      "nombre": "San Roque",
+      "anio": "1996",
+      "texto": "Lenta, con redobles improvisados."
+    },
+    {
+      "nombre": "Sábado",
+      "anio": "1997",
+      "texto": "Del último año en que salimos el Sábado Santo."
+    },
+    {
+      "nombre": "Sacar el paso",
+      "anio": "1998",
+      "texto": "Suena cuando el paso entra o sale."
+    },
+    {
+      "nombre": "Pantera Rosa",
+      "anio": "1999",
+      "texto": "Cinco partes rápidas."
+    },
+    {
+      "nombre": "Chan chan",
+      "anio": "2001",
+      "texto": "Mezcla una canción popular y un canon infantil."
+    },
+    {
+      "nombre": "Aquino",
+      "anio": "2006",
+      "texto": "Un guiño a una serie de televisión."
+    },
+    {
+      "nombre": "Pregonera",
+      "anio": "2009",
+      "texto": "Común a todas las cofradías; la tocamos desde 2023."
+    },
+    {
+      "nombre": "Gaucho",
+      "anio": "2011",
+      "texto": "Va creciendo mientras sale el paso."
+    },
+    {
+      "nombre": "Los Miserables",
+      "anio": "2013",
+      "texto": "Su nombre se eligió por votación."
+    },
+    {
+      "nombre": "Supremo",
+      "anio": "2022",
+      "texto": "La más reciente, en seis partes."
+    }
+  ],
+  "foto": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado_3": "La Exaltación",
+  "texto_3": "Dos grupos representan a la cofradía en la Exaltación de Instrumentos: el infantil, con los menores de 14 años, y el de adultos. En 2027 tocan el 27 y el 28 de febrero.",
+  "apartado_4": "Toca con nosotros",
+  "texto_4": "Los ensayos de 2027 empiezan el 9 de enero. Marca en la solicitud que quieres tocar y te contamos el resto.",
+  "lista_3": [
+    "Puedes salir tocando desde los 4 años",
+    "Hay que ser hermano de la cofradía",
+    "Si no tienes instrumento, puedes alquilar uno de la cofradía"
+  ],
+  "texto_5": "¿Ya eres de la sección? Tus ensayos están en"
+}

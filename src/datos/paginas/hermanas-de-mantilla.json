@@ -1,0 +1,33 @@
+{
+  "titulo": "Hermanas de Mantilla",
+  "texto": "Acompañan a nuestros titulares detrás de los pasos.",
+  "foto": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado": "Luto y oración",
+  "texto_2": "Las hermanas de este grupo participan en las procesiones vestidas de mantilla, caminando tras los pasos con una pequeña vela en la mano.",
+  "texto_3": "Las coordina el Hermano Cetro, el responsable del buen orden de la procesión.",
+  "apartado_2": "Cómo van vestidas",
+  "lista": [
+    {
+      "nombre": "Traje negro",
+      "texto": "El color del luto y de la penitencia, el mismo de la capa de nuestro hábito."
+    },
+    {
+      "nombre": "Teja y mantilla",
+      "texto": "Mantilla española sobre teja, como manda la tradición."
+    },
+    {
+      "nombre": "Vela",
+      "texto": "Pequeña y eléctrica, para acompañar al paso con su luz."
+    },
+    {
+      "nombre": "Lugar en la procesión",
+      "texto": "Detrás de los pasos."
+    }
+  ],
+  "apartado_3": "¿Quieres salir con nosotros?",
+  "texto_4": "Primero hay que ser hermana de la cofradía. Si tienes dudas, escribe a secretaría."
+}

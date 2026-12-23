@@ -1,0 +1,42 @@
+{
+  "titulo": "Sección Infantil",
+  "texto": "Los más pequeños de la cofradía, hasta los 14 años.",
+  "foto": {
+    "foto": "/fotos/jorge-carbo-005-1500.webp",
+    "autor": "Jorge Carbó",
+    "encuadre": "abajo"
+  },
+  "apartado": "Desde la cuna",
+  "texto_2": "Se entra en la sección con menos de 13 años y se está en ella hasta los 14. En la procesión, los niños van con los hermanos que se encargan de ellos.",
+  "texto_3": "Los que aún no andan, o son pequeños para hacer todo el recorrido, salen en brazos de un hermano de Velas. También hay un sitio reservado para los cochecitos.",
+  "texto_4": "Dos niños de la sección llevan los cordones dorados del guion, el estandarte que abre la procesión.",
+  "apartado_2": "El hábito infantil",
+  "lista": [
+    {
+      "nombre": "Túnica",
+      "texto": "Blanca, con dos palas y cíngulo negro."
+    },
+    {
+      "nombre": "Bonete",
+      "texto": "Un gorro negro y redondo, sin antifaz, con el escudo de la cofradía bordado."
+    },
+    {
+      "nombre": "Medalla",
+      "texto": "Plateada, con la Virgen de la Amargura y un cordón blanco y negro."
+    },
+    {
+      "nombre": "Guantes, zapatos y calcetines",
+      "texto": "Negros, como los de los mayores."
+    },
+    {
+      "nombre": "Al cumplir 14 años",
+      "texto": "Se pasa al hábito de adulto, con capa y capirote. La capa se impone en la Fiesta Titular."
+    },
+    {
+      "nombre": "¿Y tocar?",
+      "texto": "Se puede desde los 4 años, en la Sección de Instrumentos."
+    }
+  ],
+  "apartado_3": "¿Quieres salir con nosotros?",
+  "texto_5": "La solicitud la rellena y la firma su padre, madre o tutor."
+}

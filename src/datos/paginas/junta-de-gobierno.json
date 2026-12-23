@@ -1,0 +1,85 @@
+{
+  "titulo": "Junta de Gobierno",
+  "texto": "Los hermanos que cuidan de la cofradía durante todo el año.",
+  "foto": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "lista": [
+    {
+      "cargo": "Consiliario",
+      "nombre": "Sergio Blanco Izar"
+    },
+    {
+      "cargo": "Hermana Mayor",
+      "nombre": "María Alquézar Becerril"
+    },
+    {
+      "cargo": "Hermana Teniente",
+      "nombre": "Laura Agudo Cano"
+    },
+    {
+      "cargo": "Hermana Secretaria",
+      "nombre": "Olga Sánchez Cano"
+    },
+    {
+      "cargo": "Hermana Tesorera",
+      "nombre": "Alejandra Hernández Jurado"
+    },
+    {
+      "cargo": "Hermana Cetro",
+      "nombre": "Alicia Giménez López"
+    },
+    {
+      "cargo": "Vocal de Instrumentos",
+      "nombre": "Eugenia Quintana Elhombre"
+    },
+    {
+      "cargo": "Vocal de Obra Social",
+      "nombre": "Ana Cristina Tena Lamana"
+    },
+    {
+      "cargo": "Vocal de Actividades y Juventud",
+      "nombre": "Sandra Arellano Agudo"
+    },
+    {
+      "cargo": "Vocal de Actividades y Juventud",
+      "nombre": "Marta Alquézar Becerril"
+    },
+    {
+      "cargo": "Vocal de Patrimonio",
+      "nombre": "Miguel Ángel Fleta Moya"
+    }
+  ],
+  "apartado": "Junta Consultiva",
+  "lista_2": [
+    "Carlos Javier Ramos Ruiz",
+    "Ricardo Baos Muñoz",
+    "Juan Carlos García Peramato",
+    "Juan Ramón Giménez León",
+    "José Ignacio Giménez León",
+    "María Ángeles Caballero Sánchez",
+    "María Ángeles López Caballero"
+  ],
+  "apartado_2": "Hermanos Mayores de Honor",
+  "lista_3": [
+    "Carlos Javier Ramos Ruiz",
+    "Ricardo Baos Muñoz",
+    "Juan Carlos García Peramato",
+    "Juan Ramón Giménez León",
+    "Eduardo Sauras Moix"
+  ],
+  "lista_4": [
+    {
+      "nombre": "Hermano de Honor",
+      "texto": "Rvdo. Felipe Cervera Vallespí"
+    },
+    {
+      "nombre": "Consiliario Perpetuo Fundador",
+      "texto": "Rvdo. Alfredo Pariente Pérez († 28 de septiembre de 2003)"
+    }
+  ],
+  "apartado_3": "¿Quieres hablar con la Junta?",
+  "texto_2": "Escribe a secretaría o pásate por la oficina, los miércoles de 18:30 a 19:30."
+}

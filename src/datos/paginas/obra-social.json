@@ -1,0 +1,49 @@
+{
+  "titulo": "Obra Social",
+  "texto": "La fe se nota en cómo cuidamos a los demás.",
+  "foto": {
+    "foto": "",
+    "autor": "",
+    "encuadre": "centro"
+  },
+  "apartado": "Ensayo Solidario",
+  "texto_2": "Una vez al año, el ensayo de la Sección de Instrumentos se abre a todos con una causa. Empezó en 2017, con más de 400 kg recogidos.",
+  "texto_3": "El próximo es el 7 de febrero de 2027, en el Parque del Agua.",
+  "apartado_2": "Qué hacemos",
+  "lista": [
+    {
+      "nombre": "Campaña de Navidad",
+      "texto": "Higiene, ropa de abrigo y limpieza para personas sin hogar, con la Fundación San Blas."
+    },
+    {
+      "nombre": "Recogida de alimentos",
+      "texto": "Con la Hermandad del Refugio y en la Gran Recogida del Banco de Alimentos."
+    },
+    {
+      "nombre": "Comedor del Refugio",
+      "texto": "Voluntarios de la cofradía ayudan a servir las comidas."
+    },
+    {
+      "nombre": "Donación de sangre",
+      "texto": "Cuatro jornadas al año, junto a otras cofradías."
+    },
+    {
+      "nombre": "Infancia",
+      "texto": "Forros polares, libros y cartas a los Reyes Magos, con YMCA."
+    },
+    {
+      "nombre": "Personas mayores",
+      "texto": "Los instrumentos y el coro visitan residencias."
+    },
+    {
+      "nombre": "No te encuentres solo",
+      "texto": "Estamos cerca de los hermanos que pasan un mal momento."
+    },
+    {
+      "nombre": "Colecta de la Fiesta Titular",
+      "texto": "Cada año se dedica a una causa distinta."
+    }
+  ],
+  "apartado_3": "¿Quieres ayudar?",
+  "texto_4": "Dona tiempo, alimentos o ropa. Escribe a secretaría o pásate por la oficina, los miércoles de 18:30 a 19:30."
+}
