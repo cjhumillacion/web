@@ -20,3 +20,8 @@ document.addEventListener('click', (e) => {
 });
 // Ningún formulario se envía solo (por ejemplo, al pulsar Intro)
 document.addEventListener('submit', (e) => e.preventDefault());
+
+// Desplegables del menú: Escape los cierra
+const ancho = document.querySelector('.menu-ancho');
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ancho?.classList.add('cerrado'); });
+for (const que of ['pointerover', 'focusin']) ancho?.addEventListener(que, () => ancho.classList.remove('cerrado'));

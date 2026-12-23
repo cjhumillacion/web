@@ -85,9 +85,9 @@ function mostrar(i, lado) {
 }
 
 // ── Páginas de lectura: el índice marca por dónde vas; en el móvil se cierra al elegir ──
-const bloques = [...document.querySelectorAll('.articulo:not(.sin-indice) .bloque[id]:not(.sigue)')];
-if (bloques.length) {
-  const enlaces = [...document.querySelectorAll('.indice a')], indice = document.querySelector('.indice');
+const bloques = [...document.querySelectorAll('.articulo .bloque[id]:not(.sigue)')];
+if (bloques.length && document.querySelector('.partes')) {
+  const enlaces = [...document.querySelectorAll('.partes a')], indice = document.querySelector('.indice');
   let actual, pendiente = false;
   const marcar = () => {
     pendiente = false;

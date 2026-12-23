@@ -2,17 +2,8 @@
 
 <header style="position: relative; background: #111111; color: #FFFFFF">
 <portada></portada>
-<div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px clamp(20px, 4cqw, 48px)">
-<nav class="menu-ancho" aria-label="Principal" style="display: flex; gap: 24px; font-size: 14px; font-weight: 500">
-<a href="/cofradia/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">La Cofradía</a>
-<a href="/titulares/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Titulares</a>
-<a href="/parroquia/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Parroquia</a>
-<a href="/semana-santa/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Semana Santa</a>
-<a href="/todo-el-ano/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Todo el año</a>
-<a href="/secciones/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Secciones</a>
-<a href="/actualidad/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Actualidad</a>
-<a href="/contacto/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Contacto</a>
-</nav>
+<div class="barra-menu" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px clamp(20px, 4cqw, 48px)">
+<menu-ancho></menu-ancho>
 <button type="button" class="solo-movil" id="boton-menu" aria-controls="menu-movil" aria-expanded="false" style="align-items: center; gap: 12px; min-height: 44px; padding: 0; background: none; border: 0; color: #FFFFFF; font: 500 14px Montserrat, Arial, sans-serif; cursor: pointer">
 <svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" stroke="#C9A227" stroke-width="1.5"><path d="M0 1h22M0 7h22M0 13h22"></path></svg>
 <span>Menú</span>
@@ -23,14 +14,4 @@
 </div>
 </div>
 
-<nav id="menu-movil" hidden class="solo-movil" aria-label="Menú móvil" style="position: relative; flex-direction: column; background: #111111; padding: 8px 20px 20px; font-size: 17px">
-<a href="/cofradia/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">La Cofradía</a>
-<a href="/titulares/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Sagrados Titulares</a>
-<a href="/parroquia/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Parroquia de San Felipe</a>
-<a href="/semana-santa/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Semana Santa</a>
-<a href="/todo-el-ano/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Todo el año</a>
-<a href="/secciones/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Secciones</a>
-<a href="/actualidad/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Actualidad</a>
-<a href="/contacto/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Contacto</a>
-<a href="/hazte-hermano/" style="color: #C9A227; text-decoration: none; padding: 12px 0">Hazte hermano</a>
-</nav>
+<menu-movil></menu-movil>

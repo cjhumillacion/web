@@ -4,6 +4,7 @@ Web pública, en pruebas: https://cjhumillacion.github.io/web/
 
 - `src/datos/`: los textos y las fichas.
 - `src/paginas/`: la plantilla de cada página.
+- `src/menu.mjs`: el menú y sus desplegables.
 - `src/cabecera.html`, `src/pie.html`: lo común a todas.
 - `src/logica/`: lo que cambia (agenda, filtros, formularios).
 - `src/publico/`: escudo, tipos de letra y fotos.
@@ -20,4 +21,4 @@ En https://app.pagescms.org, entrando con la cuenta de GitHub: noticias, agenda,
 
 Este repositorio es público: aquí no van claves, PIN ni datos de hermanos.
 
-Los textos de «Señas de identidad», «Sagrados Titulares», «Parroquia» y «Cofradía todo el año» son los de la web anterior (solo con las erratas corregidas): David Beneded Blázquez, CC BY-NC 3.0 ES. El autor se cita al final de cada página.
+Los textos de «Señas de identidad», «Sagrados Titulares», «Parroquia», «Cofradía todo el año» y «Sección de Instrumentos» son los de la web anterior (solo con las erratas corregidas): David Beneded Blázquez, CC BY-NC 3.0 ES. El autor se cita al final de cada página.

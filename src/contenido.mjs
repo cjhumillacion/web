@@ -2,6 +2,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { esc } from './motor.js';
 import { parrafos } from './noticias.js';
+import { GRUPOS } from './menu.mjs';
 
 const PUB = 'src/publico';
 const avisar = (t) => console.log(`::warning::${t}`);
@@ -69,13 +70,6 @@ export function rellenar(html, datos, autores) {
 }
 
 // ── Páginas de lectura: índice, apartados con su foto, notas y autor ──
-const GRUPOS = [
-  ['Señas de identidad', [['identidad', 'Señas de identidad y misión'], ['asociacion-publica-de-fieles', 'Asociación pública de fieles'], ['antecedentes-fundacionales', 'Antecedentes fundacionales'], ['historia', 'Historia de la Cofradía'], ['habito', 'El hábito penitencial y la medalla'], ['atributos', 'Los atributos procesionales']]],
-  ['Sagrados Titulares', [['culto-a-las-imagenes', 'El culto a las imágenes titulares'], ['jesus-de-la-humillacion', 'Jesús de la Humillación'], ['maria-santisima-de-la-amargura', 'María Santísima de la Amargura'], ['san-felipe-y-santiago-el-menor', 'San Felipe y Santiago el Menor'], ['otras-imagenes', 'Nuestras otras imágenes'], ['camareras-y-mayordomos', 'Camareras y Mayordomos']]],
-  ['Cofradía todo el año', [['fiesta-titular', 'Fiesta titular de la Cofradía'], ['corazon-del-ano-cofrade', 'Semana Santa, corazón del año cofrade'], ['procesion-del-via-crucis', 'Procesión del Vía Crucis'], ['procesion-de-la-amargura', 'Procesión de la Amargura'], ['procesion-del-santo-entierro', 'Procesión del Santo Entierro'], ['obra-social', 'La Obra Social'], ['todo-el-ano', 'Cofradía todo el año']]],
-  ['Parroquia de San Felipe', [['parroquia', 'Nuestra comunidad parroquial'], ['siglos-de-tradicion-arte-y-fe', 'Siglos de tradición, arte y fe'], ['fachada-y-exterior', 'La fachada y el exterior'], ['altar-retablo-mayor', 'El altar-retablo mayor'], ['nave-central-y-apostolado', 'La nave central y el apostolado'], ['santisimo-ecce-homo', 'El Santísimo Ecce Homo'], ['capillas-y-altares-menores', 'Las capillas y altares menores']]],
-];
-
 export function articulo(id, d, autores) {
   const lista = (d.apartados ?? []).filter((a) => a && (a.titulo || a.texto)).map((a) => ({ ...a, anio: String(a.anio ?? '').trim() }));
   const hayNotas = Boolean(String(d.notas ?? '').trim()), anios = lista.some((a) => a.anio);
@@ -95,8 +89,9 @@ export function articulo(id, d, autores) {
   const licencia = 'https://creativecommons.org/licenses/by-nc/3.0/es/';
   const creditos = parrafos(String(d.creditos ?? '')).replace(/Licencia Creative Commons Reconocimiento-NoComercial 3\.0 España/, (t) => `<a href="${licencia}" target="_blank" rel="noopener license">${t}</a>`);
   const [grupo, paginas] = GRUPOS.find(([, p]) => p.some(([s]) => s === id));
-  return `<div class="articulo${anios ? ' anios' : ''}${conIndice ? '' : ' sin-indice'}">
-${conIndice ? `<nav class="indice" aria-label="En esta página"><div class="titulo">En esta página</div><ol>${indice}</ol></nav>` : ''}
+  const vecinas = paginas.map(([s, t]) => `<li><a href="/${s}/"${s === id ? ' class="esta" aria-current="page"' : ''}>${t}</a></li>`).join('');
+  return `<div class="articulo${anios ? ' anios' : ''}">
+<aside class="indice">${conIndice ? `<nav aria-label="En esta página"><div class="titulo">En esta página</div><ol class="partes">${indice}</ol></nav>` : ''}<nav aria-label="${grupo}"><div class="titulo">${grupo}</div><ol class="vecinas">${vecinas}</ol></nav></aside>
 <div class="prosa">
 ${conIndice ? `<details class="indice-movil"><summary>En esta página</summary><ol>${indice}</ol></details>` : ''}
 <section class="bloque entrada">${figura(d.foto)}${parrafos(String(d.texto ?? ''), hayNotas)}</section>

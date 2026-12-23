@@ -4,6 +4,8 @@ import { readFileSync as leer, writeFileSync as escribir, mkdirSync, rmSync, cpS
 import { esc } from './src/motor.js';
 import { imagen, rellenar, portada, tira, articulo } from './src/contenido.mjs';
 import { ficha, parrafos } from './src/noticias.js';
+import { menuAncho, menuMovil } from './src/menu.mjs';
+import { createHash } from 'node:crypto';
 
 // Lee las fichas que se rellenan en el editor (src/datos). Una ficha mal rellenada se salta y se avisa: no tumba la web.
 function fichas(carpeta, tipos) {
@@ -76,6 +78,8 @@ const PAGINAS = {
   'obra-social': ['Obra Social', 'La Obra Social de la cofradía y cómo ayudar.'],
   'secciones': ['Secciones', 'Las cinco secciones de la cofradía.'],
   'instrumentos': ['Sección de Instrumentos', 'La Sección de Instrumentos y cómo entrar a tocar.'],
+  'instrumentos-tradicionales': ['Los instrumentos tradicionales', 'El tambor, el timbal, el bombo y la corneta en la Semana Santa de Zaragoza.'],
+  'marchas-procesionales': ['Las marchas procesionales', 'Las marchas que toca la Sección de Instrumentos y su historia.'],
   'hermanas-de-mantilla': ['Hermanas de Mantilla', 'La sección de Hermanas de Mantilla.'],
   'seccion-infantil': ['Sección Infantil', 'La sección de los más pequeños.'],
   'velas': ['Velas', 'La sección de Velas.'],
@@ -139,7 +143,7 @@ async function pagina(id, ruta, titulo, descripcion, noticia) {
     const on = (evento) => `${evento}:${n++}`;
     contenido = partes.map((c) => `<x-vista>${new Function(`return ${c}`)()(valores, on, esc)}</x-vista>`).join('</header>');
     escribir(`${SALIDA}vistas/${id}.js`, `// Generado por construir.mjs: no editar\nexport default [\n${partes.join(',\n')}\n];\n`);
-    guion = `<script type="module">import { arrancar } from '${base}motor.js'; import Clase from '${base}logica/${id}.js'; import vistas from '${base}vistas/${id}.js'; arrancar(Clase, vistas);</script>\n`;
+    guion = `<script type="module">import { arrancar } from '${base}motor.js?v=@@VERSION@@'; import Clase from '${base}logica/${id}.js?v=@@VERSION@@'; import vistas from '${base}vistas/${id}.js?v=@@VERSION@@'; arrancar(Clase, vistas);</script>\n`;
   }
   const nombre = inicio ? titulo : `${titulo} · Cofradía Jesús de la Humillación`;
   const html = `<!doctype html>
@@ -150,15 +154,15 @@ async function pagina(id, ruta, titulo, descripcion, noticia) {
 <title>${esc(nombre)}</title>
 <meta name="description" content="${esc(descripcion)}">
 ${PRUEBAS ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${base}escudo.png">
-<link rel="stylesheet" href="${base}estilos.css">
+<link rel="stylesheet" href="${base}estilos.css?v=@@VERSION@@">
 </head>
 <body>
-${PRUEBAS ? '<div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>\n' : ''}${relativos(src(inicio ? 'cabecera-inicio.html' : 'cabecera.html').replace('<portada></portada>', () => portada(datos('inicio'), AUTORES)))}
+${PRUEBAS ? '<div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>\n' : ''}${relativos(src(inicio ? 'cabecera-inicio.html' : 'cabecera.html').replace('<portada></portada>', () => portada(datos('inicio'), AUTORES)).replace('<menu-ancho></menu-ancho>', () => menuAncho(`/${ruta}`, inicio)).replace('<menu-movil></menu-movil>', () => menuMovil(`/${ruta}`, inicio)))}
 ${contenido}
 ${relativos(rellenar(src('pie.html'), datos('pie'), AUTORES))}
 <div id="aviso" role="status" hidden></div>
-<script src="${base}comun.js" defer></script>
-<script src="${base}efectos.js" defer></script>
+<script src="${base}comun.js?v=@@VERSION@@" defer></script>
+<script src="${base}efectos.js?v=@@VERSION@@" defer></script>
 ${guion}</body>
 </html>
 `;
@@ -168,4 +172,11 @@ ${guion}</body>
 }
 for (const [id, [titulo, descripcion]] of Object.entries(PAGINAS)) await pagina(id, id === 'inicio' ? '' : id + '/', titulo, descripcion);
 for (const n of NOTICIAS) await pagina('noticia', `noticia/${n.clave}/`, n.titulo, n.resumen, n);
+// Número de versión en estilos y programas: cambia solo cuando cambian ellos. Sin él, el navegador
+// guarda los viejos unos minutos y la página nueva se ve descolocada.
+const todos = readdirSync(SALIDA, { recursive: true }).map((f) => SALIDA + f).sort();
+const programas = todos.filter((f) => /\.(css|js)$/.test(f));
+const version = createHash('sha1').update(programas.map((f) => leer(f, 'utf8')).join('')).digest('hex').slice(0, 8);
+for (const f of programas.filter((f) => f.endsWith('.js'))) escribir(f, leer(f, 'utf8').replace(/(from '\.[^']+\.js)'/g, `$1?v=${version}'`));
+for (const f of todos.filter((f) => f.endsWith('.html'))) escribir(f, leer(f, 'utf8').replaceAll('@@VERSION@@', version));
 console.log(`${Object.keys(PAGINAS).length} páginas y ${NOTICIAS.length} noticias en ${SALIDA}`);
