@@ -2,6 +2,7 @@
 // Uso: node construir.mjs   (no necesita instalar nada)
 import { readFileSync as leer, writeFileSync as escribir, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { esc } from './src/motor.js';
+import { FOTOS, OTRAS } from './src/fotos.js';
 
 const PRUEBAS = true; // al estrenar: false (quita la franja dorada y deja que Google muestre la web)
 
@@ -59,10 +60,19 @@ function compilar(html) {
   return `(v, on, esc) => \`${codigo}\``;
 }
 
+// <foto id="…" ratio="4 / 3" pos="50% 30%" redonda></foto>: pone la imagen con el nombre de su autor encima
+function fotos(html) {
+  return html.replace(/<foto id="([^"]+)" ratio="([^"]+)" pos="([^"]+)"( redonda)?><\/foto>/g, (_, id, ratio, pos, redonda) => {
+    const f = [...FOTOS, ...OTRAS].find((x) => x.id === id);
+    if (!f) throw new Error('No existe la foto ' + id);
+    return `<div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: ${ratio}${redonda ? '; border-radius: 8px' : ''}"><img src="/fotos/${id}-700.webp" srcset="/fotos/${id}-700.webp 700w, /fotos/${id}-1500.webp 1500w" sizes="(max-width: 700px) 100vw, 560px" alt="${esc(f.texto)}" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: ${pos}"><span class="credito">Foto: ${esc(f.autor)}</span></div>`;
+  });
+}
+
 const SALIDA = 'docs/', src = (f) => leer('src/' + f, 'utf8');
 rmSync(SALIDA, { recursive: true, force: true });
 cpSync('src/publico', SALIDA, { recursive: true });
-for (const f of ['estilos.css', 'motor.js', 'comun.js']) cpSync('src/' + f, SALIDA + f);
+for (const f of ['estilos.css', 'motor.js', 'comun.js', 'fotos.js']) cpSync('src/' + f, SALIDA + f);
 if (existsSync('src/logica')) cpSync('src/logica', SALIDA + 'logica', { recursive: true });
 escribir(SALIDA + '.nojekyll', '');
 mkdirSync(SALIDA + 'vistas');
@@ -70,8 +80,8 @@ mkdirSync(SALIDA + 'vistas');
 for (const [id, [titulo, descripcion]] of Object.entries(PAGINAS)) {
   const inicio = id === 'inicio', base = inicio ? './' : '../';
   // Los enlaces se escriben como /pagina/ y aquí pasan a relativos: valen en /web y en el dominio final
-  const relativos = (t) => t.replace(/(href|src)="\/(?!\/)/g, `$1="${base}`);
-  let contenido = relativos(src(`paginas/${id}.html`)), guion = '';
+  const relativos = (t) => t.replace(/(href|src|srcset)="\/(?!\/)/g, `$1="${base}`).replace(/, \/fotos\//g, `, ${base}fotos/`);
+  let contenido = relativos(fotos(src(`paginas/${id}.html`))), guion = '';
   if (existsSync(`src/logica/${id}.js`)) {
     const { default: Clase } = await import(`./src/logica/${id}.js`);
     const partes = contenido.split('</header>').map(compilar);
