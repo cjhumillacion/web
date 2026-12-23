@@ -8,17 +8,11 @@ export default class extends Pagina {
   }
   renderVals() {
     const { filtro } = this.state;
-    const NOMBRES = { via: 'Vía Crucis', amargura: 'La Amargura', entierro: 'Santo Entierro', actos: 'Otros actos' };
     const visibles = FOTOS.filter((f) => filtro === 'todo' || f.acto === filtro);
-    // Un grupo por año, del más reciente al más antiguo
-    const anios = [...new Set(visibles.map((f) => f.anio))].sort((a, b) => b - a);
     return {
-      grupos: anios.map((anio) => ({
-        anio,
-        fotos: visibles.filter((f) => f.anio === anio).map((f) => ({
-          ...f, caja: `margin: 0; flex: ${f.forma} 1 clamp(130px, ${Math.round(f.forma * 25)}cqw, ${Math.round(f.forma * 270)}px); min-width: 0`,
-          nombre: NOMBRES[f.acto], mini: `../fotos/${f.id}-700.webp`, grande: `../fotos/${f.id}-1500.webp`
-        }))
+      fotos: visibles.map((f) => ({
+        ...f, mini: `../fotos/${f.id}-700.webp`, grande: `../fotos/${f.id}-1500.webp`,
+        caja: `margin: 0; flex: ${f.forma} 1 clamp(130px, ${Math.round(f.forma * 25)}cqw, ${Math.round(f.forma * 270)}px); min-width: 0`
       })),
       filtros: [['todo', 'Todo'], ['via', 'Vía Crucis'], ['amargura', 'La Amargura'], ['entierro', 'Santo Entierro'], ['actos', 'Actos']].map(([id, texto]) => ({
         texto, activo: filtro === id, elegir: () => this.setState({ filtro: id }),
