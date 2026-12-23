@@ -1,0 +1,24 @@
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(fuentes/montserrat-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(fuentes/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fuentes/montserrat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(fuentes/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:swap;src:url(fuentes/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+body{margin:0;background:#111111}
+a{color:#111111}a:hover{color:#7A6536}
+:focus-visible{outline:2px solid #C9A227;outline-offset:2px}
+.cjh{container-type:inline-size}
+.cjh h1,.cjh h2,.cjh h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
+.solo-movil{display:none}
+@container (max-width:1000px){
+.menu-ancho{display:none!important}
+.solo-movil{display:flex}
+}
+@container (max-width:560px){
+.acceso-ancho,.texto-chat{display:none!important}
+.fila-acto{grid-template-columns:64px 1fr!important}
+.fila-acto .tipo{display:none}
+}
+[hidden]{display:none!important}
+x-vista,x-si{display:contents}
+.pruebas{background:#C9A227;color:#111111;text-align:center;padding:8px 16px;font:500 14px/1.4 Montserrat,Arial,sans-serif}
+#aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;padding:12px 18px;border-radius:6px;background:#111111;color:#FFFFFF;border:1px solid #C9A227;font:500 14px/1.45 Montserrat,Arial,sans-serif;z-index:9}

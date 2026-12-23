@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazte hermano · Cofradía Jesús de la Humillación</title>
+<meta name="description" content="Cómo entrar en la cofradía y solicitud de ingreso.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../escudo.png">
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<div class="pruebas">Web en pruebas. Los textos y las fotos no son definitivos.</div>
+<div class="cjh" style="position: relative; background: #F5F1E8; color: #111111; font-family: Montserrat, Arial, sans-serif; font-size: 16px; line-height: 1.65">
+
+<header style="position: relative; background: #111111; color: #FFFFFF">
+<div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px clamp(20px, 4cqw, 48px)">
+<nav class="menu-ancho" aria-label="Principal" style="display: flex; gap: 24px; font-size: 14px; font-weight: 500">
+<a href="../" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Inicio</a>
+<a href="../cofradia/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">La Cofradía</a>
+<a href="../titulares/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Titulares</a>
+<a href="../parroquia/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Parroquia</a>
+<a href="../semana-santa/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Semana Santa</a>
+<a href="../secciones/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Secciones</a>
+<a href="../actualidad/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Actualidad</a>
+<a href="../contacto/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Contacto</a>
+</nav>
+<button type="button" class="solo-movil" id="boton-menu" aria-controls="menu-movil" aria-expanded="false" style="align-items: center; gap: 12px; min-height: 44px; padding: 0; background: none; border: 0; color: #FFFFFF; font: 500 14px Montserrat, Arial, sans-serif; cursor: pointer">
+<svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" stroke="#C9A227" stroke-width="1.5"><path d="M0 1h22M0 7h22M0 13h22"></path></svg>
+<span>Menú</span>
+</button>
+<div style="display: flex; gap: 12px; font-size: 14px; font-weight: 500">
+<a class="acceso-ancho" href="../hazte-hermano/" style="color: #FFFFFF; text-decoration: none; padding: 10px 18px; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; white-space: nowrap">Hazte hermano</a>
+<a href="../mi-cofradia/" style="color: #111111; background: #C9A227; text-decoration: none; padding: 11px 18px; border-radius: 4px; white-space: nowrap">Mi Cofradía</a>
+</div>
+</div>
+
+<nav id="menu-movil" hidden class="solo-movil" aria-label="Menú móvil" style="position: relative; flex-direction: column; background: #111111; padding: 8px 20px 20px; font-size: 17px">
+<a href="../" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Inicio</a>
+<a href="../cofradia/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">La Cofradía</a>
+<a href="../titulares/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Sagrados Titulares</a>
+<a href="../parroquia/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Parroquia de San Felipe</a>
+<a href="../semana-santa/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Semana Santa y actos</a>
+<a href="../secciones/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Secciones</a>
+<a href="../actualidad/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Actualidad</a>
+<a href="../contacto/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; border-bottom: 1px solid #3A352B">Contacto</a>
+<a href="../hazte-hermano/" style="color: #C9A227; text-decoration: none; padding: 12px 0">Hazte hermano</a>
+</nav>
+
+<x-vista><div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; padding: clamp(24px, 3cqw, 40px) 24px clamp(48px, 6cqw, 80px)">
+<img src="../escudo.png" alt="Escudo de la cofradía" style="height: 96px; width: auto">
+<h1 style="font-size: clamp(38px, 5cqw, 60px); line-height: 1.08">Hazte hermano</h1>
+<div style="width: 72px; height: 1px; background: #C9A227"></div>
+<p style="margin: 0; font-size: 17px; max-width: 36em; color: #F5F1E8; text-wrap: balance">Puede entrar en la cofradía cualquier persona católica y bautizada, de cualquier edad. La solicitud se rellena aquí y la recibe secretaría.</p>
+<a href="#solicitud" style="color: #111111; background: #C9A227; text-decoration: none; font-weight: 500; padding: 13px 24px; border-radius: 4px">Ir a la solicitud</a>
+</div>
+</x-vista></header><x-vista>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: clamp(56px, 7cqw, 88px) 24px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="font-size: 42px; line-height: 1.12">Cómo funciona</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 32px">
+<li style="border-top: 1px solid #C9A227; padding-top: 18px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.15; font-variant-numeric: lining-nums">1. Solicitud</div><p style="margin: 8px 0 0; color: #6B6252; font-size: 15px">Rellena el formulario y adjunta los documentos. Llega directamente a secretaría.</p></li>
+<li style="border-top: 1px solid #C9A227; padding-top: 18px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.15; font-variant-numeric: lining-nums">2. Respuesta y firma</div><p style="margin: 8px 0 0; color: #6B6252; font-size: 15px">Secretaría te escribe con las cuotas y firmas la ficha en la oficina, un miércoles de 18:30 a 19:30.</p></li>
+<li style="border-top: 1px solid #C9A227; padding-top: 18px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.15; font-variant-numeric: lining-nums">3. Aprobación</div><p style="margin: 8px 0 0; color: #6B6252; font-size: 15px">La Junta de Gobierno la estudia en su siguiente reunión y el Capítulo General toma el acuerdo definitivo.</p></li>
+<li style="border-top: 1px solid #C9A227; padding-top: 18px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.15; font-variant-numeric: lining-nums">4. Bienvenida</div><p style="margin: 8px 0 0; color: #6B6252; font-size: 15px">Recibes tu número y entras como aspirante. Tras un año, como mínimo, puedes pasar a hermano numerario.</p></li>
+</ol>
+</section>
+
+<section style="background: #FAF8F5; border-top: 1px solid #DDD2B8; border-bottom: 1px solid #DDD2B8">
+<div style="max-width: 1120px; margin: 0 auto; padding: clamp(56px, 7cqw, 88px) 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px 72px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-size: 42px; line-height: 1.12">Qué necesitas</h2>
+<p style="margin: 0; color: #6B6252; max-width: 28em">Ten a mano estos documentos antes de empezar. También puedes descargar la ficha, rellenarla a mano y llevarla a la oficina.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #C9A227">
+<li style="padding: 16px 0; border-bottom: 1px solid #DDD2B8">Copia del DNI del nuevo hermano</li>
+<li style="padding: 16px 0; border-bottom: 1px solid #DDD2B8">Copia del DNI de quien paga la cuota, si es otra persona</li>
+<li style="padding: 16px 0; border-bottom: 1px solid #DDD2B8">Partida de bautismo reciente o declaración jurada</li>
+<li style="padding: 16px 0; border-bottom: 1px solid #DDD2B8">Número de cuenta (IBAN) para domiciliar la cuota</li>
+<li style="padding: 16px 0; border-bottom: 1px solid #DDD2B8">Si es menor de edad, los datos y la firma de su padre, madre o tutor</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 500"><a href="#" style="padding: 10px 0; text-underline-offset: 6px; text-decoration-color: #C9A227">Ficha en papel (PDF)</a><a href="#" style="padding: 10px 0; text-underline-offset: 6px; text-decoration-color: #C9A227">Estatutos y Reglamento (PDF)</a></div>
+</div>
+</div>
+</section>
+
+<section id="solicitud" style="max-width: 760px; margin: 0 auto; padding: clamp(56px, 7cqw, 88px) 24px; display: flex; flex-direction: column; gap: 32px">
+<div><h2 style="font-size: 42px; line-height: 1.12">Solicitud de ingreso</h2>
+<p style="margin: 12px 0 0; color: #6B6252">Los campos son obligatorios salvo los marcados como opcionales.</p></div>
+<p style="margin: 0; padding: 14px 18px; border-left: 3px solid #C9A227; background: #FFFFFF; font-weight: 500">Esta web está en pruebas. No escribas datos reales: el formulario todavía no envía ni guarda nada.</p>
+<form style="display: flex; flex-direction: column; gap: 40px">
+<fieldset style="border: 0; border-top: 1px solid #C9A227; margin: 0; padding: 24px 0 0; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.2; padding: 0 14px 0 0">Datos del nuevo hermano</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 24px; align-items: end"><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="nombre" style="font-size: 14px; font-weight: 500; line-height: 1.45">Nombre</label><input id="nombre" type="text" autocomplete="off" required data-on="input:0" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="apellidos" style="font-size: 14px; font-weight: 500; line-height: 1.45">Apellidos</label><input id="apellidos" type="text" autocomplete="off" required data-on="input:1" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="dni" style="font-size: 14px; font-weight: 500; line-height: 1.45">DNI o NIE</label><input id="dni" type="text" autocomplete="off" required data-on="input:2" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="nacimiento" style="font-size: 14px; font-weight: 500; line-height: 1.45">Fecha de nacimiento</label><input id="nacimiento" type="date" autocomplete="off" required data-on="input:3" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="domicilio" style="font-size: 14px; font-weight: 500; line-height: 1.45">Domicilio</label><input id="domicilio" type="text" autocomplete="off" required data-on="input:4" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="cp" style="font-size: 14px; font-weight: 500; line-height: 1.45">Código postal</label><input id="cp" type="text" autocomplete="off" required data-on="input:5" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="localidad" style="font-size: 14px; font-weight: 500; line-height: 1.45">Localidad</label><input id="localidad" type="text" autocomplete="off" required data-on="input:6" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="provincia" style="font-size: 14px; font-weight: 500; line-height: 1.45">Provincia</label><input id="provincia" type="text" autocomplete="off" required data-on="input:7" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="movil" style="font-size: 14px; font-weight: 500; line-height: 1.45">Teléfono móvil</label><input id="movil" type="tel" autocomplete="off" required data-on="input:8" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="fijo" style="font-size: 14px; font-weight: 500; line-height: 1.45">Teléfono fijo (opcional)</label><input id="fijo" type="tel" autocomplete="off" data-on="input:9" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="correo" style="font-size: 14px; font-weight: 500; line-height: 1.45">Correo electrónico</label><input id="correo" type="email" autocomplete="off" required data-on="input:10" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="profesion" style="font-size: 14px; font-weight: 500; line-height: 1.45">Profesión (opcional)</label><input id="profesion" type="text" autocomplete="off" data-on="input:11" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="nacionalidad" style="font-size: 14px; font-weight: 500; line-height: 1.45">Nacionalidad</label><input id="nacionalidad" type="text" autocomplete="off" required data-on="input:12" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="lugar" style="font-size: 14px; font-weight: 500; line-height: 1.45">Lugar de nacimiento</label><input id="lugar" type="text" autocomplete="off" required data-on="input:13" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="padre" style="font-size: 14px; font-weight: 500; line-height: 1.45">Nombre del padre</label><input id="padre" type="text" autocomplete="off" required data-on="input:14" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="madre" style="font-size: 14px; font-weight: 500; line-height: 1.45">Nombre de la madre</label><input id="madre" type="text" autocomplete="off" required data-on="input:15" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div></div>
+</fieldset>
+
+<x-si></x-si>
+
+<fieldset style="border: 0; border-top: 1px solid #C9A227; margin: 0; padding: 24px 0 0; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.2; padding: 0 14px 0 0">Tu relación con la cofradía</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 24px; align-items: end"><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="parroquia" style="font-size: 14px; font-weight: 500; line-height: 1.45">Parroquia de bautismo</label><input id="parroquia" type="text" required style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="locbaut" style="font-size: 14px; font-weight: 500; line-height: 1.45">Localidad y provincia de la parroquia</label><input id="locbaut" type="text" required style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="presentado" style="font-size: 14px; font-weight: 500; line-height: 1.45">Hermano que te presenta (opcional)</label><input id="presentado" type="text" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="otra" style="font-size: 14px; font-weight: 500; line-height: 1.45">Otras cofradías de Zaragoza (opcional)</label><input id="otra" type="text" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div></div>
+<fieldset style="border: 0; margin: 0; padding: 0"><legend style="font-size: 14px; font-weight: 500; line-height: 1.45; padding: 0">¿Quieres ser hermano de hábito?</legend><div style="display: flex; gap: 28px"><label style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer"><input type="radio" name="habito" value="si" required style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A6536">Sí</label><label style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer"><input type="radio" name="habito" value="no" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A6536">No</label></div></fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0"><legend style="font-size: 14px; font-weight: 500; line-height: 1.45; padding: 0">¿Quieres tocar en la Sección de Instrumentos?</legend><div style="display: flex; flex-direction: column"><label style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer"><input type="radio" name="instrumento" value="no" checked data-on="change:16" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A6536">No</label><label style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer"><input type="radio" name="instrumento" value="propio" data-on="change:17" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A6536">Sí, con mi propio instrumento</label><label style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer"><input type="radio" name="instrumento" value="alquiler" data-on="change:18" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A6536">Sí, con un instrumento alquilado a la cofradía</label></div></fieldset>
+</fieldset>
+
+<fieldset style="border: 0; border-top: 1px solid #C9A227; margin: 0; padding: 24px 0 0; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.2; padding: 0 14px 0 0">Domiciliación de la cuota</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 24px; align-items: end"><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="titular" style="font-size: 14px; font-weight: 500; line-height: 1.45">Titular de la cuenta</label><input id="titular" type="text" required data-on="input:19" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="titulardni" style="font-size: 14px; font-weight: 500; line-height: 1.45">DNI o NIE del titular</label><input id="titulardni" type="text" required data-on="input:20" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="iban" style="font-size: 14px; font-weight: 500; line-height: 1.45">IBAN</label><input id="iban" type="text" required data-on="input:21" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="titulardir" style="font-size: 14px; font-weight: 500; line-height: 1.45">Dirección del titular, si es distinta (opcional)</label><input id="titulardir" type="text" data-on="input:22" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 16px Montserrat, Arial, sans-serif; color: #111111"></div></div>
+<p style="margin: 0; font-size: 14px; color: #6B6252">Secretaría te enviará el importe por correo y no se cobra nada hasta que firmes la domiciliación (SEPA). Puedes pedir la devolución a tu banco durante las ocho semanas siguientes al cargo.</p>
+</fieldset>
+
+<fieldset style="border: 0; border-top: 1px solid #C9A227; margin: 0; padding: 24px 0 0; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.2; padding: 0 14px 0 0">Documentos</legend>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="docdni" style="font-size: 14px; font-weight: 500; line-height: 1.45">DNI del nuevo hermano</label><input id="docdni" type="file" accept="image/*,.pdf" required style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px dashed #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 14px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="docpago" style="font-size: 14px; font-weight: 500; line-height: 1.45">DNI de quien paga, si es otra persona (opcional)</label><input id="docpago" type="file" accept="image/*,.pdf" style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px dashed #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 14px Montserrat, Arial, sans-serif; color: #111111"></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="docbaut" style="font-size: 14px; font-weight: 500; line-height: 1.45">Partida de bautismo</label><input id="docbaut" type="file" accept="image/*,.pdf" required style="box-sizing: border-box; width: 100%; padding: 12px; border: 1px dashed #8A7440; border-radius: 4px; background: #FFFFFF; font: 400 14px Montserrat, Arial, sans-serif; color: #111111"></div>
+<label style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer"><input type="checkbox" data-on="change:23" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A6536"><span>No tengo la partida: declaro bajo juramento o promesa que el nuevo hermano está bautizado en la parroquia indicada.</span></label>
+</fieldset>
+
+<fieldset style="border: 0; border-top: 1px solid #C9A227; margin: 0; padding: 24px 0 0; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.2; padding: 0 14px 0 0">Consentimientos</legend>
+<label style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer"><input type="checkbox" required style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A6536"><span>He leído la <a href="../aviso-legal/">información de protección de datos</a> y autorizo el tratamiento de mis datos para gestionar mi pertenencia a la cofradía.</span></label>
+<label style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer"><input type="checkbox" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A6536"><span>Autorizo la publicación de imágenes mías en las actividades de la cofradía. Opcional.</span></label>
+<label style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; font-size: 15px; line-height: 1.6; cursor: pointer"><input type="checkbox" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #7A6536"><span>Quiero recibir avisos de la cofradía en mi móvil. Opcional.</span></label>
+</fieldset>
+
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<button type="button" data-on="click:24" style="min-height: 50px; padding: 0 28px; background: #C9A227; color: #111111; border: 0; border-radius: 4px; font: 500 16px Montserrat, Arial, sans-serif; cursor: pointer">Enviar a secretaría</button>
+<p role="status" style="margin: 0; color: #6B6252">¿Dudas? Escribe a secretaria@jesusdelahumillacion.org.</p>
+</div>
+</form>
+</section>
+</x-vista>
+<footer style="background: #111111; color: #DDD2B8; font-size: 15px">
+<div style="max-width: 1120px; margin: 0 auto; padding: 64px 24px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="font-size: 24px; color: #FFFFFF">Oficina</h3>
+<span>C/ Miguel Molino 3, bajo<br>50003 Zaragoza</span>
+<span>Miércoles de 18:30 a 19:30. Cerrado festivos, julio y agosto.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="font-size: 24px; color: #FFFFFF">Escríbenos</h3>
+<a href="mailto:secretaria@jesusdelahumillacion.org" style="color: #DDD2B8; overflow-wrap: anywhere">secretaria@jesusdelahumillacion.org</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="font-size: 24px; color: #FFFFFF">Síguenos</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="#" style="color: #DDD2B8">WhatsApp</a><a href="#" style="color: #DDD2B8">Instagram</a><a href="#" style="color: #DDD2B8">Facebook</a><a href="#" style="color: #DDD2B8">X</a><a href="#" style="color: #DDD2B8">YouTube</a></div>
+</div>
+<div style="grid-column: 1 / -1; border-top: 1px solid #4A4436; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px"><a href="#" style="color: #DDD2B8">Archidiócesis de Zaragoza</a><a href="#" style="color: #DDD2B8">Junta Coordinadora de Cofradías</a><a href="../aviso-legal/" style="color: #DDD2B8">Aviso legal</a><a href="../aviso-legal/" style="color: #DDD2B8">Privacidad</a><a href="../aviso-legal/" style="color: #DDD2B8">Cookies</a><span style="flex-basis: 100%">Textos adaptados de David Beneded Blázquez, CC BY-NC 3.0 ES.</span></div>
+</div>
+</footer>
+
+<div style="position: sticky; bottom: 20px; height: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding-right: 20px">
+<button type="button" id="boton-dudas" aria-label="¿Tienes dudas? Abrir el asistente" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 48px; min-height: 48px; padding: 0 12px; background: #FFFFFF; color: #111111; border: 1px solid #C9A227; border-radius: 24px; font: 500 14px Montserrat, Arial, sans-serif; cursor: pointer; margin-bottom: 20px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#7A6536" stroke-width="1.5" stroke-linejoin="round"><path d="M3 3.5h14v10H9l-4 3.5v-3.5H3z"></path></svg><span class="texto-chat">¿Tienes dudas?</span></button>
+</div>
+</div>
+
+<div id="aviso" role="status" hidden></div>
+<script src="../comun.js" defer></script>
+<script type="module">import { arrancar } from '../motor.js'; import Clase from '../logica/hazte-hermano.js'; import vistas from '../vistas/hazte-hermano.js'; arrancar(Clase, vistas);</script>
+</body>
+</html>
