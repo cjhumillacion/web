@@ -1,6 +1,5 @@
 {
   "titulo": "Semana Santa",
-  "texto": "Tres procesiones y muchos días de oración, del Domingo de Ramos a la Vigilia Pascual.",
   "foto": {
     "foto": "/fotos/sergio-funes-006-1500.webp",
     "autor": "Sergio Funes",
@@ -8,7 +7,7 @@
   },
   "apartado": "Procesión del Vía Crucis",
   "texto_2": "Domingo de Ramos, 21 de marzo de 2027",
-  "texto_3": "Nuestra primera salida. Con Jesús de la Humillación recorremos el camino hasta la Cruz, rezando las catorce estaciones por las calles.",
+  "texto_3": "A las siete de la tarde del Domingo de Ramos se inicia nuestra primera salida procesional durante la Semana Santa en la que, portando el paso titular de “Jesús de la Humillación”, rememoramos el camino que siguió Cristo hasta su muerte en la Cruz a través de la predicación y rezo de las catorce estaciones que componen el Vía Crucis, ese ejercicio piadoso tan potenciado por las órdenes franciscanas, y por lo tanto, enraizado directamente con la propia génesis de las procesiones.",
   "lista": [
     {
       "nombre": "Salida",
@@ -48,21 +47,6 @@
     "autor": "",
     "encuadre": "centro"
   },
-  "apartado_3": "Momentos para no perderse",
-  "lista_3": [
-    {
-      "nombre": "La saeta de Fuenclara",
-      "texto": "Se canta al paso, recién empezada la procesión."
-    },
-    {
-      "nombre": "Las estaciones",
-      "texto": "En cada una nos detenemos a rezar y a escuchar la predicación."
-    },
-    {
-      "nombre": "Plaza del Pilar",
-      "texto": "El paso, delante de la Basílica."
-    }
-  ],
   "foto_2": {
     "foto": "/fotos/jorge-carbo-003-1500.webp",
     "autor": "Jorge Carbó",
@@ -70,7 +54,7 @@
   },
   "apartado_4": "Procesión de la Amargura",
   "texto_5": "Miércoles Santo, 24 de marzo de 2027",
-  "texto_6": "La noche de María Santísima de la Amargura. Antes de salir rezamos juntos dentro de la parroquia.",
+  "texto_6": "A las nueve y media de la noche del Miércoles Santo se inicia desde nuestra Parroquia la segunda de nuestras salidas procesionales en la que portamos a nuestra Cotitular mariana, puesto que es la procesión que lleva su nombre, la “Procesión de María Santísima de la Amargura”. Procesión muy asentada ya en el panorama cofrade zaragozano pero que es fruto de una evolución continuada desde incluso antes de nuestra fundación.",
   "lista_4": [
     {
       "nombre": "Salida",
@@ -113,21 +97,6 @@
     "autor": "",
     "encuadre": "centro"
   },
-  "apartado_6": "Momentos para no perderse",
-  "lista_6": [
-    {
-      "nombre": "El Acto de la Amargura",
-      "texto": "En la plaza de San Roque, a los pies de la Mantería."
-    },
-    {
-      "nombre": "Las jotas",
-      "texto": "Cada parada de oración termina con una jota."
-    },
-    {
-      "nombre": "La salida y la entrada",
-      "texto": "La Virgen, en la puerta de San Felipe."
-    }
-  ],
   "foto_3": {
     "foto": "/fotos/alberto-olmo-006-1500.webp",
     "autor": "Alberto Olmo",
@@ -135,7 +104,7 @@
   },
   "apartado_7": "Procesión del Santo Entierro",
   "texto_8": "Viernes Santo, 26 de marzo de 2027",
-  "texto_9": "Todas las cofradías de Zaragoza acompañan al Santo Cristo de la Cama. Nosotros vamos con nuestros dos pasos, detrás de la cofradía del Ecce Homo.",
+  "texto_9": "Finalmente, en la tarde del Viernes Santo y tras la celebración en nuestra Parroquia de los Santos Oficios, la Cofradía inicia su salida procesional para su incorporación a la “Procesión del Santo Entierro” organizada por la Muy Ilustre, Antiquísima y Real Hermandad de la Preciosísima Sangre de Nuestro Señor Jesucristo y Madre de Dios de Misericordia.",
   "lista_7": [
     {
       "nombre": "Salida",
@@ -143,7 +112,7 @@
     },
     {
       "nombre": "Organiza",
-      "texto": "Hermandad de la Sangre de Cristo, desde 1617"
+      "texto": "Hermandad de la Sangre de Cristo"
     }
   ],
   "apartado_8": "Recorrido",
@@ -154,43 +123,6 @@
     "autor": "",
     "encuadre": "centro"
   },
-  "apartado_9": "Momentos para no perderse",
-  "lista_8": [
-    {
-      "nombre": "Nuestros dos pasos, juntos",
-      "texto": "Jesús de la Humillación y la Amargura salen el mismo día."
-    },
-    {
-      "nombre": "El Cristo de la Cama",
-      "texto": "El centro de la procesión, salvado en 1809 durante los Sitios."
-    },
-    {
-      "nombre": "La Pasión en orden",
-      "texto": "Las cofradías desfilan siguiendo el relato del Evangelio."
-    }
-  ],
-  "apartado_10": "Día a día",
-  "texto_12": "La Semana Santa no son solo las procesiones. Estos son los demás momentos en los que nos reunimos.",
-  "lista_9": [
-    {
-      "nombre": "Domingo de Ramos",
-      "texto": "Misa y bendición de ramos. Por la tarde, el Vía Crucis."
-    },
-    {
-      "nombre": "Miércoles Santo",
-      "texto": "Por la noche, la Amargura."
-    },
-    {
-      "nombre": "Jueves Santo",
-      "texto": "Santos Oficios y turnos de Guardia de Honor."
-    },
-    {
-      "nombre": "Viernes Santo",
-      "texto": "Guardia de Honor por la mañana. Por la tarde, los Santos Oficios y el Santo Entierro."
-    },
-    {
-      "nombre": "Sábado Santo",
-      "texto": "Jornada ante el Sepulcro y, por la noche, la Vigilia Pascual."
-    }
-  ]
+  "apartado_10": "La Semana Santa, corazón del año cofrade",
+  "texto_12": "La Semana Santa es el centro y núcleo del año litúrgico y, por ende, también de todo el curso cofrade. La conmemoración de la Pasión, Muerte y Resurrección de Jesús nos sitúa en el misterio nuclear de nuestra fe y, por ello, desde los primeros tiempos del cristianismo ha contado con especiales celebraciones tanto litúrgicas, en un principio, como, posteriormente, piadosas, que han sido especialmente queridas y sentidas por el pueblo.\n\nPocas palabras hacen falta para ponderar la importancia de este ciclo litúrgico: de la entrañable procesión de Ramos y la Misa de la Entrada de Jesús en Jerusalén, al fervor sacramental de la Misa «In Coena Domini» del Jueves Santo, a la sobriedad de la acción litúrgica del Viernes Santo, a la alegría final de la Resurrección que celebramos en la Vigilia Pascual y en la mañana del Domingo de Pascua."
 }

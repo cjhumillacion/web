@@ -72,6 +72,7 @@ export function rellenar(html, datos, autores) {
 const GRUPOS = [
   ['Señas de identidad', [['identidad', 'Señas de identidad y misión'], ['asociacion-publica-de-fieles', 'Asociación pública de fieles'], ['antecedentes-fundacionales', 'Antecedentes fundacionales'], ['historia', 'Historia de la Cofradía'], ['habito', 'El hábito penitencial y la medalla'], ['atributos', 'Los atributos procesionales']]],
   ['Sagrados Titulares', [['culto-a-las-imagenes', 'El culto a las imágenes titulares'], ['jesus-de-la-humillacion', 'Jesús de la Humillación'], ['maria-santisima-de-la-amargura', 'María Santísima de la Amargura'], ['san-felipe-y-santiago-el-menor', 'San Felipe y Santiago el Menor'], ['otras-imagenes', 'Nuestras otras imágenes'], ['camareras-y-mayordomos', 'Camareras y Mayordomos']]],
+  ['Cofradía todo el año', [['fiesta-titular', 'Fiesta titular de la Cofradía'], ['corazon-del-ano-cofrade', 'Semana Santa, corazón del año cofrade'], ['procesion-del-via-crucis', 'Procesión del Vía Crucis'], ['procesion-de-la-amargura', 'Procesión de la Amargura'], ['procesion-del-santo-entierro', 'Procesión del Santo Entierro'], ['obra-social', 'La Obra Social'], ['todo-el-ano', 'Cofradía todo el año']]],
   ['Parroquia de San Felipe', [['parroquia', 'Nuestra comunidad parroquial'], ['siglos-de-tradicion-arte-y-fe', 'Siglos de tradición, arte y fe'], ['fachada-y-exterior', 'La fachada y el exterior'], ['altar-retablo-mayor', 'El altar-retablo mayor'], ['nave-central-y-apostolado', 'La nave central y el apostolado'], ['santisimo-ecce-homo', 'El Santísimo Ecce Homo'], ['capillas-y-altares-menores', 'Las capillas y altares menores']]],
 ];
 
@@ -101,10 +102,10 @@ ${conIndice ? `<details class="indice-movil"><summary>En esta página</summary><
 <section class="bloque entrada">${figura(d.foto)}${parrafos(String(d.texto ?? ''), hayNotas)}</section>
 ${lista.map(apartado).join('\n')}
 ${notas}
-<section class="bloque creditos">${creditos}</section>
+${creditos && `<section class="bloque creditos">${creditos}</section>`}
 </div>
 </div>
-${id === 'parroquia' ? '' : `<section class="mas"><div><h2>${grupo}</h2><div class="tarjetas">${paginas.filter(([s]) => s !== id).map(([s, t]) => `<a href="/${s}/">${t}</a>`).join('')}${grupo === 'Señas de identidad' ? '<a href="/documentos/estatutos-y-reglamento.pdf">Estatutos y Reglamento (PDF)</a>' : ''}</div></div></section>`}`;
+${['parroquia', 'todo-el-ano'].includes(id) ? '' : `<section class="mas"><div><h2>${grupo}</h2><div class="tarjetas">${paginas.filter(([s]) => s !== id).map(([s, t]) => `<a href="/${s}/">${t}</a>`).join('')}${grupo === 'Señas de identidad' ? '<a href="/documentos/estatutos-y-reglamento.pdf">Estatutos y Reglamento (PDF)</a>' : ''}</div></div></section>`}`;
 }
 
 // Foto de fondo de la portada: una para el ordenador y otra, si se quiere, para el móvil

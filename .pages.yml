@@ -1728,9 +1728,6 @@ content:
           - name: titulo
             label: Título de la página
             type: string
-          - name: texto
-            label: Frase de la cabecera
-            type: text
           - name: foto
             label: Foto
             type: object
@@ -1817,20 +1814,6 @@ content:
                       label: Un poco abajo
                     - value: abajo
                       label: Abajo
-          - name: apartado_3
-            label: Título «Momentos para no perderse»
-            type: string
-          - name: lista_3
-            label: Lista de «Momentos para no perderse»
-            type: object
-            list: true
-            fields:
-              - name: nombre
-                label: Título
-                type: string
-              - name: texto
-                label: Texto
-                type: text
           - name: foto_2
             label: Foto de «Momentos para no perderse»
             type: object
@@ -1917,20 +1900,6 @@ content:
                       label: Un poco abajo
                     - value: abajo
                       label: Abajo
-          - name: apartado_6
-            label: Título «Momentos para no perderse»
-            type: string
-          - name: lista_6
-            label: Lista de «Momentos para no perderse»
-            type: object
-            list: true
-            fields:
-              - name: nombre
-                label: Título
-                type: string
-              - name: texto
-                label: Texto
-                type: string
           - name: foto_3
             label: Foto de «Momentos para no perderse»
             type: object
@@ -2016,39 +1985,14 @@ content:
                       label: Un poco abajo
                     - value: abajo
                       label: Abajo
-          - name: apartado_9
-            label: Título «Momentos para no perderse»
-            type: string
-          - name: lista_8
-            label: Lista de «Momentos para no perderse»
-            type: object
-            list: true
-            fields:
-              - name: nombre
-                label: Título
-                type: string
-              - name: texto
-                label: Texto
-                type: text
           - name: apartado_10
-            label: Título «Día a día»
+            label: Título «La Semana Santa, corazón del año cofrade»
             type: string
           - name: texto_12
-            label: Texto de «Día a día»
+            label: Texto de «La Semana Santa, corazón del año cofrade»
             type: text
-          - name: lista_9
-            label: Lista de «Día a día»
-            type: object
-            list: true
-            fields:
-              - name: nombre
-                label: Título
-                type: string
-              - name: texto
-                label: Texto
-                type: text
       - name: pagina-todo-el-ano
-        label: Todo el año
+        label: Cofradía todo el año
         type: file
         path: src/datos/paginas/todo-el-ano.json
         format: json
@@ -2059,10 +2003,11 @@ content:
             label: Título de la página
             type: string
           - name: texto
-            label: Frase de la cabecera
-            type: string
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
           - name: foto
-            label: Foto
+            label: Foto de la introducción (opcional)
             type: object
             fields:
               - name: foto
@@ -2073,70 +2018,57 @@ content:
               - name: autor
                 label: Autor de la foto
                 type: string
-              - name: encuadre
-                label: Qué parte se ve si hay que recortar
-                type: select
-                default: centro
-                options:
-                  values:
-                    - value: arriba
-                      label: Arriba
-                    - value: casi-arriba
-                      label: Un poco arriba
-                    - value: centro
-                      label: Centro
-                    - value: casi-abajo
-                      label: Un poco abajo
-                    - value: abajo
-                      label: Abajo
-          - name: apartado
-            label: Título «Fiesta Titular»
-            type: string
-          - name: texto_2
-            label: Texto de «Fiesta Titular»
-            type: text
-          - name: texto_3
-            label: Texto de «Fiesta Titular»
-            type: string
-          - name: apartado_2
-            label: Título «Qué se vive ese día»
-            type: string
-          - name: lista
-            label: Lista de «Qué se vive ese día»
+          - name: apartados
+            label: Apartados
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
             fields:
-              - name: nombre
+              - name: titulo
                 label: Título
                 type: string
               - name: texto
                 label: Texto
                 type: text
-          - name: apartado_3
-            label: Título «Mes a mes»
-            type: string
-          - name: texto_4
-            label: Texto de «Mes a mes»
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
             type: text
-          - name: lista_2
-            label: Lista de «Mes a mes»
-            type: object
-            list: true
-            fields:
-              - name: nombre
-                label: Título
-                type: string
-              - name: texto
-                label: Texto
-                type: text
-          - name: apartado_4
-            label: Título «Navidad»
-            type: string
-          - name: texto_5
-            label: Texto de «Navidad»
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
             type: text
-          - name: foto_2
-            label: Foto de «Navidad»
+      - name: pagina-fiesta-titular
+        label: Fiesta titular de la Cofradía
+        type: file
+        path: src/datos/paginas/fiesta-titular.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+          - name: foto
+            label: Foto de la introducción (opcional)
             type: object
             fields:
               - name: foto
@@ -2147,22 +2079,284 @@ content:
               - name: autor
                 label: Autor de la foto
                 type: string
-              - name: encuadre
-                label: Qué parte se ve si hay que recortar
-                type: select
-                default: centro
+          - name: apartados
+            label: Apartados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
+      - name: pagina-corazon-del-ano-cofrade
+        label: Semana Santa, corazón del año cofrade
+        type: file
+        path: src/datos/paginas/corazon-del-ano-cofrade.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+          - name: foto
+            label: Foto de la introducción (opcional)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
                 options:
-                  values:
-                    - value: arriba
-                      label: Arriba
-                    - value: casi-arriba
-                      label: Un poco arriba
-                    - value: centro
-                      label: Centro
-                    - value: casi-abajo
-                      label: Un poco abajo
-                    - value: abajo
-                      label: Abajo
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+          - name: apartados
+            label: Apartados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
+      - name: pagina-procesion-del-via-crucis
+        label: Procesión del Vía Crucis
+        type: file
+        path: src/datos/paginas/procesion-del-via-crucis.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+          - name: foto
+            label: Foto de la introducción (opcional)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+          - name: apartados
+            label: Apartados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
+      - name: pagina-procesion-de-la-amargura
+        label: Procesión de la Amargura
+        type: file
+        path: src/datos/paginas/procesion-de-la-amargura.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+          - name: foto
+            label: Foto de la introducción (opcional)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+          - name: apartados
+            label: Apartados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
+      - name: pagina-procesion-del-santo-entierro
+        label: Procesión del Santo Entierro
+        type: file
+        path: src/datos/paginas/procesion-del-santo-entierro.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: titulo
+            label: Título de la página
+            type: string
+          - name: texto
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+          - name: foto
+            label: Foto de la introducción (opcional)
+            type: object
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: autor
+                label: Autor de la foto
+                type: string
+          - name: apartados
+            label: Apartados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+              - name: texto
+                label: Texto
+                type: text
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
       - name: pagina-obra-social
         label: Obra Social
         type: file
@@ -2175,10 +2369,11 @@ content:
             label: Título de la página
             type: string
           - name: texto
-            label: Frase de la cabecera
-            type: string
+            label: Introducción
+            type: text
+            description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
           - name: foto
-            label: Foto
+            label: Foto de la introducción (opcional)
             type: object
             fields:
               - name: foto
@@ -2189,49 +2384,44 @@ content:
               - name: autor
                 label: Autor de la foto
                 type: string
-              - name: encuadre
-                label: Qué parte se ve si hay que recortar
-                type: select
-                default: centro
-                options:
-                  values:
-                    - value: arriba
-                      label: Arriba
-                    - value: casi-arriba
-                      label: Un poco arriba
-                    - value: centro
-                      label: Centro
-                    - value: casi-abajo
-                      label: Un poco abajo
-                    - value: abajo
-                      label: Abajo
-          - name: apartado
-            label: Título «Ensayo Solidario»
-            type: string
-          - name: texto_2
-            label: Texto de «Ensayo Solidario»
-            type: text
-          - name: texto_3
-            label: Texto de «Ensayo Solidario»
-            type: text
-          - name: apartado_2
-            label: Título «Qué hacemos»
-            type: string
-          - name: lista
-            label: Lista de «Qué hacemos»
+          - name: apartados
+            label: Apartados
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.titulo}'
             fields:
-              - name: nombre
+              - name: titulo
                 label: Título
                 type: string
               - name: texto
                 label: Texto
                 type: text
-          - name: apartado_3
+                description: 'Línea en blanco: otro párrafo. «- » delante: lista. «> » delante: cita. Para un enlace: [texto](https://direccion). Los números como [1] llevan a su nota.'
+              - name: foto
+                label: Foto (opcional, sale entera)
+                type: object
+                fields:
+                  - name: foto
+                    label: Foto
+                    type: image
+                    options:
+                      media: fotos
+                  - name: autor
+                    label: Autor de la foto
+                    type: string
+          - name: notas
+            label: Notas de referencia
+            type: text
+            description: 'Cada nota empieza por su número: [1], [2]…'
+          - name: creditos
+            label: Autor del texto y licencia
+            type: text
+          - name: apartado
             label: Título «¿Quieres ayudar?»
             type: string
-          - name: texto_4
+          - name: texto_2
             label: Texto de «¿Quieres ayudar?»
             type: text
       - name: pagina-secciones

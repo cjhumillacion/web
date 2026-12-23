@@ -8,8 +8,9 @@ a{color:#111111}a:hover{color:#7A6536}
 :focus-visible{outline:2px solid #C9A227;outline-offset:2px}
 .cjh{container-type:inline-size}
 .cjh h1,.cjh h2,.cjh h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
+.menu-ancho a{white-space:nowrap}
 .solo-movil{display:none}
-@container (max-width:1000px){
+@container (max-width:1250px){
 .menu-ancho{display:none!important}
 .solo-movil{display:flex}
 }

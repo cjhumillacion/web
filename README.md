@@ -20,4 +20,4 @@ En https://app.pagescms.org, entrando con la cuenta de GitHub: noticias, agenda,
 
 Este repositorio es público: aquí no van claves, PIN ni datos de hermanos.
 
-Los textos de «Señas de identidad», «Sagrados Titulares» y «Parroquia» son los de la web anterior (solo con las erratas corregidas): David Beneded Blázquez, CC BY-NC 3.0 ES. El autor se cita al final de cada página.
+Los textos de «Señas de identidad», «Sagrados Titulares», «Parroquia» y «Cofradía todo el año» son los de la web anterior (solo con las erratas corregidas): David Beneded Blázquez, CC BY-NC 3.0 ES. El autor se cita al final de cada página.
