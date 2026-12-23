@@ -1,4 +1,4 @@
-import { Pagina } from '../motor.js?v=189d71b8';
+import { Pagina } from '../motor.js?v=e126b9c1';
 
 export default class extends Pagina {
   suave = true;

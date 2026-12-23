@@ -86,7 +86,7 @@ content:
         type: text
       - name: foto
         label: Foto
-        description: Mejor horizontal. Sin foto sale el escudo. No subas fotos donde se reconozca a niños sin permiso de sus padres.
+        description: Sale entera; lo ideal es un cartel vertical (4:5). Sin foto sale el escudo. No subas fotos donde se reconozca a niños sin permiso de sus padres.
         type: image
         options:
           media: noticias
